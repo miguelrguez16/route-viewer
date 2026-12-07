@@ -25,6 +25,13 @@
     gap: 8px;
 }
 
+/* Collapsed: no divider or empty gap under the title */
+.legend-title:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
 .legend-toggle-btn {
     background: none;
     border: none;
@@ -68,34 +75,19 @@
 }
 
 .altitude-gradient {
+    height: 14px;
+    border-radius: 7px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px var(--border-color);
+}
+
+.altitude-labels {
     display: flex;
-    height: 30px;
-    border-radius: 4px;
-    overflow: hidden;
-    border: 1px solid var(--border-color);
-    margin-bottom: 8px;
-}
-
-.altitude-stop {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    position: relative;
-}
-
-.altitude-color {
-    flex: 1;
-    width: 100%;
-}
-
-.altitude-label {
-    position: absolute;
-    bottom: -18px;
-    left: 50%;
-    transform: translateX(-50%);
+    justify-content: space-between;
+    margin-top: 4px;
     font-size: 10px;
-    white-space: nowrap;
     color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
 }
 
 .legend-item {
@@ -106,21 +98,35 @@
     color: var(--text-primary);
 }
 
+/* Line samples mimic the map: coloured line over a white casing */
 .line-sample {
-    width: 24px;
-    height: 2px;
-    border-radius: 1px;
+    width: 28px;
+    height: 8px;
+    border-radius: 4px;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px var(--border-color);
+    display: flex;
+    align-items: center;
+    padding: 0 2px;
     flex-shrink: 0;
 }
 
-.default-line {
-    background-color: rgb(100, 200, 255);
+.line-sample span {
+    display: block;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: #c27c00;
 }
 
-.hover-line {
-    background-color: rgb(255, 140, 0);
-    height: 3px;
-    margin-top: -1px;
+.line-sample.hover-line {
+    height: 10px;
+    border-radius: 5px;
+}
+
+.line-sample.hover-line span {
+    height: 6px;
+    border-radius: 3px;
 }
 
 .marker-sample {
@@ -169,15 +175,7 @@
         margin-bottom: 10px;
     }
 
-    .altitude-gradient {
-        height: 24px;
-        margin-bottom: 6px;
-    }
 
-    .altitude-label {
-        bottom: -16px;
-        font-size: 9px;
-    }
 }
 
 /* Mobile - Small screens */
@@ -209,20 +207,11 @@
         margin-bottom: 6px;
     }
 
-    .altitude-gradient {
-        height: 20px;
-        margin-bottom: 4px;
-        border-radius: 3px;
-    }
 
     .altitude-stop {
         min-width: 20px;
     }
 
-    .altitude-label {
-        bottom: -14px;
-        font-size: 8px;
-    }
 
     .legend-item {
         gap: 6px;

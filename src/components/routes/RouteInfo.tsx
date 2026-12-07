@@ -23,7 +23,7 @@ export const RouteInfo: React.FC<RouteInfoProps> = ({
         return (
             <div className="route-info empty">
                 <div className="route-info-placeholder">
-                    <p>📍 Pasa el mouse sobre una ruta</p>
+                    <p>📍 Haz clic en una ruta para ver sus datos</p>
                 </div>
             </div>
         );

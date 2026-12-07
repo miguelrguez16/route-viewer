@@ -1,20 +1,18 @@
 import React, { useState } from 'react';
 import './Legend.css';
+import { ALTITUDE_SCALE_MAX, altitudeGradientCss } from '../routes/routeStyle';
 
 interface LegendProps {
     maxAltitude?: number;
 }
 
-export const Legend: React.FC<LegendProps> = ({ maxAltitude = 3000 }) => {
-    const [isExpanded, setIsExpanded] = useState(true);
+export const Legend: React.FC<LegendProps> = ({ maxAltitude = ALTITUDE_SCALE_MAX }) => {
+    // Start collapsed on phones/tablets so the legend does not cover the map.
+    const [isExpanded, setIsExpanded] = useState(
+        () => typeof window === 'undefined' || !window.matchMedia('(max-width: 768px)').matches
+    );
 
-    const getColorByAltitude = (alt: number) => {
-        const ratio = alt / maxAltitude;
-        const hue = (1 - ratio) * 120; // Green to red: 120° to 0°
-        return `hsl(${hue}, 100%, 50%)`;
-    };
-
-    const altitudeStops = [0, 750, 1500, 2250, maxAltitude];
+    const altitudeStops = [0, 500, 1000, 1500, 2000, maxAltitude];
 
     return (
         <div className="legend">
@@ -33,19 +31,16 @@ export const Legend: React.FC<LegendProps> = ({ maxAltitude = 3000 }) => {
             {isExpanded && (
                 <div className="legend-content">
                     <div className="legend-section">
-                        <div className="legend-item-title">Altitude (m)</div>
-                        <div className="altitude-gradient">
-                            {altitudeStops.map((alt, idx) => (
-                                <div key={idx} className="altitude-stop">
-                                    <div
-                                        className="altitude-color"
-                                        style={{
-                                            backgroundColor: getColorByAltitude(alt),
-                                            width: `${100 / (altitudeStops.length - 1)}%`,
-                                        }}
-                                    />
-                                    <span className="altitude-label">{alt.toLocaleString()}</span>
-                                </div>
+                        <div className="legend-item-title">Max. altitude (m)</div>
+                        <div
+                            className="altitude-gradient"
+                            style={{ background: altitudeGradientCss() }}
+                        />
+                        <div className="altitude-labels">
+                            {altitudeStops.map((alt) => (
+                                <span key={alt} className="altitude-label">
+                                    {alt.toLocaleString()}
+                                </span>
                             ))}
                         </div>
                     </div>
@@ -53,12 +48,12 @@ export const Legend: React.FC<LegendProps> = ({ maxAltitude = 3000 }) => {
                     <div className="legend-section mt-3">
                         <div className="legend-item-title">Interaction</div>
                         <div className="legend-item">
-                            <div className="line-sample default-line" />
+                            <div className="line-sample default-line"><span /></div>
                             <span>Normal route</span>
                         </div>
                         <div className="legend-item">
-                            <div className="line-sample hover-line" />
-                            <span>Route on hover</span>
+                            <div className="line-sample hover-line"><span /></div>
+                            <span>Route on hover / selected</span>
                         </div>
                         <div className="legend-item">
                             <div className="marker-sample">📍</div>
