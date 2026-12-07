@@ -1,54 +1,48 @@
-import { useFilter } from '../../context/FilterContext';
 import { useState, useEffect, type ChangeEvent } from 'react';
+import { useFilter } from '../../context/FilterContext';
 import { useDebounce } from '../../hook/useDebounce';
+import { useVisibleRoutes } from '../../hook/useVisibleRoutes';
+import { ROUTES } from '../../data/routes';
+import './Filter.css';
 
-
+// Search box over the map: filters routes by name or description,
+// ignoring case and accents.
 const Filter = () => {
     const { setRouteNameFilter } = useFilter();
     const [searchTerm, setSearchTerm] = useState('');
+    const visibleCount = useVisibleRoutes().length;
 
-    // Debounce the search term with 300ms delay
-    const debouncedSearchTerm = useDebounce(searchTerm, 300);
+    const debouncedSearchTerm = useDebounce(searchTerm, 250);
 
-    // Update filter when debounced value changes
     useEffect(() => {
         setRouteNameFilter(debouncedSearchTerm);
     }, [debouncedSearchTerm, setRouteNameFilter]);
 
-    const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
-        setSearchTerm(event.target.value);
-    };
-
-    const handleSearch = () => {
-        setRouteNameFilter(searchTerm); // Immediate search when button is clicked
+    const clear = () => {
+        setSearchTerm('');
+        setRouteNameFilter('');
     };
 
     return (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <label htmlFor="search" className="sr-only">
-                Search Route:
-            </label>
+        <div className="search-box" role="search">
+            <span className="search-icon" aria-hidden="true">🔍</span>
             <input
-                type="text"
-                onChange={handleInputChange}
+                type="search"
                 value={searchTerm}
-                placeholder={'Search by name, description, or tags...'}
+                onChange={(event: ChangeEvent<HTMLInputElement>) => setSearchTerm(event.target.value)}
+                onKeyDown={(event) => event.key === 'Escape' && clear()}
+                placeholder="Buscar ruta…"
+                aria-label="Buscar ruta por nombre o descripción"
                 className="search-input"
             />
-            <button
-                onClick={handleSearch}
-                className="search-button"
-                title="Search"
-            >
-                Search
-            </button>
-            <input
-                type="reset"
-                onClick={() => setSearchTerm('')}
-                className="search-reset"
-                title="Clear Search"
-            />
-    
+            {visibleCount !== ROUTES.length && (
+                <span className="search-count">{visibleCount}/{ROUTES.length}</span>
+            )}
+            {searchTerm && (
+                <button className="search-clear" onClick={clear} aria-label="Borrar búsqueda">
+                    ×
+                </button>
+            )}
         </div>
     );
 };

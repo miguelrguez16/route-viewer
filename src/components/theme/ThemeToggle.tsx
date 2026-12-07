@@ -10,7 +10,7 @@ export const ThemeToggle: React.FC = () => {
             className="theme-toggle"
             onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
             title={`Cambiar a tema ${theme === 'light' ? 'oscuro' : 'claro'}`}
-            aria-label="Toggle theme"
+            aria-label="Cambiar tema"
         >
             {theme === 'light' ? (
                 <span className="theme-icon">🌙</span>

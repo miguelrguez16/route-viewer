@@ -5,11 +5,14 @@ import { ThemeToggle } from './components/theme/ThemeToggle';
 import { RouteInfo } from './components/routes/RouteInfo';
 import { LayerSelector } from './components/map/LayerSelector';
 import { LocationControl } from './components/map/LocationControl';
+import { FitToYear } from './components/map/FitToYear';
+import { Timeline } from './components/timeline/Timeline';
+import Filter from './components/filter/Filter';
 import { useFilter } from './context/FilterContext';
+import { useVisibleRoutes } from './hook/useVisibleRoutes';
 import './leaflet.css'
 import './Viewer.css'
 import { MapContainer, useMapEvents } from 'react-leaflet'
-import RoutesFile from './components/routes/routes.json'
 
 // Component to handle map events
 const MapEventHandler = ({ onZoom }: { onZoom: (zoom: number) => void }) => {
@@ -23,10 +26,9 @@ export const Viewer = () => {
     const oviedoCoordinates = [{ lat: 43.36227016055732, lng: -5.848699146428481 }];
     const { setZoomLevel, selectedRouteId } = useFilter();
 
-    // Find selected route info
-    const selectedRoute = selectedRouteId 
-        ? RoutesFile.routes[parseInt(selectedRouteId.split('-')[1])]
-        : null;
+    // The selected route, unless the search or the timeline hides it
+    const visibleRoutes = useVisibleRoutes();
+    const selectedRoute = visibleRoutes.find((r) => r.id === selectedRouteId) ?? null;
 
     return (
         <div className="viewer-container">
@@ -49,6 +51,9 @@ export const Viewer = () => {
 
                 {/* Location control */}
                 <LocationControl />
+
+                {/* Zoom to the routes of the year picked in the timeline */}
+                <FitToYear />
             </MapContainer>
             
             {/* Legend */}
@@ -61,13 +66,14 @@ export const Viewer = () => {
                 <ThemeToggle />
             </div>
 
+            {/* Search box */}
+            <Filter />
+
+            {/* Timeline by year */}
+            <Timeline />
+
             {/* Route Info Panel */}
-            <RouteInfo 
-                routeId={selectedRouteId}
-                name={selectedRoute?.name || null}
-                coordinates={selectedRoute?.coordinates || null}
-                topAltitude={selectedRoute?.topAltitude || null}
-            />
+            <RouteInfo route={selectedRoute} />
         </div>
     )
 }

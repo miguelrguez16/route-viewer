@@ -150,6 +150,26 @@
     user-select: none;
 }
 
+.year-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+
+.year-swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.year-swatch-color {
+    width: 18px;
+    height: 6px;
+    border-radius: 3px;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px var(--border-color);
+}
+
 @keyframes slideDown {
     from {
         opacity: 0;

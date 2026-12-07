@@ -8,7 +8,6 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <div style={{  height: '100vh' }}>
     <FilterProvider>
-      {/* <Filter /> */}
       <Viewer />
     </FilterProvider></div>
   </StrictMode>,
