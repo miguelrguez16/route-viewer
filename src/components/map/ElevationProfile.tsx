@@ -1,50 +1,31 @@
 import React, { useMemo } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import type { Route } from '../../data/routes';
 import './ElevationProfile.css';
 
 interface ElevationProfileProps {
-    coordinates: Array<{ lat: number; lng: number; alt: number }>;
+    route: Route;
 }
 
-export const ElevationProfile: React.FC<ElevationProfileProps> = ({ coordinates }) => {
-    const data = useMemo(() => {
-        if (!coordinates || coordinates.length === 0) return [];
+export const ElevationProfile: React.FC<ElevationProfileProps> = ({ route }) => {
+    // Distance along the track is computed by the parser on the full GPX.
+    const data = useMemo(
+        () => route.coords.map(([, , altitude, distance]) => ({ distance, altitude })),
+        [route.coords]
+    );
 
-        let cumulativeDistance = 0;
-        return coordinates.map((coord, idx) => {
-            if (idx > 0) {
-                const prev = coordinates[idx - 1];
-                const dLat = coord.lat - prev.lat;
-                const dLng = coord.lng - prev.lng;
-                const kmPerDegree = 111;
-                const segmentDistance = Math.sqrt(dLat * dLat + dLng * dLng) * kmPerDegree;
-                cumulativeDistance += segmentDistance;
-            }
-
-            return {
-                distance: Number(cumulativeDistance.toFixed(2)),
-                altitude: Math.round(coord.alt),
-                // For custom shapes/colors
-                actualAltitude: coord.alt
-            };
-        });
-    }, [coordinates]);
-
-    const stats = useMemo(() => {
-        if (data.length === 0) return null;
-
-        const altitudes = data.map(d => d.altitude);
-        const minAlt = Math.min(...altitudes);
-        const maxAlt = Math.max(...altitudes);
-        const totalDistance = data[data.length - 1].distance;
-
-        return {
-            minAlt,
-            maxAlt,
-            totalDistance,
-            elevation: maxAlt - minAlt
-        };
-    }, [data]);
+    const stats = useMemo(
+        () =>
+            data.length === 0
+                ? null
+                : {
+                      minAlt: route.minAlt,
+                      maxAlt: route.maxAlt,
+                      totalDistance: route.distanceKm,
+                      ascent: route.ascent,
+                  },
+        [data.length, route]
+    );
 
     if (data.length === 0 || !stats) {
         return <div className="elevation-profile empty">Sin datos de elevación</div>;
@@ -60,8 +41,8 @@ export const ElevationProfile: React.FC<ElevationProfileProps> = ({ coordinates 
                         <span className="stat-value">{stats.totalDistance.toFixed(1)} km</span>
                     </div>
                     <div className="elevation-stat">
-                        <span className="stat-label">📈 Desnivel</span>
-                        <span className="stat-value">{stats.elevation} m</span>
+                        <span className="stat-label">↗️ Desnivel +</span>
+                        <span className="stat-value">{stats.ascent} m</span>
                     </div>
                 </div>
             </div>
@@ -75,7 +56,10 @@ export const ElevationProfile: React.FC<ElevationProfileProps> = ({ coordinates 
                             opacity={0.5}
                         />
                         <XAxis 
-                            dataKey="distance" 
+                            dataKey="distance"
+                            type="number"
+                            domain={[0, 'dataMax']}
+                            tickFormatter={(v: number) => v.toFixed(1)}
                             label={{ value: 'Distancia (km)', position: 'insideBottomRight', offset: -5 }}
                             tick={{ fontSize: 11, fill: 'var(--text-secondary)' }}
                         />
@@ -91,7 +75,7 @@ export const ElevationProfile: React.FC<ElevationProfileProps> = ({ coordinates 
                                 color: 'var(--text-primary)',
                                 fontSize: '12px'
                             }}
-                            formatter={(value) => [`${value} m alt`, 'Altitud']}
+                            formatter={(value) => [`${value} m`, 'Altitud']}
                             labelFormatter={(value) => `${value} km`}
                         />
                         <Line 
@@ -100,7 +84,7 @@ export const ElevationProfile: React.FC<ElevationProfileProps> = ({ coordinates 
                             stroke="var(--primary-color, #007bff)"
                             strokeWidth={2}
                             dot={false}
-                            isAnimationActive={true}
+                            isAnimationActive={false}
                         />
                     </LineChart>
                 </ResponsiveContainer>

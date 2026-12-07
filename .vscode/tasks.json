@@ -3,12 +3,10 @@
     "tasks": [
         {
             "label": "Parse GPX Files",
-            "detail": "Convert GPX files to GeoJSON format",
+            "detail": "Convert the GPX files into the data used by the viewer",
             "type": "shell",
-            "command": "node",
-            "args": [
-                "${workspaceFolder}/data-parser/main.js"
-            ],
+            "command": "npm",
+            "args": ["run", "parse"],
             "group": {
                 "kind": "build",
                 "isDefault": true
@@ -21,14 +19,15 @@
                 "focus": true
             },
             "problemMatcher": [],
-            "icon": {
-                "id": "map",
-                "color": "terminal.ansiGreen"
-            },
             "options": {
+                "cwd": "${workspaceFolder}/data-parser",
                 "statusbar": {
                     "color": "red"
                 }
+            },
+            "icon": {
+                "id": "map",
+                "color": "terminal.ansiGreen"
             }
 
         },

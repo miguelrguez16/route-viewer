@@ -231,6 +231,42 @@
     color: var(--primary-color, #007bff);
 }
 
+.route-info-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.route-info-date {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.route-info-grid,
+.route-info-description {
+    flex-shrink: 0; /* scroll the panel instead of squashing the stats */
+}
+
+.route-info-description {
+    margin: 0 16px 16px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    white-space: pre-line;
+}
+
+a.route-info-btn {
+    text-align: center;
+    text-decoration: none;
+}
+
+.route-info-btn.secondary.active {
+    border-color: var(--danger-color, #dc3545);
+    color: var(--danger-color, #dc3545);
+}
+
 /* Light theme */
 [data-theme="light"] .route-info {
     --bg-primary: #ffffff;

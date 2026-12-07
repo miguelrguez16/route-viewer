@@ -50,3 +50,15 @@ export const altitudeGradientCss = (): string =>
     `linear-gradient(to right, ${ALTITUDE_STOPS.map(
         (s) => `${s.color} ${(s.alt / ALTITUDE_SCALE_MAX) * 100}%`
     ).join(', ')})`;
+
+// Colour per year for the "colour by year" mode of the timeline.
+// Colour-blind-friendly categorical palette, dark enough for light basemaps.
+const YEAR_PALETTE = [
+    '#0072b2', '#e69f00', '#009e73', '#cc79a7',
+    '#d55e00', '#56b4e9', '#7b3294', '#8c6d1f',
+];
+
+export const getColorByYear = (year: number | null, years: number[]): string => {
+    const index = year === null ? -1 : years.indexOf(year);
+    return index === -1 ? '#6b7280' : YEAR_PALETTE[index % YEAR_PALETTE.length];
+};

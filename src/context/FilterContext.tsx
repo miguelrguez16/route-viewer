@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 export type ThemeType = 'light' | 'dark';
+export type ColorMode = 'altitude' | 'year';
 
 interface FilterContextType {
     routeNameFilter: string;
@@ -11,6 +12,12 @@ interface FilterContextType {
     setTheme: (theme: ThemeType) => void;
     selectedRouteId: string | null;
     setSelectedRouteId: (id: string | null) => void;
+    selectedYear: number | null;
+    setSelectedYear: (year: number | null) => void;
+    colorMode: ColorMode;
+    setColorMode: (mode: ColorMode) => void;
+    favorites: string[];
+    toggleFavorite: (id: string) => void;
 }
 
 const FilterContext = createContext<FilterContextType | undefined>(undefined);
@@ -23,6 +30,23 @@ export const FilterProvider: React.FC<FilterProviderProps> = ({ children }) => {
     const [routeNameFilter, setRouteNameFilter] = useState<string>('');
     const [zoomLevel, setZoomLevel] = useState<number>(13);
     const [selectedRouteId, setSelectedRouteId] = useState<string | null>(null);
+    const [selectedYear, setSelectedYear] = useState<number | null>(null);
+    const [colorMode, setColorMode] = useState<ColorMode>('altitude');
+    const [favorites, setFavorites] = useState<string[]>(() => {
+        try {
+            return JSON.parse(localStorage.getItem('favorites') ?? '[]');
+        } catch {
+            return [];
+        }
+    });
+
+    const toggleFavorite = React.useCallback((id: string) => {
+        setFavorites((prev) => {
+            const next = prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id];
+            localStorage.setItem('favorites', JSON.stringify(next));
+            return next;
+        });
+    }, []);
     
     // Detect system theme preference
     const [theme, setTheme] = useState<ThemeType>(() => {
@@ -50,8 +74,14 @@ export const FilterProvider: React.FC<FilterProviderProps> = ({ children }) => {
             setTheme,
             selectedRouteId,
             setSelectedRouteId,
+            selectedYear,
+            setSelectedYear,
+            colorMode,
+            setColorMode,
+            favorites,
+            toggleFavorite,
         }),
-        [routeNameFilter, zoomLevel, theme, selectedRouteId]
+        [routeNameFilter, zoomLevel, theme, selectedRouteId, selectedYear, colorMode, favorites, toggleFavorite]
     );
 
     return (

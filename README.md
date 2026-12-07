@@ -1,19 +1,26 @@
 # Route Viewer
 
+## Data
+
+Routes come from the GPX files in `data-parser/gpx-files/`. After adding one, run
+`npm run parse` in `data-parser/` (see [its README](data-parser/README.md)).
+
 ## Deploy
 
 `npm run predeploy && npm run deploy`
 
 ## Docs
 
-- [gpxparser](https://www.npmjs.com/package/gpxparser)
+- [togeojson](https://github.com/placemark/togeojson)
 - [gpx-maps-react](https://www.manuelkruisz.com/blog/posts/gpx-maps-react)+
 
-## Filter
+## Features
 
-- Enable filtering by name, altitude and longitude
-- Enable show route name
-- Enable show top route point
+- Search routes by name or description (ignores case and accents)
+- Timeline by year: filter the map by year, see routes, km and ascent per year,
+  colour routes by year and play through the years
+- Route panel with date, duration, distance, ascent and descent, elevation profile,
+  GPX download, Wikiloc link and favourites (saved in the browser)
 
 ## Production
 

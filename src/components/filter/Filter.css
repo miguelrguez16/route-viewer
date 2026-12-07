@@ -1,0 +1,82 @@
+.search-box {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 400;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: min(360px, calc(100vw - 260px));
+    padding: 0 10px;
+    height: 40px;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: 0 2px 8px var(--shadow-color);
+    color: var(--text-primary);
+}
+
+.search-box:focus-within {
+    border-color: var(--primary-color);
+}
+
+.search-icon {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+}
+
+/* Our own clear button replaces the browser one */
+.search-input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.search-count {
+    font-size: 11px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.search-clear {
+    border: none;
+    background: none;
+    color: var(--text-secondary);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+}
+
+.search-clear:hover {
+    color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+    .search-box {
+        top: 12px;
+        left: 110px;
+        right: 60px;
+        transform: none;
+        width: auto;
+        height: 36px;
+    }
+}
+
+@media (max-width: 480px) {
+    .search-box {
+        top: 8px;
+        left: 100px;
+        right: 52px;
+    }
+}

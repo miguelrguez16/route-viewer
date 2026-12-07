@@ -1,25 +1,18 @@
 import React from 'react';
 import { useFilter } from '../../context/FilterContext';
 import { ElevationProfile } from '../map/ElevationProfile';
+import { formatDate, formatDuration, gpxUrl, type Route } from '../../data/routes';
 import './RouteInfo.css';
 
 interface RouteInfoProps {
-    routeId: string | null;
-    name: string | null;
-    coordinates: Array<{ lat: number; lng: number; alt: number }> | null;
-    topAltitude: number | null;
+    route: Route | null;
 }
 
-export const RouteInfo: React.FC<RouteInfoProps> = ({
-    routeId,
-    name,
-    coordinates,
-    topAltitude,
-}) => {
-    const { setSelectedRouteId } = useFilter();
+export const RouteInfo: React.FC<RouteInfoProps> = ({ route }) => {
+    const { setSelectedRouteId, favorites, toggleFavorite } = useFilter();
     const [showElevation, setShowElevation] = React.useState(false);
 
-    if (!routeId || !name || !coordinates) {
+    if (!route) {
         return (
             <div className="route-info empty">
                 <div className="route-info-placeholder">
@@ -29,27 +22,23 @@ export const RouteInfo: React.FC<RouteInfoProps> = ({
         );
     }
 
-    const startAlt = Math.round(coordinates[0].alt);
-    const endAlt = Math.round(coordinates[coordinates.length - 1].alt);
-    const minAlt = Math.round(Math.min(...coordinates.map(c => c.alt)));
-    const maxAlt = topAltitude ? Math.round(topAltitude) : 0;
-    
-    // Calculate distance in km (approximation using coordinate differences)
-    const distance = coordinates.reduce((sum, coord, idx) => {
-        if (idx === 0) return 0;
-        const prev = coordinates[idx - 1];
-        const dLat = coord.lat - prev.lat;
-        const dLng = coord.lng - prev.lng;
-        const kmPerDegree = 111; // Approximate
-        return sum + Math.sqrt(dLat * dLat + dLng * dLng) * kmPerDegree;
-    }, 0);
-
-    const elevation = maxAlt - minAlt;
+    const isFavorite = favorites.includes(route.id);
+    const items = [
+        { label: '📏 Distancia', value: `${route.distanceKm.toFixed(1)} km` },
+        { label: '⏱️ Duración', value: formatDuration(route.durationMin) },
+        { label: '↗️ Desnivel +', value: `${route.ascent} m` },
+        { label: '↘️ Desnivel −', value: `${route.descent} m` },
+        { label: '🏔️ Altitud máx.', value: `${route.maxAlt} m` },
+        { label: '📍 Altitud mín.', value: `${route.minAlt} m` },
+    ];
 
     return (
         <div className="route-info visible">
             <div className="route-info-header">
-                <h3 className="route-info-title">{name}</h3>
+                <div className="route-info-heading">
+                    <h3 className="route-info-title">{route.name}</h3>
+                    <span className="route-info-date">📅 {formatDate(route.date)}</span>
+                </div>
                 <button
                     className="route-info-close"
                     onClick={() => setSelectedRouteId(null)}
@@ -60,15 +49,14 @@ export const RouteInfo: React.FC<RouteInfoProps> = ({
             </div>
 
             <div className="route-info-content">
-                {/* Tabs */}
                 <div className="route-info-tabs">
-                    <button 
+                    <button
                         className={`route-info-tab ${!showElevation ? 'active' : ''}`}
                         onClick={() => setShowElevation(false)}
                     >
                         📊 Datos
                     </button>
-                    <button 
+                    <button
                         className={`route-info-tab ${showElevation ? 'active' : ''}`}
                         onClick={() => setShowElevation(true)}
                     >
@@ -79,58 +67,47 @@ export const RouteInfo: React.FC<RouteInfoProps> = ({
                 {!showElevation ? (
                     <>
                         <div className="route-info-grid">
-                            <div className="route-info-item">
-                                <span className="route-info-label">📏 Distancia</span>
-                                <span className="route-info-value">{distance.toFixed(1)} km</span>
-                            </div>
-
-                            <div className="route-info-item">
-                                <span className="route-info-label">📈 Desnivel</span>
-                                <span className="route-info-value">{elevation} m</span>
-                            </div>
-
-                            <div className="route-info-item">
-                                <span className="route-info-label">🏔️ Altitud Máx.</span>
-                                <span className="route-info-value">{maxAlt} m</span>
-                            </div>
-
-                            <div className="route-info-item">
-                                <span className="route-info-label">📍 Altitud Mín.</span>
-                                <span className="route-info-value">{minAlt} m</span>
-                            </div>
-
-                            <div className="route-info-item">
-                                <span className="route-info-label">🚀 Inicio</span>
-                                <span className="route-info-value">{startAlt} m</span>
-                            </div>
-
-                            <div className="route-info-item">
-                                <span className="route-info-label">🏁 Final</span>
-                                <span className="route-info-value">{endAlt} m</span>
-                            </div>
+                            {items.map((item) => (
+                                <div className="route-info-item" key={item.label}>
+                                    <span className="route-info-label">{item.label}</span>
+                                    <span className="route-info-value">{item.value}</span>
+                                </div>
+                            ))}
                         </div>
-
-                        <div className="route-info-stats">
-                            <div className="route-info-stat">
-                                <span className="route-info-stat-label">Puntos trackeados:</span>
-                                <span className="route-info-stat-value">{coordinates.length}</span>
-                            </div>
-                            <div className="route-info-stat">
-                                <span className="route-info-stat-label">Tiempo estimado:</span>
-                                <span className="route-info-stat-value">~{(distance / 4).toFixed(1)}h</span>
-                            </div>
-                        </div>
+                        {route.description && (
+                            <p className="route-info-description">{route.description}</p>
+                        )}
                     </>
                 ) : (
-                    <ElevationProfile 
-                        coordinates={coordinates} 
-                    />
+                    <ElevationProfile route={route} />
                 )}
             </div>
 
             <div className="route-info-footer">
-                <button className="route-info-btn primary">📥 Descargar GPX</button>
-                <button className="route-info-btn secondary">❤️ Favorita</button>
+                <a
+                    className="route-info-btn primary"
+                    href={gpxUrl(route)}
+                    download={`${route.id}.gpx`}
+                >
+                    📥 GPX
+                </a>
+                {route.url && (
+                    <a
+                        className="route-info-btn secondary"
+                        href={route.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        🔗 Wikiloc
+                    </a>
+                )}
+                <button
+                    className={`route-info-btn secondary ${isFavorite ? 'active' : ''}`}
+                    onClick={() => toggleFavorite(route.id)}
+                    aria-pressed={isFavorite}
+                >
+                    {isFavorite ? '❤️ Favorita' : '🤍 Favorita'}
+                </button>
             </div>
         </div>
     );

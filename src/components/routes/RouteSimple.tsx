@@ -1,31 +1,28 @@
 import { Marker, Polyline, Popup, Tooltip } from "react-leaflet";
 import L from "leaflet";
-import { getColorByAltitude, ROUTE_PANES } from "./routeStyle";
+import { getColorByAltitude, getColorByYear, ROUTE_PANES } from "./routeStyle";
 import Waypoint from "./waypoint.svg";
 import React, { useMemo } from "react";
 import { useFilter } from '../../context/FilterContext';
+import { ROUTE_YEARS, routeYear, type Route } from '../../data/routes';
 import './RouteSimple.css';
 
 interface Props {
-    name: string;
-    coordinates: {
-        lat: number;
-        lng: number;
-        alt: number;
-    }[];
-    topAltitude: number;
-    routeId?: string;
+    route: Route;
+    // True when the selected route is on the map, so the others are dimmed.
+    hasSelection: boolean;
 }
 
-export const RouteSimple: React.FC<Props> = ({
-    name,
-    coordinates,
-    topAltitude,
-    routeId,
-}) => {
+export const RouteSimple: React.FC<Props> = ({ route, hasSelection }) => {
+    const { id: routeId, name, maxAlt: topAltitude } = route;
     const [isHovered, setIsHovered] = React.useState(false);
-    const { zoomLevel, selectedRouteId, setSelectedRouteId } = useFilter();
+    const { zoomLevel, selectedRouteId, setSelectedRouteId, colorMode } = useFilter();
     const isSelected = routeId === selectedRouteId;
+    const positions = useMemo(
+        () => route.coords.map(([lat, lng]) => [lat, lng] as [number, number]),
+        [route.coords]
+    );
+    const year = routeYear(route);
 
     const waypointIcon = useMemo(() => {
         const value = new Number(25 * zoomLevel / 20).valueOf();
@@ -38,10 +35,14 @@ export const RouteSimple: React.FC<Props> = ({
 
     const casingRef = React.useRef<L.Polyline>(null);
     const lineRef = React.useRef<L.Polyline>(null);
-    const isDimmed = selectedRouteId !== null && !isSelected;
+    const isDimmed = hasSelection && !isSelected;
 
-    // Colour by the route's highest point on a fixed scale shared with the legend.
-    const baseColor = useMemo(() => getColorByAltitude(topAltitude), [topAltitude]);
+    // Colour by the route's highest point on a fixed scale shared with the legend,
+    // or by the year of the hike when the timeline asks for it.
+    const baseColor = useMemo(
+        () => colorMode === 'year' ? getColorByYear(year, ROUTE_YEARS) : getColorByAltitude(topAltitude),
+        [colorMode, year, topAltitude]
+    );
 
     const { lineOptions, casingOptions } = useMemo(() => {
         const weight = isSelected ? 6 : isHovered ? 6 : 4;
@@ -79,34 +80,28 @@ export const RouteSimple: React.FC<Props> = ({
                 <Tooltip sticky className="route-tooltip hover">
                     <div className="tooltip-content">
                         <strong>{name}</strong>
-                        <span>🏔️ {topAltitude}m</span>
+                        <span>🏔️ {topAltitude} m{year !== null && ` · 📅 ${year}`}</span>
                     </div>
                 </Tooltip>
             )}
             {(isHovered || isSelected) && (
                 <>
-                    <Marker position={coordinates[0]} icon={waypointIcon}>
+                    <Marker position={positions[0]} icon={waypointIcon}>
                         <Popup className="route-popup">
                             <div>
                                 <strong>{name}</strong>
                                 <p style={{ margin: '4px 0 0 0', fontSize: '12px' }}>
-                                    📍 Inicio: {Math.round(coordinates[0].alt)}m
+                                    📍 Inicio: {route.coords[0][2]} m
                                 </p>
                             </div>
                         </Popup>
                     </Marker>
-                    <Marker
-                        position={
-                            coordinates.find((coord) => coord.alt === topAltitude) ??
-                            coordinates[0]
-                        }
-                        icon={waypointIcon}
-                    >
+                    <Marker position={route.peak} icon={waypointIcon}>
                         <Popup className="route-popup">
                             <div>
                                 <strong>Pico Máximo</strong>
                                 <p style={{ margin: '4px 0 0 0', fontSize: '12px' }}>
-                                    🏔️ Altitud: {topAltitude}m
+                                    🏔️ Altitud: {topAltitude} m
                                 </p>
                             </div>
                         </Popup>
@@ -124,21 +119,21 @@ export const RouteSimple: React.FC<Props> = ({
                 ref={casingRef}
                 pane={ROUTE_PANES.casing}
                 pathOptions={casingOptions}
-                positions={coordinates}
+                positions={positions}
                 interactive={false}
             />
             <Polyline
                 ref={lineRef}
                 pane={ROUTE_PANES.line}
                 pathOptions={lineOptions}
-                positions={coordinates}
+                positions={positions}
                 interactive={false}
             />
             {/* Wide transparent line: easier to hover on desktop and tap on mobile */}
             <Polyline
                 pane={ROUTE_PANES.hit}
                 pathOptions={{ color: '#000', opacity: 0, weight: 18 }}
-                positions={coordinates}
+                positions={positions}
                 interactive={true}
                 eventHandlers={{
                     mouseover: () => {
@@ -149,9 +144,7 @@ export const RouteSimple: React.FC<Props> = ({
                         setIsHovered(false);
                     },
                     click: () => {
-                        if (routeId) {
-                            setSelectedRouteId(routeId);
-                        }
+                        setSelectedRouteId(routeId);
                     }
                 }}
             />
