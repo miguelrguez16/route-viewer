@@ -8,7 +8,7 @@ import { LocationControl } from './components/map/LocationControl';
 import { useFilter } from './context/FilterContext';
 import './leaflet.css'
 import './Viewer.css'
-import { MapContainer, TileLayer, useMapEvents } from 'react-leaflet'
+import { MapContainer, useMapEvents } from 'react-leaflet'
 import RoutesFile from './components/routes/routes.json'
 
 // Component to handle map events
@@ -38,17 +38,6 @@ export const Viewer = () => {
                 className="route-map"
                 zoomControl={true}
             >
-                {/* Base layer with OSM - will be replaced by LayerSelector */}
-                <TileLayer 
-                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                    maxZoom={19}
-                    minZoom={1}
-                    noWrap={true}
-                    detectRetina={true}
-                    maxNativeZoom={19}
-                />
-
                 {/* Layer selector */}
                 <LayerSelector />
 
@@ -64,7 +53,7 @@ export const Viewer = () => {
             
             {/* Legend */}
             <div className="legend-container">
-                <Legend maxAltitude={3000} />
+                <Legend />
             </div>
 
             {/* Theme Toggle */}

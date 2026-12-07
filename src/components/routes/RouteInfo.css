@@ -255,6 +255,11 @@
 
 /* Responsive */
 @media (max-width: 768px) {
+    /* The empty hint just covers the map on small screens */
+    .route-info.empty {
+        display: none;
+    }
+
     .route-info {
         width: calc(100vw - 40px);
         bottom: 15px;

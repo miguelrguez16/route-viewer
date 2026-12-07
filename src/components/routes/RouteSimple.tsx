@@ -1,5 +1,6 @@
 import { Marker, Polyline, Popup, Tooltip } from "react-leaflet";
 import L from "leaflet";
+import { getColorByAltitude, ROUTE_PANES } from "./routeStyle";
 import Waypoint from "./waypoint.svg";
 import React, { useMemo } from "react";
 import { useFilter } from '../../context/FilterContext';
@@ -15,12 +16,6 @@ interface Props {
     topAltitude: number;
     routeId?: string;
 }
-
-const getColorByAltitude = (altitude: number, maxAltitude: number): string => {
-    const ratio = altitude / maxAltitude;
-    const hue = (1 - ratio) * 120; // Green (120°) to Red (0°)
-    return `hsl(${hue}, 100%, 50%)`;
-};
 
 export const RouteSimple: React.FC<Props> = ({
     name,
@@ -41,25 +36,42 @@ export const RouteSimple: React.FC<Props> = ({
         });
     }, [zoomLevel]);
 
-    // Calculate average color based on altitudes
-    const baseColor = useMemo(() => {
-        const avgAlt = coordinates.reduce((sum, c) => sum + c.alt, 0) / coordinates.length;
-        return getColorByAltitude(avgAlt, topAltitude);
-    }, [coordinates, topAltitude]);
+    const casingRef = React.useRef<L.Polyline>(null);
+    const lineRef = React.useRef<L.Polyline>(null);
+    const isDimmed = selectedRouteId !== null && !isSelected;
 
-    // Determine polyline styling based on state
-    const pathOptions = useMemo(() => {
-        const baseWeight = isSelected ? 4 : isHovered ? 3 : 2;
-        const baseOpacity = isSelected ? 0.9 : isHovered ? 0.85 : 0.7;
-        
+    // Colour by the route's highest point on a fixed scale shared with the legend.
+    const baseColor = useMemo(() => getColorByAltitude(topAltitude), [topAltitude]);
+
+    const { lineOptions, casingOptions } = useMemo(() => {
+        const weight = isSelected ? 6 : isHovered ? 6 : 4;
+        const opacity = isDimmed && !isHovered ? 0.35 : 1;
         return {
-            color: baseColor,
-            weight: baseWeight,
-            opacity: baseOpacity,
-            lineCap: 'round' as const,
-            lineJoin: 'round' as const,
+            lineOptions: {
+                color: baseColor,
+                weight,
+                opacity,
+                lineCap: 'round' as const,
+                lineJoin: 'round' as const,
+            },
+            casingOptions: {
+                color: '#ffffff',
+                weight: weight + 4,
+                opacity: opacity * 0.9,
+                lineCap: 'round' as const,
+                lineJoin: 'round' as const,
+            },
         };
-    }, [baseColor, isHovered, isSelected]);
+    }, [baseColor, isHovered, isSelected, isDimmed]);
+
+    const bringToFront = () => {
+        casingRef.current?.bringToFront();
+        lineRef.current?.bringToFront();
+    };
+
+    React.useEffect(() => {
+        if (isSelected) bringToFront();
+    }, [isSelected]);
 
     return (
         <>
@@ -109,13 +121,29 @@ export const RouteSimple: React.FC<Props> = ({
                 </Tooltip>
             )}
             <Polyline
-                pathOptions={pathOptions}
+                ref={casingRef}
+                pane={ROUTE_PANES.casing}
+                pathOptions={casingOptions}
+                positions={coordinates}
+                interactive={false}
+            />
+            <Polyline
+                ref={lineRef}
+                pane={ROUTE_PANES.line}
+                pathOptions={lineOptions}
+                positions={coordinates}
+                interactive={false}
+            />
+            {/* Wide transparent line: easier to hover on desktop and tap on mobile */}
+            <Polyline
+                pane={ROUTE_PANES.hit}
+                pathOptions={{ color: '#000', opacity: 0, weight: 18 }}
                 positions={coordinates}
                 interactive={true}
                 eventHandlers={{
-                    mouseover: (e) => {
+                    mouseover: () => {
                         setIsHovered(true);
-                        e.target.bringToFront();
+                        bringToFront();
                     },
                     mouseout: () => {
                         setIsHovered(false);
