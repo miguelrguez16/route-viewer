@@ -1,26 +1,21 @@
 import { useEffect } from 'react';
 import {
     CircleMarker,
-    LayersControl,
-    MapContainer,
+     MapContainer,
     Polyline,
-    TileLayer,
-    Tooltip,
+     Tooltip,
     useMap,
 } from 'react-leaflet';
 import L from 'leaflet';
 import { isVisited, type Cordal } from '../../data/peaks';
 import { getRouteById } from '../../data/routes';
+import { LayerSelector } from '../map/LayerSelector';
+import { ASTURIAS_CENTER } from '../../data/points';
 
 // Also used by the legend in CordalesScreen.css (.dot.visited / .dot.pending).
 const PEAK_COLORS = { visited: '#15803d', pending: '#dc2626' };
 
-const ESRI_ATTRIBUTION = 'Tiles &copy; <a href="https://www.esri.com/">Esri</a>';
-const OPENTOPOMAP_ATTRIBUTION =
-    'Map data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Map style: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)';
-
-const ASTURIAS_CENTER: [number, number] = [43.25, -5.85];
-
+ 
 // Moves the map to the summits of the cordal whenever the cordal changes.
 const FitToCordal = ({ cordal }: { cordal: Cordal }) => {
     const map = useMap();
@@ -53,31 +48,7 @@ export const CordalMap = ({ cordal, selectedPeakId, onSelectPeak }: CordalMapPro
             scrollWheelZoom={true}
             className="cordal-map"
         >
-            <LayersControl position="topright">
-                {/* None of these tile providers needs an API key. */}
-                <LayersControl.BaseLayer checked name="Topográfico">
-                    <TileLayer
-                        url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
-                        attribution={ESRI_ATTRIBUTION}
-                        maxZoom={18}
-                    />
-                </LayersControl.BaseLayer>
-                <LayersControl.BaseLayer name="Relieve">
-                    <TileLayer
-                        url="https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png"
-                        subdomains="abc"
-                        attribution={OPENTOPOMAP_ATTRIBUTION}
-                        maxZoom={17}
-                    />
-                </LayersControl.BaseLayer>
-                <LayersControl.BaseLayer name="Satélite">
-                    <TileLayer
-                        url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-                        attribution={ESRI_ATTRIBUTION}
-                        maxZoom={18}
-                    />
-                </LayersControl.BaseLayer>
-            </LayersControl>
+            <LayerSelector />
             <FitToCordal cordal={cordal} />
             {routes.map((route) => (
                 <Polyline

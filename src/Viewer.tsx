@@ -14,6 +14,7 @@ import './leaflet.css';
 import { AppLink } from './hook/useAppPath';
 import './Viewer.css';
 import { MapContainer, useMapEvents } from 'react-leaflet';
+import { ASTURIAS_CENTER } from './data/points';
 
 // Component to handle map events
 const MapEventHandler = ({ onZoom }: { onZoom: (zoom: number) => void }) => {
@@ -24,8 +25,7 @@ const MapEventHandler = ({ onZoom }: { onZoom: (zoom: number) => void }) => {
 };
 
 export const Viewer = () => {
-    const oviedoCoordinates = [{ lat: 43.36227016055732, lng: -5.848699146428481 }];
-    const { setZoomLevel, selectedRouteId } = useFilter();
+     const { setZoomLevel, selectedRouteId } = useFilter();
 
     // The selected route, unless the search or the timeline hides it
     const visibleRoutes = useVisibleRoutes();
@@ -34,7 +34,7 @@ export const Viewer = () => {
     return (
         <div className="viewer-container">
             <MapContainer
-                center={oviedoCoordinates[0]}
+                center={ASTURIAS_CENTER}
                 zoom={13}
                 scrollWheelZoom={true}
                 style={{ height: '100vh', width: '100%' }}
