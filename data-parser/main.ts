@@ -3,7 +3,7 @@
 //     simplified track
 //   - ../public/gpx/<id>.gpx: a copy of each GPX for the "Descargar GPX" button
 //   - ../src/data/peaks.json: the Asturian summit catalogue in peaks/, with the
-//     routes that reach each summit
+//     routes that reach each summit and the natural park each one is in
 //
 // Run with `npm run parse` (Node 22.18+ runs this TypeScript file directly).
 import * as fs from 'node:fs';
@@ -16,6 +16,9 @@ const OUT_FILE = path.join(import.meta.dirname, '..', 'src', 'data', 'routes.jso
 const PUBLIC_GPX_DIR = path.join(import.meta.dirname, '..', 'public', 'gpx');
 const PEAKS_CATALOG = path.join(import.meta.dirname, 'peaks', 'cumbres-asturias.json');
 const PEAKS_OVERRIDES = path.join(import.meta.dirname, 'peaks', 'overrides.json');
+// Natural parks of Asturias and the Picos de Europa national park, from
+// OpenStreetMap (ODbL) through Nominatim.
+const PARKS_FILE = path.join(import.meta.dirname, 'peaks', 'parques-asturias.geojson');
 const PEAKS_OUT_FILE = path.join(import.meta.dirname, '..', 'src', 'data', 'peaks.json');
 
 // Douglas-Peucker tolerance for the track drawn on the map, in metres.
@@ -274,6 +277,97 @@ const reachesPeak = (points: TrackPoint[], peak: Peak): boolean => {
     });
 };
 
+interface Park {
+    id: string;
+    name: string;
+    // Polygons, each as rings of [lng, lat]: the outer one, then its holes.
+    polygons: [number, number][][][];
+}
+
+// Concejos each park reaches into. A summit only goes in a park when its own
+// concejo is one of these, so a misplaced catalogue point cannot land in the
+// wrong park.
+const PARK_CONCEJOS: Record<string, string[]> = {
+    somiedo: ['Somiedo'],
+    redes: ['Caso', 'Sobrescobio'],
+    'fuentes-del-narcea': ['Cangas del Narcea', 'Degaña', 'Ibias'],
+    'las-ubinas-la-mesa': ['Teverga', 'Quirós', 'Lena'],
+    ponga: ['Ponga'],
+    'picos-de-europa': [
+        'Amieva',
+        'Cabrales',
+        'Cangas de Onís',
+        'Onís',
+        'Peñamellera Alta',
+        'Peñamellera Baja',
+    ],
+};
+
+// Concejos that lie whole inside one park.
+const PARK_BY_CONCEJO: Record<string, string> = {
+    Somiedo: 'somiedo',
+    Caso: 'redes',
+    Sobrescobio: 'redes',
+    Degaña: 'fuentes-del-narcea',
+    Ponga: 'ponga',
+};
+
+const plain = (text: string) =>
+    text
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+
+const readParks = (): Park[] => {
+    if (!fs.existsSync(PARKS_FILE)) return [];
+    const { features } = JSON.parse(fs.readFileSync(PARKS_FILE, 'utf8'));
+    return features.map(
+        (f: {
+            properties: { id: string; name: string };
+            geometry: { type: string; coordinates: unknown };
+        }): Park => ({
+            id: f.properties.id,
+            name: f.properties.name,
+            polygons: (f.geometry.type === 'Polygon'
+                ? [f.geometry.coordinates]
+                : f.geometry.coordinates) as Park['polygons'],
+        }),
+    );
+};
+
+// Ray casting: a point is inside when a ray from it crosses the rings an odd
+// number of times, so holes count as outside.
+const insidePolygon = (lng: number, lat: number, rings: [number, number][][]) => {
+    let inside = false;
+    for (const ring of rings) {
+        for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+            const [xi, yi] = ring[i];
+            const [xj, yj] = ring[j];
+            if (yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) {
+                inside = !inside;
+            }
+        }
+    }
+    return inside;
+};
+
+const parkOf = (peak: Peak, parks: Park[]): string | null => {
+    const whole = PARK_BY_CONCEJO[peak.concejo];
+    if (whole) return whole;
+    // The catalogue writes a summit on a border as its concejos one after the other.
+    const inConcejo = (park: Park) =>
+        (PARK_CONCEJOS[park.id] ?? []).some((c) => plain(peak.concejo).includes(plain(c)));
+    if (peak.lat === null || peak.lng === null) {
+        // The three massifs of the Picos de Europa lie inside the national park.
+        return peak.cordal?.startsWith('Picos de Europa') ? 'picos-de-europa' : null;
+    }
+    const park = parks.find(
+        (p) =>
+            inConcejo(p) && p.polygons.some((rings) => insidePolygon(peak.lng!, peak.lat!, rings)),
+    );
+    return park?.id ?? null;
+};
+
 // Manual fixes for what the distance check gets wrong:
 // { "add": [{ "peak": "<peak id>", "route": "<route id>" }], "remove": [...] }
 interface PeakOverrides {
@@ -290,6 +384,7 @@ const writePeaks = (tracks: { route: RouteData; points: TrackPoint[] }[]) => {
     const dates = new Map(tracks.map(({ route }) => [route.id, route.date]));
     const isPair = (list: PeakOverrides['add'], peak: string, route: string) =>
         (list ?? []).some((o) => o.peak === peak && o.route === route);
+    const parks = readParks();
 
     const peaks = catalogue.map((peak) => {
         const routeIds = new Set(
@@ -301,12 +396,18 @@ const writePeaks = (tracks: { route: RouteData; points: TrackPoint[] }[]) => {
             .map((routeId) => ({ routeId, date: dates.get(routeId) ?? null }))
             // Oldest first: the first visit is the one that "conquered" the summit.
             .sort((a, b) => (a.date ?? '').localeCompare(b.date ?? ''));
-        return { ...peak, visits };
+        return { ...peak, park: parkOf(peak, parks), visits };
     });
 
-    fs.writeFileSync(PEAKS_OUT_FILE, JSON.stringify({ peaks }));
+    fs.writeFileSync(
+        PEAKS_OUT_FILE,
+        JSON.stringify({ parks: parks.map(({ id, name }) => ({ id, name })), peaks }),
+    );
     const visited = peaks.filter((p) => p.visits.length).length;
-    console.log(`${visited} de ${peaks.length} cumbres alcanzadas, en ${PEAKS_OUT_FILE}`);
+    const inParks = peaks.filter((p) => p.park).length;
+    console.log(
+        `${visited} de ${peaks.length} cumbres alcanzadas, ${inParks} en parques, en ${PEAKS_OUT_FILE}`,
+    );
 };
 
 const main = () => {

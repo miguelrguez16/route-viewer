@@ -11,6 +11,9 @@ npm install
 npm run parse
 ```
 
+In VS Code, the default build task **Parse GPX Files** (`.vscode/tasks.json`) runs the
+same command.
+
 It writes:
 
 - `../src/data/routes.json`: one entry per route with its date, duration, distance,
@@ -26,7 +29,7 @@ The route id is the GPX file name, so keep file names stable.
 
 1. Download the GPX from Wikiloc into `gpx-files/`.
 2. Run `npm run parse`.
-3. Commit the new GPX, `src/data/routes.json` and `public/gpx/`.
+3. Commit the new GPX, `src/data/routes.json`, `src/data/peaks.json` and `public/gpx/`.
 
 ## How the numbers are computed
 
@@ -55,4 +58,5 @@ A route reaches a summit when its full track passes within 150 m of it, or withi
 { "add": [{ "peak": "pico-trigueiro", "route": "<route id>" }], "remove": [] }
 ```
 
-`npm run typecheck` checks the script with TypeScript.
+`npm run typecheck` checks the script with TypeScript. Lint and formatting run from the
+root of the repo (`npm run lint`, `npm run format`), which covers this folder too.

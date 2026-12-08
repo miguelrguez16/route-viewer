@@ -25,6 +25,8 @@ export interface Peak {
     // Number in "Las 100 montañas más guapas de Asturias".
     cien: number | null;
     shared: string | null;
+    // Natural park (or the national park) the summit is in; null outside them.
+    park: string | null;
     // IGN gazetteer position: near the summit, not always on it.
     lat: number | null;
     lng: number | null;
@@ -34,6 +36,16 @@ export interface Peak {
 
 export const PEAKS = data.peaks as Peak[];
 
+export interface Park {
+    id: string;
+    name: string;
+}
+
+export const PARKS = data.parks as Park[];
+
+// The summits can be grouped by the cordal to climb them with or by park.
+export type GroupBy = 'cordal' | 'park';
+
 export interface Cordal {
     id: string;
     name: string;
@@ -41,7 +53,7 @@ export interface Cordal {
     // Highest first.
     peaks: Peak[];
     visited: number;
-    // True for the "other summits" group of a zone.
+    // True for the group of a zone with the summits outside any cordal (or park).
     isOther: boolean;
 }
 
@@ -60,14 +72,20 @@ const slug = (text: string) =>
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-|-$/g, '');
 
-const otherName = (zone: Zone) => `Otras cumbres · ${zone}`;
+const parkNames = new Map(PARKS.map((p) => [p.id, p.name]));
 
-// Groups the summits by cordal. Each zone lists its cordales from the highest
-// summit down, with the summits outside any main cordal in a last group.
-export const groupCordales = (peaks: Peak[]): Cordal[] => {
+const groupName = (peak: Peak, by: GroupBy): string | null =>
+    by === 'cordal' ? peak.cordal : peak.park && (parkNames.get(peak.park) ?? peak.park);
+
+const otherName = (zone: Zone, by: GroupBy) =>
+    by === 'cordal' ? `Otras cumbres · ${zone}` : `Fuera de parques · ${zone}`;
+
+// Groups the summits by cordal (or by park). Each zone lists its groups from
+// the highest summit down, with the summits outside them in a last group.
+export const groupCordales = (peaks: Peak[], by: GroupBy = 'cordal'): Cordal[] => {
     const groups = new Map<string, Peak[]>();
     for (const peak of peaks) {
-        const name = peak.cordal ?? otherName(peak.zone);
+        const name = groupName(peak, by) ?? otherName(peak.zone, by);
         const list = groups.get(name);
         if (list) list.push(peak);
         else groups.set(name, [peak]);
@@ -84,7 +102,7 @@ export const groupCordales = (peaks: Peak[]): Cordal[] => {
             zone,
             peaks: sorted,
             visited: sorted.filter(isVisited).length,
-            isOther: list[0].cordal === null,
+            isOther: groupName(list[0], by) === null,
         };
     });
     return cordales.sort(
