@@ -47,6 +47,7 @@ export const CordalesScreen = ({ cordalId }: CordalesScreenProps) => {
         const test = CHALLENGES.find((c) => c.id === challenge)!.test;
         return PEAKS.filter(test);
     }, [challenge]);
+
     const cordales = useMemo(() => groupCordales(peaks), [peaks]);
 
     const cordal: Cordal | undefined =
@@ -77,7 +78,7 @@ export const CordalesScreen = ({ cordalId }: CordalesScreenProps) => {
         <div className="cordales-screen">
             <header className="cordales-header">
                 <AppLink className="cordales-back" to="/">
-                    ← Mapa de rutas
+                    Mapa de rutas
                 </AppLink>
                 <div className="cordales-heading">
                     <h1>Cordales de Asturias</h1>

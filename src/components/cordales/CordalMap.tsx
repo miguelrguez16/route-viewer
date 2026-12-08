@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
-import { CircleMarker, MapContainer, Polyline, TileLayer, Tooltip, useMap } from 'react-leaflet';
+import { CircleMarker, MapContainer, Polyline, Tooltip, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { isVisited, type Cordal } from '../../data/peaks';
 import { getRouteById } from '../../data/routes';
+import { LayerSelector } from '../map/LayerSelector';
+import { ASTURIAS_CENTER } from '../../data/points';
 
 // Also used by the legend in CordalesScreen.css (.dot.visited / .dot.pending).
 const PEAK_COLORS = { visited: '#15803d', pending: '#dc2626' };
-
-const ASTURIAS_CENTER: [number, number] = [43.25, -5.85];
 
 // Moves the map to the summits of the cordal whenever the cordal changes.
 const FitToCordal = ({ cordal }: { cordal: Cordal }) => {
@@ -41,12 +41,7 @@ export const CordalMap = ({ cordal, selectedPeakId, onSelectPeak }: CordalMapPro
             scrollWheelZoom={true}
             className="cordal-map"
         >
-            <TileLayer
-                url="https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png"
-                attribution='&copy; <a href="https://opentopomap.org">OpenTopoMap</a>, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-                maxNativeZoom={17}
-                maxZoom={18}
-            />
+            <LayerSelector />
             <FitToCordal cordal={cordal} />
             {routes.map((route) => (
                 <Polyline
