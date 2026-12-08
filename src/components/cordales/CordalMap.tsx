@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import {
     CircleMarker,
-    LayerGroup,
     LayersControl,
     MapContainer,
     Polyline,
@@ -16,9 +15,9 @@ import { getRouteById } from '../../data/routes';
 // Also used by the legend in CordalesScreen.css (.dot.visited / .dot.pending).
 const PEAK_COLORS = { visited: '#15803d', pending: '#dc2626' };
 
-const CARTO_ATTRIBUTION =
-    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
 const ESRI_ATTRIBUTION = 'Tiles &copy; <a href="https://www.esri.com/">Esri</a>';
+const OPENTOPOMAP_ATTRIBUTION =
+    'Map data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Map style: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)';
 
 const ASTURIAS_CENTER: [number, number] = [43.25, -5.85];
 
@@ -55,28 +54,20 @@ export const CordalMap = ({ cordal, selectedPeakId, onSelectPeak }: CordalMapPro
             className="cordal-map"
         >
             <LayersControl position="topright">
-                {/* Default: a clean basemap with the terrain shaded on top, so the
-                    relief shows without the clutter of a full topographic map. */}
-                <LayersControl.BaseLayer checked name="Relieve">
-                    <LayerGroup>
-                        <TileLayer
-                            url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-                            attribution={`${CARTO_ATTRIBUTION}, ${ESRI_ATTRIBUTION}`}
-                            maxZoom={18}
-                        />
-                        <TileLayer
-                            url="https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}"
-                            opacity={0.35}
-                            maxNativeZoom={16}
-                            maxZoom={18}
-                        />
-                    </LayerGroup>
-                </LayersControl.BaseLayer>
-                <LayersControl.BaseLayer name="Topográfico">
+                {/* None of these tile providers needs an API key. */}
+                <LayersControl.BaseLayer checked name="Topográfico">
                     <TileLayer
                         url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
                         attribution={ESRI_ATTRIBUTION}
                         maxZoom={18}
+                    />
+                </LayersControl.BaseLayer>
+                <LayersControl.BaseLayer name="Relieve">
+                    <TileLayer
+                        url="https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png"
+                        subdomains="abc"
+                        attribution={OPENTOPOMAP_ATTRIBUTION}
+                        maxZoom={17}
                     />
                 </LayersControl.BaseLayer>
                 <LayersControl.BaseLayer name="Satélite">
