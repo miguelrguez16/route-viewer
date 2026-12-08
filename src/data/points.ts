@@ -1,1 +1,1 @@
-export const ASTURIAS_CENTER: [number, number] = [43.25, -5.85];
+export const ASTURIAS_CENTER: [number, number] = [43.36227016055732, -5.848699146428481];
