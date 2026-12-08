@@ -10,6 +10,7 @@ import {
     isVisited,
     type Challenge,
     type Cordal,
+    type GroupBy,
     type Peak,
 } from '../../data/peaks';
 import { getRouteById } from '../../data/routes';
@@ -33,12 +34,32 @@ const Progress = ({ done, total }: { done: number; total: number }) => (
     </span>
 );
 
+// The same screen lists the summits by cordal (/cordales) or by park (/parques).
+const GROUPINGS: { id: GroupBy; label: string; path: string; title: string; noun: string }[] = [
+    {
+        id: 'cordal',
+        label: 'Por cordal',
+        path: '/cordales',
+        title: 'Cordales de Asturias',
+        noun: 'cordales',
+    },
+    {
+        id: 'park',
+        label: 'Por parque',
+        path: '/parques',
+        title: 'Parques naturales de Asturias',
+        noun: 'parques',
+    },
+];
+
 interface CordalesScreenProps {
-    // Cordal picked in the URL (/cordales/<id>); the first started cordal otherwise.
+    groupBy: GroupBy;
+    // Group picked in the URL (/cordales/<id>, /parques/<id>); the first started one otherwise.
     cordalId: string | null;
 }
 
-export const CordalesScreen = ({ cordalId }: CordalesScreenProps) => {
+export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
+    const grouping = GROUPINGS.find((g) => g.id === groupBy)!;
     const { setSelectedRouteId, setSelectedYear, setRouteNameFilter } = useFilter();
     const [challenge, setChallenge] = useState<Challenge>('all');
     const [selectedPeakId, setSelectedPeakId] = useState<string | null>(null);
@@ -48,7 +69,7 @@ export const CordalesScreen = ({ cordalId }: CordalesScreenProps) => {
         return PEAKS.filter(test);
     }, [challenge]);
 
-    const cordales = useMemo(() => groupCordales(peaks), [peaks]);
+    const cordales = useMemo(() => groupCordales(peaks, groupBy), [peaks, groupBy]);
 
     const cordal: Cordal | undefined =
         cordales.find((c) => c.id === cordalId) ??
@@ -81,17 +102,29 @@ export const CordalesScreen = ({ cordalId }: CordalesScreenProps) => {
                     Mapa de rutas
                 </AppLink>
                 <div className="cordales-heading">
-                    <h1>Cordales de Asturias</h1>
+                    <h1>{grouping.title}</h1>
                     <p>
                         {visitedCount} de {peaks.length} cumbres pisadas · {startedCount} de{' '}
-                        {mainCount} cordales empezados
+                        {mainCount} {grouping.noun} empezados
                     </p>
                 </div>
                 <ThemeToggle />
             </header>
 
             <div className="cordales-body">
-                <aside className="cordales-list" aria-label="Cordales">
+                <aside className="cordales-list" aria-label={grouping.title}>
+                    <nav className="cordales-challenges cordales-grouping">
+                        {GROUPINGS.map((g) => (
+                            <AppLink
+                                key={g.id}
+                                to={g.path}
+                                className={g.id === groupBy ? 'active' : ''}
+                                aria-current={g.id === groupBy ? 'page' : undefined}
+                            >
+                                {g.label}
+                            </AppLink>
+                        ))}
+                    </nav>
                     <div className="cordales-challenges" role="tablist">
                         {CHALLENGES.map((c) => (
                             <button
@@ -123,7 +156,7 @@ export const CordalesScreen = ({ cordalId }: CordalesScreenProps) => {
                                     {inZone.map((c) => (
                                         <li key={c.id}>
                                             <AppLink
-                                                to={`/cordales/${c.id}`}
+                                                to={`${grouping.path}/${c.id}`}
                                                 className={`cordal-item${c.id === cordal?.id ? ' active' : ''}${c.isOther ? ' other' : ''}`}
                                                 aria-current={
                                                     c.id === cordal?.id ? 'page' : undefined
