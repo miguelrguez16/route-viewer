@@ -3,5 +3,10 @@
     "singleQuote": true,
     "tabWidth": 4,
     "printWidth": 100,
-    "ignorePatterns": ["src/data/routes.json", "package-lock.json"]
+    "ignorePatterns": [
+        "src/data/routes.json",
+        "src/data/peaks.json",
+        "data-parser/peaks/cumbres-asturias.json",
+        "package-lock.json"
+    ]
 }

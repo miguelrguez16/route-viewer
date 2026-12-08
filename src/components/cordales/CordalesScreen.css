@@ -1,0 +1,381 @@
+.cordales-screen {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Header */
+.cordales-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 20px;
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cordales-back {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.cordales-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.cordales-heading h1 {
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.cordales-heading p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Body: list on the left, detail on the right */
+.cordales-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    min-height: 0;
+}
+
+.cordales-list {
+    overflow-y: auto;
+    padding: 12px;
+    background: var(--bg-primary);
+    border-right: 1px solid var(--border-color);
+}
+
+.cordales-challenges {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+    padding: 3px;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+}
+
+.cordales-challenges button {
+    flex: 1;
+    padding: 6px 4px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.cordales-challenges button.active {
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    box-shadow: 0 1px 3px var(--shadow-color);
+    font-weight: 600;
+}
+
+.cordales-zone + .cordales-zone {
+    margin-top: 14px;
+}
+
+.cordales-zone h2 {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 8px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.cordales-zone ul {
+    list-style: none;
+}
+
+.cordal-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 8px;
+    padding: 7px 8px;
+    border-radius: 6px;
+    color: var(--text-primary);
+}
+
+.cordal-item:hover {
+    background: var(--bg-secondary);
+    text-decoration: none;
+}
+
+.cordal-item.active {
+    background: var(--bg-secondary);
+    box-shadow: inset 3px 0 0 var(--primary-color);
+}
+
+.cordal-item.other .cordal-item-name {
+    font-style: italic;
+    color: var(--text-secondary);
+}
+
+.cordal-item-name {
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cordal-item-count {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.cordal-progress {
+    grid-column: 1 / -1;
+    height: 4px;
+    background: var(--border-color);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.cordal-progress-bar {
+    display: block;
+    height: 100%;
+    background: var(--success-color);
+}
+
+/* Detail */
+.cordal-detail {
+    overflow-y: auto;
+    padding: 16px 20px 24px;
+}
+
+.cordal-detail.empty {
+    color: var(--text-secondary);
+}
+
+.cordal-detail-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.cordal-detail-head h2 {
+    font-size: 22px;
+}
+
+.cordal-detail-head p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.cordal-detail-score {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.cordal-detail-score strong {
+    display: block;
+    font-size: 24px;
+}
+
+.cordal-detail-score span {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.cordal-map-wrap {
+    position: relative;
+    margin-bottom: 16px;
+}
+
+.cordal-map {
+    height: 360px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.cordal-map-legend {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    z-index: 400;
+    display: flex;
+    gap: 12px;
+    padding: 4px 10px;
+    font-size: 12px;
+    background: var(--bg-primary);
+    border-radius: 12px;
+    box-shadow: 0 1px 4px var(--shadow-color);
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 4px;
+    vertical-align: -1px;
+    border-radius: 50%;
+}
+
+.dot.visited {
+    background: #15803d;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px #15803d;
+}
+
+.dot.pending {
+    background: #dc2626;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px #dc2626;
+}
+
+/* Table */
+.cordal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.cordal-table th {
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cordal-table td {
+    padding: 8px 10px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cordal-table tr:last-child td {
+    border-bottom: none;
+}
+
+.cordal-table tbody tr {
+    cursor: pointer;
+}
+
+.cordal-table tbody tr:hover,
+.cordal-table tbody tr.selected {
+    background: var(--bg-secondary);
+}
+
+.cordal-table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.peak-name {
+    font-weight: 500;
+}
+
+.cordal-table tr.visited .peak-name::before {
+    content: '▲ ';
+    color: #15803d;
+}
+
+.cordal-table tr.pending .peak-name::before {
+    content: '▲ ';
+    color: #dc2626;
+}
+
+.peak-badge {
+    margin-left: 6px;
+    padding: 1px 6px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.peak-shared {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.peak-route {
+    display: block;
+    padding: 0;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    color: var(--success-color);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.peak-route span {
+    display: block;
+    font-size: 12px;
+    color: var(--primary-color);
+}
+
+.peak-route:hover span {
+    text-decoration: underline;
+}
+
+.peak-pending {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.cordal-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Phones and tablets: list on top, detail below */
+@media (max-width: 768px) {
+    .cordales-header {
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .cordales-heading h1 {
+        font-size: 17px;
+    }
+
+    .cordales-body {
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    .cordales-list {
+        max-height: 38vh;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        flex-shrink: 0;
+    }
+
+    .cordal-detail {
+        overflow: visible;
+        padding: 12px;
+    }
+
+    .cordal-map {
+        height: 280px;
+    }
+
+    .hide-sm {
+        display: none;
+    }
+}

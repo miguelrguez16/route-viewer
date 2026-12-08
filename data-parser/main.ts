@@ -2,6 +2,8 @@
 //   - ../src/data/routes.json: one entry per route with its stats and a
 //     simplified track
 //   - ../public/gpx/<id>.gpx: a copy of each GPX for the "Descargar GPX" button
+//   - ../src/data/peaks.json: the Asturian summit catalogue in peaks/, with the
+//     routes that reach each summit
 //
 // Run with `npm run parse` (Node 22.18+ runs this TypeScript file directly).
 import * as fs from 'node:fs';
@@ -12,6 +14,9 @@ import { DOMParser } from '@xmldom/xmldom';
 const GPX_DIR = path.join(import.meta.dirname, 'gpx-files');
 const OUT_FILE = path.join(import.meta.dirname, '..', 'src', 'data', 'routes.json');
 const PUBLIC_GPX_DIR = path.join(import.meta.dirname, '..', 'public', 'gpx');
+const PEAKS_CATALOG = path.join(import.meta.dirname, 'peaks', 'cumbres-asturias.json');
+const PEAKS_OVERRIDES = path.join(import.meta.dirname, 'peaks', 'overrides.json');
+const PEAKS_OUT_FILE = path.join(import.meta.dirname, '..', 'src', 'data', 'peaks.json');
 
 // Douglas-Peucker tolerance for the track drawn on the map, in metres.
 const SIMPLIFY_TOLERANCE_M = 4;
@@ -134,7 +139,7 @@ const cleanDescription = (raw: string | undefined, name: string) => {
         .trim();
 };
 
-const parseFile = (file: string): RouteData => {
+const parseFile = (file: string): { route: RouteData; points: TrackPoint[] } => {
     const xml = fs.readFileSync(path.join(GPX_DIR, file), 'utf8');
     const doc = new DOMParser().parseFromString(xml, 'text/xml');
     const id = path.basename(file, '.gpx');
@@ -205,7 +210,7 @@ const parseFile = (file: string): RouteData => {
         round(cumulative[i] / 1000, 2),
     ]);
 
-    return {
+    const route: RouteData = {
         id,
         name,
         description,
@@ -219,11 +224,95 @@ const parseFile = (file: string): RouteData => {
         peak: [round(peak.lat, 5), round(peak.lng, 5)],
         coords,
     };
+    return { route, points };
+};
+
+// A summit of the catalogue in peaks/. The coordinates come from the IGN
+// gazetteer, which places the name label and not always the summit itself.
+interface Peak {
+    id: string;
+    name: string;
+    cordal: string | null;
+    sector: string | null;
+    zone: string;
+    concejo: string;
+    alt: number;
+    prom: number | null;
+    cien: number | null;
+    shared: string | null;
+    lat: number | null;
+    lng: number | null;
+}
+
+interface PeakVisit {
+    routeId: string;
+    date: string | null;
+}
+
+// A track reaches a summit when it passes within PEAK_NEAR_M of its point, or
+// within PEAK_FAR_M at an altitude no more than PEAK_ALT_TOLERANCE_M away from
+// the summit's (the IGN label can sit a few hundred metres off the top).
+const PEAK_NEAR_M = 150;
+const PEAK_FAR_M = 500;
+const PEAK_ALT_TOLERANCE_M = 40;
+
+const reachesPeak = (points: TrackPoint[], peak: Peak): boolean => {
+    if (peak.lat === null || peak.lng === null) return false;
+    const target: TrackPoint = { lat: peak.lat, lng: peak.lng, alt: peak.alt, time: null };
+    // Cheap bounding box first: 0.006° of latitude is ~670 m.
+    const dLat = 0.006;
+    const dLng = 0.008;
+    return points.some((p) => {
+        if (Math.abs(p.lat - target.lat) > dLat || Math.abs(p.lng - target.lng) > dLng) {
+            return false;
+        }
+        const d = haversineM(p, target);
+        return (
+            d <= PEAK_NEAR_M ||
+            (d <= PEAK_FAR_M && Math.abs(p.alt - peak.alt) <= PEAK_ALT_TOLERANCE_M)
+        );
+    });
+};
+
+// Manual fixes for what the distance check gets wrong:
+// { "add": [{ "peak": "<peak id>", "route": "<route id>" }], "remove": [...] }
+interface PeakOverrides {
+    add?: { peak: string; route: string }[];
+    remove?: { peak: string; route: string }[];
+}
+
+const writePeaks = (tracks: { route: RouteData; points: TrackPoint[] }[]) => {
+    if (!fs.existsSync(PEAKS_CATALOG)) return;
+    const catalogue: Peak[] = JSON.parse(fs.readFileSync(PEAKS_CATALOG, 'utf8'));
+    const overrides: PeakOverrides = fs.existsSync(PEAKS_OVERRIDES)
+        ? JSON.parse(fs.readFileSync(PEAKS_OVERRIDES, 'utf8'))
+        : {};
+    const dates = new Map(tracks.map(({ route }) => [route.id, route.date]));
+    const isPair = (list: PeakOverrides['add'], peak: string, route: string) =>
+        (list ?? []).some((o) => o.peak === peak && o.route === route);
+
+    const peaks = catalogue.map((peak) => {
+        const routeIds = new Set(
+            tracks.filter(({ points }) => reachesPeak(points, peak)).map(({ route }) => route.id),
+        );
+        for (const o of overrides.add ?? []) if (o.peak === peak.id) routeIds.add(o.route);
+        const visits: PeakVisit[] = [...routeIds]
+            .filter((routeId) => dates.has(routeId) && !isPair(overrides.remove, peak.id, routeId))
+            .map((routeId) => ({ routeId, date: dates.get(routeId) ?? null }))
+            // Oldest first: the first visit is the one that "conquered" the summit.
+            .sort((a, b) => (a.date ?? '').localeCompare(b.date ?? ''));
+        return { ...peak, visits };
+    });
+
+    fs.writeFileSync(PEAKS_OUT_FILE, JSON.stringify({ peaks }));
+    const visited = peaks.filter((p) => p.visits.length).length;
+    console.log(`${visited} de ${peaks.length} cumbres alcanzadas, en ${PEAKS_OUT_FILE}`);
 };
 
 const main = () => {
     const files = fs.readdirSync(GPX_DIR).filter((f) => f.toLowerCase().endsWith('.gpx'));
     const routes: RouteData[] = [];
+    const tracks: { route: RouteData; points: TrackPoint[] }[] = [];
     let failed = 0;
 
     fs.rmSync(PUBLIC_GPX_DIR, { recursive: true, force: true });
@@ -231,8 +320,10 @@ const main = () => {
 
     for (const file of files) {
         try {
-            const route = parseFile(file);
+            const track = parseFile(file);
+            const { route } = track;
             routes.push(route);
+            tracks.push(track);
             fs.copyFileSync(path.join(GPX_DIR, file), path.join(PUBLIC_GPX_DIR, `${route.id}.gpx`));
             console.log(
                 `✓ ${route.id}: ${route.date?.slice(0, 10) ?? 'sin fecha'}, ` +
@@ -251,6 +342,7 @@ const main = () => {
     fs.writeFileSync(OUT_FILE, JSON.stringify({ routes }));
     const sizeKb = Math.round(fs.statSync(OUT_FILE).size / 1024);
     console.log(`\n${routes.length} rutas guardadas en ${OUT_FILE} (${sizeKb} KB)`);
+    writePeaks(tracks);
     if (failed) {
         console.error(`${failed} ficheros con errores`);
         process.exitCode = 1;

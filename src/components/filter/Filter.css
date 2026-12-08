@@ -65,7 +65,7 @@
 @media (max-width: 768px) {
     .search-box {
         top: 12px;
-        left: 110px;
+        left: 154px;
         right: 60px;
         transform: none;
         width: auto;
@@ -76,7 +76,7 @@
 @media (max-width: 480px) {
     .search-box {
         top: 8px;
-        left: 100px;
+        left: 140px;
         right: 52px;
     }
 }
