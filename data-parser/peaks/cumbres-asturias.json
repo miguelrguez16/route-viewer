@@ -276,8 +276,8 @@
   "prom": 35,
   "cien": null,
   "shared": null,
-  "lat": 43.08991,
-  "lng": -5.1272
+  "lat": null,
+  "lng": null
  },
  {
   "id": "torre-del-torco",
@@ -570,8 +570,8 @@
   "prom": 40,
   "cien": 75,
   "shared": "León",
-  "lat": 43.08228,
-  "lng": -5.94708
+  "lat": null,
+  "lng": null
  },
  {
   "id": "torre-de-la-canal-parda",
@@ -808,8 +808,8 @@
   "prom": 336,
   "cien": 17,
   "shared": "León",
-  "lat": 43.04413,
-  "lng": -6.19159
+  "lat": null,
+  "lng": null
  },
  {
   "id": "pico-del-cornon",
@@ -935,7 +935,7 @@
   "cien": null,
   "shared": null,
   "lat": 43.03168,
-  "lng": -5.94861
+  "lng": -5.94726
  },
  {
   "id": "pena-ten",
@@ -990,8 +990,8 @@
   "prom": 153,
   "cien": null,
   "shared": null,
-  "lat": 43.03949,
-  "lng": -5.91339
+  "lat": 43.0385,
+  "lng": -5.91204
  },
  {
   "id": "la-verdelluenga",
@@ -1144,7 +1144,7 @@
   "prom": 55,
   "cien": 31,
   "shared": null,
-  "lat": 43.04169,
+  "lat": 43.0407,
   "lng": -5.9071
  },
  {
@@ -1424,8 +1424,8 @@
   "prom": 41,
   "cien": null,
   "shared": "León",
-  "lat": 43.03192,
-  "lng": -6.31598
+  "lat": 43.03093,
+  "lng": -6.31463
  },
  {
   "id": "pena-cigacha",
@@ -1676,8 +1676,8 @@
   "prom": 153,
   "cien": null,
   "shared": "León",
-  "lat": 43.23151,
-  "lng": -5.96283
+  "lat": null,
+  "lng": null
  },
  {
   "id": "las-malatas",
@@ -2125,7 +2125,7 @@
   "cien": 86,
   "shared": "León",
   "lat": 43.03149,
-  "lng": -5.58581
+  "lng": -5.58041
  },
  {
   "id": "pena-rogueira",
@@ -2209,7 +2209,7 @@
   "cien": null,
   "shared": null,
   "lat": 43.04529,
-  "lng": -6.29053
+  "lng": -6.29458
  },
  {
   "id": "pico-turrunteira-o-cebreiros",
@@ -2586,8 +2586,8 @@
   "prom": 70,
   "cien": null,
   "shared": "León",
-  "lat": 43.1059,
-  "lng": -6.29541
+  "lat": null,
+  "lng": null
  },
  {
   "id": "pico-la-cabritera-o-picon-de-la-maea-alta",
@@ -2615,7 +2615,7 @@
   "cien": 69,
   "shared": null,
   "lat": 43.00049,
-  "lng": -5.87781
+  "lng": -5.87646
  },
  {
   "id": "altos-de-morteiro",
@@ -2796,8 +2796,8 @@
   "prom": 120,
   "cien": null,
   "shared": null,
-  "lat": 43.0047,
-  "lng": -5.85828
+  "lat": 43.00371,
+  "lng": -5.85693
  },
  {
   "id": "pico-del-barradal-o-del-negron",
@@ -2894,7 +2894,7 @@
   "prom": 80,
   "cien": null,
   "shared": null,
-  "lat": 43.0575,
+  "lat": 43.05651,
   "lng": -6.1416
  },
  {
@@ -3258,7 +3258,7 @@
   "prom": 165,
   "cien": null,
   "shared": null,
-  "lat": 42.95752,
+  "lat": 42.95653,
   "lng": -6.5285
  },
  {
@@ -3272,8 +3272,8 @@
   "prom": 342,
   "cien": null,
   "shared": "León",
-  "lat": 43.24652,
-  "lng": -6.43799
+  "lat": null,
+  "lng": null
  },
  {
   "id": "pico-retrinon",
@@ -3328,8 +3328,8 @@
   "prom": 38,
   "cien": null,
   "shared": null,
-  "lat": 43.09589,
-  "lng": -5.3053
+  "lat": 43.0949,
+  "lng": -5.30395
  },
  {
   "id": "penon-vachalcampo",
@@ -3384,8 +3384,8 @@
   "prom": 32,
   "cien": null,
   "shared": null,
-  "lat": 43.12891,
-  "lng": -6.3501
+  "lat": null,
+  "lng": null
  },
  {
   "id": "pico-celleros",
@@ -4042,8 +4042,8 @@
   "prom": 132,
   "cien": null,
   "shared": null,
-  "lat": 43.09589,
-  "lng": -5.3053
+  "lat": 43.0949,
+  "lng": -5.30395
  },
  {
   "id": "pico-las-cuerdas",
@@ -4084,8 +4084,8 @@
   "prom": 30,
   "cien": null,
   "shared": null,
-  "lat": 43.11627,
-  "lng": -6.30261
+  "lat": null,
+  "lng": null
  },
  {
   "id": "boca-rodrigueiru",
@@ -4308,8 +4308,8 @@
   "prom": 43,
   "cien": null,
   "shared": null,
-  "lat": 43.1759,
-  "lng": -5.39838
+  "lat": null,
+  "lng": null
  },
  {
   "id": "pico-el-castiello",
@@ -4322,8 +4322,8 @@
   "prom": 31,
   "cien": null,
   "shared": null,
-  "lat": 43.11469,
-  "lng": -5.32428
+  "lat": null,
+  "lng": null
  },
  {
   "id": "picu-lluengo",
@@ -4420,8 +4420,8 @@
   "prom": 34,
   "cien": null,
   "shared": null,
-  "lat": 43.18628,
-  "lng": -5.2453
+  "lat": 43.18826,
+  "lng": -5.2507
  },
  {
   "id": "pico-la-filtrosa",
@@ -5106,8 +5106,8 @@
   "prom": 55,
   "cien": null,
   "shared": null,
-  "lat": 43.18591,
-  "lng": -5.21899
+  "lat": 43.18393,
+  "lng": -5.21764
  },
  {
   "id": "juracao-de-beresna",
@@ -5470,8 +5470,8 @@
   "prom": 60,
   "cien": null,
   "shared": null,
-  "lat": 43.14191,
-  "lng": -5.40417
+  "lat": null,
+  "lng": null
  },
  {
   "id": "becerrera-de-atambos",
@@ -5596,8 +5596,8 @@
   "prom": 30,
   "cien": null,
   "shared": null,
-  "lat": 43.2287,
-  "lng": -5.32349
+  "lat": null,
+  "lng": null
  },
  {
   "id": "pico-santiago",
@@ -5723,7 +5723,7 @@
   "cien": null,
   "shared": null,
   "lat": 43.06073,
-  "lng": -5.91791
+  "lng": -5.91656
  },
  {
   "id": "pico-san-miguel-monte-brachiniecha",
@@ -5750,8 +5750,8 @@
   "prom": 30,
   "cien": null,
   "shared": null,
-  "lat": 43.05689,
-  "lng": -6.10528
+  "lat": 43.0559,
+  "lng": -6.10393
  },
  {
   "id": "pico-el-comal-sierros-de-la-ganguina",
@@ -6450,8 +6450,8 @@
   "prom": 53,
   "cien": null,
   "shared": "León",
-  "lat": 43.18048,
-  "lng": -6.18121
+  "lat": null,
+  "lng": null
  },
  {
   "id": "pico-el-cuernu",
@@ -6478,7 +6478,7 @@
   "prom": 97,
   "cien": null,
   "shared": null,
-  "lat": 43.07288,
+  "lat": 43.07189,
   "lng": -5.45361
  },
  {
@@ -6968,8 +6968,8 @@
   "prom": 39,
   "cien": null,
   "shared": null,
-  "lat": 43.3681,
-  "lng": -5.12311
+  "lat": null,
+  "lng": null
  },
  {
   "id": "porron-de-viano",
@@ -7598,8 +7598,8 @@
   "prom": 381,
   "cien": 30,
   "shared": null,
-  "lat": 43.25269,
-  "lng": -5.84638
+  "lat": null,
+  "lng": null
  },
  {
   "id": "pico-la-horcadura",
@@ -7808,7 +7808,7 @@
   "prom": 87,
   "cien": null,
   "shared": null,
-  "lat": 43.22272,
+  "lat": 43.22173,
   "lng": -5.29749
  },
  {
@@ -7822,8 +7822,8 @@
   "prom": 48,
   "cien": null,
   "shared": null,
-  "lat": 43.19427,
-  "lng": -5.81158
+  "lat": null,
+  "lng": null
  },
  {
   "id": "pico-la-portiecha",
@@ -8088,8 +8088,8 @@
   "prom": 130,
   "cien": null,
   "shared": null,
-  "lat": 43.10712,
-  "lng": -6.24561
+  "lat": 43.10514,
+  "lng": -6.24426
  },
  {
   "id": "pico-de-surcio",
@@ -8228,8 +8228,8 @@
   "prom": 131,
   "cien": null,
   "shared": null,
-  "lat": 43.16467,
-  "lng": -6.32013
+  "lat": null,
+  "lng": null
  },
  {
   "id": "pico-vizcares",
@@ -8914,7 +8914,7 @@
   "prom": 124,
   "cien": null,
   "shared": null,
-  "lat": 43.19769,
+  "lat": 43.1967,
   "lng": -5.50098
  },
  {
@@ -9866,8 +9866,8 @@
   "prom": 168,
   "cien": 85,
   "shared": null,
-  "lat": 43.27649,
-  "lng": -6.31152
+  "lat": null,
+  "lng": null
  },
  {
   "id": "pico-el-cordal",
@@ -10020,8 +10020,8 @@
   "prom": 162,
   "cien": null,
   "shared": null,
-  "lat": 43.28912,
-  "lng": -5.3653
+  "lat": null,
+  "lng": null
  },
  {
   "id": "pico-las-cruces",
@@ -10034,8 +10034,8 @@
   "prom": 106,
   "cien": null,
   "shared": null,
-  "lat": 43.20392,
-  "lng": -5.81628
+  "lat": null,
+  "lng": null
  },
  {
   "id": "pico-outeiro-grande-o-pico-pousadoiro",
@@ -10118,8 +10118,8 @@
   "prom": 239,
   "cien": null,
   "shared": null,
-  "lat": 43.4353,
-  "lng": -6.35669
+  "lat": null,
+  "lng": null
  },
  {
   "id": "pico-buron",
@@ -10258,8 +10258,8 @@
   "prom": 139,
   "cien": null,
   "shared": null,
-  "lat": 43.42792,
-  "lng": -5.16791
+  "lat": null,
+  "lng": null
  },
  {
   "id": "pico-haya-o-trespandiu",
@@ -11112,8 +11112,8 @@
   "prom": 250,
   "cien": null,
   "shared": null,
-  "lat": 43.48511,
-  "lng": -5.39899
+  "lat": null,
+  "lng": null
  },
  {
   "id": "alto-de-la-sierra-trexeos",
