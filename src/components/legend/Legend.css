@@ -167,7 +167,9 @@
     width: 18px;
     height: 6px;
     border-radius: 3px;
-    box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px var(--border-color);
+    box-shadow:
+        0 0 0 2px #ffffff,
+        0 0 0 3px var(--border-color);
 }
 
 @keyframes slideDown {
@@ -194,8 +196,6 @@
         font-size: 13px;
         margin-bottom: 10px;
     }
-
-
 }
 
 /* Mobile - Small screens */
@@ -227,11 +227,9 @@
         margin-bottom: 6px;
     }
 
-
     .altitude-stop {
         min-width: 20px;
     }
-
 
     .legend-item {
         gap: 6px;

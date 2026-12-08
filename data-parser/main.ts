@@ -119,13 +119,19 @@ const round = (value: number, decimals: number) => {
 };
 
 const cleanName = (raw: string | undefined) =>
-    (raw ?? '').replace(/^Wikiloc - /, '').replace(/ - Wikiloc$/, '').trim();
+    (raw ?? '')
+        .replace(/^Wikiloc - /, '')
+        .replace(/ - Wikiloc$/, '')
+        .trim();
 
 // Wikiloc repeats the route name as the first line of the description.
 const cleanDescription = (raw: string | undefined, name: string) => {
     const lines = (raw ?? '').split('\n').map((l) => l.trim());
     if (lines[0]?.toLowerCase() === name.toLowerCase()) lines.shift();
-    return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    return lines
+        .join('\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
 };
 
 const parseFile = (file: string): RouteData => {
@@ -134,7 +140,7 @@ const parseFile = (file: string): RouteData => {
     const id = path.basename(file, '.gpx');
 
     const tracks = gpx(doc as unknown as Document).features.filter(
-        (f) => f.properties?._gpxType === 'trk' && f.geometry
+        (f) => f.properties?._gpxType === 'trk' && f.geometry,
     );
     if (tracks.length === 0) throw new Error(`${file}: no track found`);
 
@@ -230,7 +236,7 @@ const main = () => {
             fs.copyFileSync(path.join(GPX_DIR, file), path.join(PUBLIC_GPX_DIR, `${route.id}.gpx`));
             console.log(
                 `✓ ${route.id}: ${route.date?.slice(0, 10) ?? 'sin fecha'}, ` +
-                    `${route.distanceKm} km, +${route.ascent} m, ${route.coords.length} puntos`
+                    `${route.distanceKm} km, +${route.ascent} m, ${route.coords.length} puntos`,
             );
         } catch (error) {
             failed++;

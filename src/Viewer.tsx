@@ -1,4 +1,3 @@
-
 import { Routes } from './components/routes/Routes';
 import { Legend } from './components/legend/Legend';
 import { ThemeToggle } from './components/theme/ThemeToggle';
@@ -10,9 +9,9 @@ import { Timeline } from './components/timeline/Timeline';
 import Filter from './components/filter/Filter';
 import { useFilter } from './context/FilterContext';
 import { useVisibleRoutes } from './hook/useVisibleRoutes';
-import './leaflet.css'
-import './Viewer.css'
-import { MapContainer, useMapEvents } from 'react-leaflet'
+import './leaflet.css';
+import './Viewer.css';
+import { MapContainer, useMapEvents } from 'react-leaflet';
 
 // Component to handle map events
 const MapEventHandler = ({ onZoom }: { onZoom: (zoom: number) => void }) => {
@@ -32,10 +31,10 @@ export const Viewer = () => {
 
     return (
         <div className="viewer-container">
-            <MapContainer 
-                center={oviedoCoordinates[0]} 
-                zoom={13} 
-                scrollWheelZoom={true} 
+            <MapContainer
+                center={oviedoCoordinates[0]}
+                zoom={13}
+                scrollWheelZoom={true}
                 style={{ height: '100vh', width: '100%' }}
                 className="route-map"
                 zoomControl={true}
@@ -55,7 +54,7 @@ export const Viewer = () => {
                 {/* Zoom to the routes of the year picked in the timeline */}
                 <FitToYear />
             </MapContainer>
-            
+
             {/* Legend */}
             <div className="legend-container">
                 <Legend />
@@ -75,5 +74,5 @@ export const Viewer = () => {
             {/* Route Info Panel */}
             <RouteInfo route={selectedRoute} />
         </div>
-    )
-}
+    );
+};

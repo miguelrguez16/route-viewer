@@ -114,7 +114,7 @@
     opacity: 1;
 }
 
-.timeline-year.active .timeline-bar:not([style*="background"]) {
+.timeline-year.active .timeline-bar:not([style*='background']) {
     background: var(--primary-color);
 }
 

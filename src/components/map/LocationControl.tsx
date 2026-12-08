@@ -14,7 +14,7 @@ export const LocationControl: React.FC = () => {
         navigator.geolocation.getCurrentPosition(
             (position) => {
                 const { latitude, longitude } = position.coords;
-                
+
                 // Center map on user location
                 map.setView([latitude, longitude], 15);
 
@@ -25,14 +25,14 @@ export const LocationControl: React.FC = () => {
                     color: '#ffffff',
                     weight: 2,
                     opacity: 1,
-                    fillOpacity: 0.8
+                    fillOpacity: 0.8,
                 })
                     .bindPopup('📍 Tu ubicación')
                     .addTo(map);
             },
             () => {
                 // Error handling
-            }
+            },
         );
     }, [map]);
 
@@ -40,10 +40,13 @@ export const LocationControl: React.FC = () => {
         // Create custom control
         const LocateControl = L.Control.extend({
             options: {
-                position: 'topright'
+                position: 'topright',
             },
             onAdd() {
-                const container = L.DomUtil.create('div', 'leaflet-bar leaflet-control location-control');
+                const container = L.DomUtil.create(
+                    'div',
+                    'leaflet-bar leaflet-control location-control',
+                );
                 const button = L.DomUtil.create('button', 'location-btn', container);
                 button.innerHTML = '📍';
                 button.title = 'Mi ubicación';
@@ -55,7 +58,7 @@ export const LocationControl: React.FC = () => {
                 });
 
                 return container;
-            }
+            },
         });
 
         const control = new LocateControl();

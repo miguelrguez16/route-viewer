@@ -47,7 +47,7 @@ export const FilterProvider: React.FC<FilterProviderProps> = ({ children }) => {
             return next;
         });
     }, []);
-    
+
     // Detect system theme preference
     const [theme, setTheme] = useState<ThemeType>(() => {
         if (typeof window !== 'undefined') {
@@ -81,14 +81,19 @@ export const FilterProvider: React.FC<FilterProviderProps> = ({ children }) => {
             favorites,
             toggleFavorite,
         }),
-        [routeNameFilter, zoomLevel, theme, selectedRouteId, selectedYear, colorMode, favorites, toggleFavorite]
+        [
+            routeNameFilter,
+            zoomLevel,
+            theme,
+            selectedRouteId,
+            selectedYear,
+            colorMode,
+            favorites,
+            toggleFavorite,
+        ],
     );
 
-    return (
-        <FilterContext.Provider value={value}>
-            {children}
-        </FilterContext.Provider>
-    );
+    return <FilterContext.Provider value={value}>{children}</FilterContext.Provider>;
 };
 
 export const useFilter = () => {

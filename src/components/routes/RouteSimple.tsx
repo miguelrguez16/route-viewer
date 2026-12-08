@@ -1,8 +1,8 @@
-import { Marker, Polyline, Popup, Tooltip } from "react-leaflet";
-import L from "leaflet";
-import { getColorByAltitude, getColorByYear, ROUTE_PANES } from "./routeStyle";
-import Waypoint from "./waypoint.svg";
-import React, { useMemo } from "react";
+import { Marker, Polyline, Popup, Tooltip } from 'react-leaflet';
+import L from 'leaflet';
+import { getColorByAltitude, getColorByYear, ROUTE_PANES } from './routeStyle';
+import Waypoint from './waypoint.svg';
+import React, { useMemo } from 'react';
 import { useFilter } from '../../context/FilterContext';
 import { ROUTE_YEARS, routeYear, type Route } from '../../data/routes';
 import './RouteSimple.css';
@@ -20,16 +20,16 @@ export const RouteSimple: React.FC<Props> = ({ route, hasSelection }) => {
     const isSelected = routeId === selectedRouteId;
     const positions = useMemo(
         () => route.coords.map(([lat, lng]) => [lat, lng] as [number, number]),
-        [route.coords]
+        [route.coords],
     );
     const year = routeYear(route);
 
     const waypointIcon = useMemo(() => {
-        const value = new Number(25 * zoomLevel / 20).valueOf();
+        const value = new Number((25 * zoomLevel) / 20).valueOf();
         return L.icon({
             iconUrl: Waypoint,
             iconSize: [value, value],
-            className: 'waypoint-marker'
+            className: 'waypoint-marker',
         });
     }, [zoomLevel]);
 
@@ -40,8 +40,11 @@ export const RouteSimple: React.FC<Props> = ({ route, hasSelection }) => {
     // Colour by the route's highest point on a fixed scale shared with the legend,
     // or by the year of the hike when the timeline asks for it.
     const baseColor = useMemo(
-        () => colorMode === 'year' ? getColorByYear(year, ROUTE_YEARS) : getColorByAltitude(topAltitude),
-        [colorMode, year, topAltitude]
+        () =>
+            colorMode === 'year'
+                ? getColorByYear(year, ROUTE_YEARS)
+                : getColorByAltitude(topAltitude),
+        [colorMode, year, topAltitude],
     );
 
     const { lineOptions, casingOptions } = useMemo(() => {
@@ -80,7 +83,9 @@ export const RouteSimple: React.FC<Props> = ({ route, hasSelection }) => {
                 <Tooltip sticky className="route-tooltip hover">
                     <div className="tooltip-content">
                         <strong>{name}</strong>
-                        <span>🏔️ {topAltitude} m{year !== null && ` · 📅 ${year}`}</span>
+                        <span>
+                            🏔️ {topAltitude} m{year !== null && ` · 📅 ${year}`}
+                        </span>
                     </div>
                 </Tooltip>
             )}
@@ -145,7 +150,7 @@ export const RouteSimple: React.FC<Props> = ({ route, hasSelection }) => {
                     },
                     click: () => {
                         setSelectedRouteId(routeId);
-                    }
+                    },
                 }}
             />
         </>

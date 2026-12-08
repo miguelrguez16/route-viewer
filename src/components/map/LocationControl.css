@@ -38,8 +38,8 @@
 }
 
 /* Light theme */
-[data-theme="light"] .location-control,
-[data-theme="light"] .location-btn {
+[data-theme='light'] .location-control,
+[data-theme='light'] .location-btn {
     --bg-primary: #ffffff;
     --bg-secondary: #f5f5f5;
     --text-primary: #1a1a1a;
@@ -48,8 +48,8 @@
 }
 
 /* Dark theme */
-[data-theme="dark"] .location-control,
-[data-theme="dark"] .location-btn {
+[data-theme='dark'] .location-control,
+[data-theme='dark'] .location-btn {
     --bg-primary: #2a2a2a;
     --bg-secondary: #333333;
     --text-primary: #e8e8e8;
@@ -70,13 +70,13 @@
     border-radius: 0 0 4px 4px;
 }
 
-[data-theme="dark"] .leaflet-bar a,
-[data-theme="dark"] .leaflet-bar a:hover {
+[data-theme='dark'] .leaflet-bar a,
+[data-theme='dark'] .leaflet-bar a:hover {
     background-color: #2a2a2a;
     color: #e8e8e8;
     border-color: #444444;
 }
 
-[data-theme="dark"] .leaflet-bar a:hover {
+[data-theme='dark'] .leaflet-bar a:hover {
     background-color: #333333;
 }

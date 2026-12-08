@@ -1,5 +1,13 @@
 import React, { useMemo } from 'react';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import {
+    LineChart,
+    Line,
+    XAxis,
+    YAxis,
+    CartesianGrid,
+    Tooltip,
+    ResponsiveContainer,
+} from 'recharts';
 import type { Route } from '../../data/routes';
 import './ElevationProfile.css';
 
@@ -11,7 +19,7 @@ export const ElevationProfile: React.FC<ElevationProfileProps> = ({ route }) => 
     // Distance along the track is computed by the parser on the full GPX.
     const data = useMemo(
         () => route.coords.map(([, , altitude, distance]) => ({ distance, altitude })),
-        [route.coords]
+        [route.coords],
     );
 
     const stats = useMemo(
@@ -24,7 +32,7 @@ export const ElevationProfile: React.FC<ElevationProfileProps> = ({ route }) => 
                       totalDistance: route.distanceKm,
                       ascent: route.ascent,
                   },
-        [data.length, route]
+        [data.length, route],
     );
 
     if (data.length === 0 || !stats) {
@@ -50,37 +58,46 @@ export const ElevationProfile: React.FC<ElevationProfileProps> = ({ route }) => 
             <div className="elevation-chart-container">
                 <ResponsiveContainer width="100%" height={200}>
                     <LineChart data={data} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
-                        <CartesianGrid 
-                            strokeDasharray="3 3" 
-                            stroke="var(--border-color)" 
+                        <CartesianGrid
+                            strokeDasharray="3 3"
+                            stroke="var(--border-color)"
                             opacity={0.5}
                         />
-                        <XAxis 
+                        <XAxis
                             dataKey="distance"
                             type="number"
                             domain={[0, 'dataMax']}
                             tickFormatter={(v: number) => v.toFixed(1)}
-                            label={{ value: 'Distancia (km)', position: 'insideBottomRight', offset: -5 }}
+                            label={{
+                                value: 'Distancia (km)',
+                                position: 'insideBottomRight',
+                                offset: -5,
+                            }}
                             tick={{ fontSize: 11, fill: 'var(--text-secondary)' }}
                         />
-                        <YAxis 
-                            label={{ value: 'Altitud (m)', angle: -90, position: 'insideLeft', offset: 10 }}
+                        <YAxis
+                            label={{
+                                value: 'Altitud (m)',
+                                angle: -90,
+                                position: 'insideLeft',
+                                offset: 10,
+                            }}
                             tick={{ fontSize: 11, fill: 'var(--text-secondary)' }}
                         />
-                        <Tooltip 
+                        <Tooltip
                             contentStyle={{
                                 backgroundColor: 'var(--bg-primary)',
                                 border: '1px solid var(--border-color)',
                                 borderRadius: '6px',
                                 color: 'var(--text-primary)',
-                                fontSize: '12px'
+                                fontSize: '12px',
                             }}
                             formatter={(value) => [`${value} m`, 'Altitud']}
                             labelFormatter={(value) => `${value} km`}
                         />
-                        <Line 
-                            type="monotone" 
-                            dataKey="altitude" 
+                        <Line
+                            type="monotone"
+                            dataKey="altitude"
                             stroke="var(--primary-color, #007bff)"
                             strokeWidth={2}
                             dot={false}

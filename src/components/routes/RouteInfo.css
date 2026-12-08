@@ -268,7 +268,7 @@ a.route-info-btn {
 }
 
 /* Light theme */
-[data-theme="light"] .route-info {
+[data-theme='light'] .route-info {
     --bg-primary: #ffffff;
     --bg-secondary: #f8f9fa;
     --text-primary: #1a1a1a;
@@ -279,7 +279,7 @@ a.route-info-btn {
 }
 
 /* Dark theme */
-[data-theme="dark"] .route-info {
+[data-theme='dark'] .route-info {
     --bg-primary: #2a2a2a;
     --bg-secondary: #333333;
     --text-primary: #e8e8e8;

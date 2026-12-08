@@ -33,7 +33,7 @@
 }
 
 /* Dark theme - hover state */
-[data-theme="dark"] .theme-toggle:hover {
+[data-theme='dark'] .theme-toggle:hover {
     background-color: #333333;
 }
 
