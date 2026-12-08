@@ -1416,7 +1416,7 @@
  {
   "id": "pico-del-cornin-o-pena-negra",
   "name": "Pico del Cornín o Peña Negra",
-  "cordal": null,
+  "cordal": "Sierra del Cornón",
   "sector": "Sierra Pelada",
   "zone": "Occidente",
   "concejo": "Somiedo",
@@ -2354,7 +2354,7 @@
  {
   "id": "la-llavana-los-pozos",
   "name": "La Llávana (Los Pozos)",
-  "cordal": null,
+  "cordal": "Calabazosa-Cotalbo y Picos Albos",
   "sector": "Los Albos",
   "zone": "Occidente",
   "concejo": "Somiedo",
@@ -6848,7 +6848,7 @@
  {
   "id": "porru-mosquital",
   "name": "Porru Mosquital",
-  "cordal": null,
+  "cordal": "Picos de Europa · Cornión",
   "sector": "Zona de Vega de Ario",
   "zone": "Oriente",
   "concejo": "Onís",
@@ -7366,7 +7366,7 @@
  {
   "id": "cantu-mascadorio-o-moscadorio",
   "name": "Cantu Mascadorio (o Moscadorio)",
-  "cordal": null,
+  "cordal": "Picos de Europa · Cornión",
   "sector": "Sierra de los Llerosos",
   "zone": "Oriente",
   "concejo": "Onís",
@@ -7562,7 +7562,7 @@
  {
   "id": "cabeza-cayarga",
   "name": "Cabeza Cayarga",
-  "cordal": null,
+  "cordal": "Picos de Europa · Cornión",
   "sector": null,
   "zone": "Oriente",
   "concejo": "Onís",
@@ -8410,8 +8410,8 @@
   "prom": 223,
   "cien": 96,
   "shared": null,
-  "lat": null,
-  "lng": null
+  "lat": 43.18681,
+  "lng": -5.4339
  },
  {
   "id": "pico-los-conquerones",
@@ -8662,8 +8662,8 @@
   "prom": 378,
   "cien": 57,
   "shared": null,
-  "lat": null,
-  "lng": null
+  "lat": 43.27685,
+  "lng": -5.50005
  },
  {
   "id": "el-porron-pena-blanca-o-cantu-castiellu",
@@ -8774,13 +8774,13 @@
   "prom": 24,
   "cien": 37,
   "shared": null,
-  "lat": 43.28668,
-  "lng": -5.50378
+  "lat": 43.29179,
+  "lng": -5.50644
  },
  {
   "id": "cota-1253-alto-de-la-xerra-traillan",
   "name": "Cota 1253 alto de la Xerra Traillán",
-  "cordal": "Sierra de Peñamayor",
+  "cordal": null,
   "sector": "Xerra Traillán",
   "zone": "Centro",
   "concejo": "Caso",
@@ -9130,7 +9130,7 @@
  {
   "id": "pico-de-la-hoya-o-cueto-mar",
   "name": "Pico de La Hoya o cueto Mar",
-  "cordal": "Monsacro y Caranga",
+  "cordal": null,
   "sector": "Sierra de Caranga",
   "zone": "Centro",
   "concejo": "Proaza Quirós",
@@ -9376,8 +9376,8 @@
   "prom": 94,
   "cien": null,
   "shared": null,
-  "lat": null,
-  "lng": null
+  "lat": 43.31008,
+  "lng": -5.51389
  },
  {
   "id": "alto-de-grandes",
@@ -9586,8 +9586,8 @@
   "prom": 81,
   "cien": null,
   "shared": null,
-  "lat": null,
-  "lng": null
+  "lat": 43.22073,
+  "lng": -5.62895
  },
  {
   "id": "la-pena-de-monco",
@@ -9676,7 +9676,7 @@
  {
   "id": "la-fayona-o-llanu-villar-de-arriba",
   "name": "La Fayona o Llanu Villar de Arriba",
-  "cordal": "Monsacro y Caranga",
+  "cordal": "Monsacro",
   "sector": "Monsacro",
   "zone": "Centro",
   "concejo": "Morcín",
@@ -9746,7 +9746,7 @@
  {
   "id": "pico-monsacro-o-romiru",
   "name": "Pico Monsacro o Romiru",
-  "cordal": "Monsacro y Caranga",
+  "cordal": "Monsacro",
   "sector": "Monsacro",
   "zone": "Centro",
   "concejo": "Morcín",
@@ -9768,8 +9768,8 @@
   "prom": 203,
   "cien": null,
   "shared": null,
-  "lat": null,
-  "lng": null
+  "lat": 43.23128,
+  "lng": -5.71785
  },
  {
   "id": "pico-del-teyeu",
@@ -9852,8 +9852,8 @@
   "prom": 121,
   "cien": null,
   "shared": null,
-  "lat": null,
-  "lng": null
+  "lat": 43.23128,
+  "lng": -5.69018
  },
  {
   "id": "pena-aguda",
@@ -10342,8 +10342,8 @@
   "prom": 110,
   "cien": null,
   "shared": null,
-  "lat": null,
-  "lng": null
+  "lat": 43.32302,
+  "lng": -5.49507
  },
  {
   "id": "canto-dobregos-pico-caxigos",

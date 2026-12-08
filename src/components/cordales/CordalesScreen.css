@@ -225,13 +225,15 @@
 }
 
 .dot.visited {
-    background: #1f9d45;
-    border: 2px solid #146c2e;
+    background: #15803d;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px #15803d;
 }
 
 .dot.pending {
-    background: #ffffff;
-    border: 2px solid #555555;
+    background: #dc2626;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px #dc2626;
 }
 
 /* Table */
@@ -283,12 +285,12 @@
 
 .cordal-table tr.visited .peak-name::before {
     content: '▲ ';
-    color: #1f9d45;
+    color: #15803d;
 }
 
 .cordal-table tr.pending .peak-name::before {
-    content: '△ ';
-    color: var(--text-secondary);
+    content: '▲ ';
+    color: #dc2626;
 }
 
 .peak-badge {

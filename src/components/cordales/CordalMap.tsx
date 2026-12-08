@@ -4,6 +4,9 @@ import L from 'leaflet';
 import { isVisited, type Cordal } from '../../data/peaks';
 import { getRouteById } from '../../data/routes';
 
+// Also used by the legend in CordalesScreen.css (.dot.visited / .dot.pending).
+const PEAK_COLORS = { visited: '#15803d', pending: '#dc2626' };
+
 const ASTURIAS_CENTER: [number, number] = [43.25, -5.85];
 
 // Moves the map to the summits of the cordal whenever the cordal changes.
@@ -61,10 +64,12 @@ export const CordalMap = ({ cordal, selectedPeakId, onSelectPeak }: CordalMapPro
                         center={[peak.lat!, peak.lng!]}
                         radius={selected ? 10 : 7}
                         pathOptions={{
-                            color: visited ? '#146c2e' : '#555555',
+                            // White outline so both colours stand out on the
+                            // greens and browns of the relief map.
+                            color: '#ffffff',
                             weight: selected ? 3 : 2,
-                            fillColor: visited ? '#1f9d45' : '#ffffff',
-                            fillOpacity: visited ? 0.95 : 0.85,
+                            fillColor: visited ? PEAK_COLORS.visited : PEAK_COLORS.pending,
+                            fillOpacity: 1,
                         }}
                         eventHandlers={{ click: () => onSelectPeak(peak.id) }}
                     >
