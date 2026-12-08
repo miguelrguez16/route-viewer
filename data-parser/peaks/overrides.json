@@ -1,0 +1,18 @@
+{
+    "add": [
+        {
+            "peak": "pico-trigueiro",
+            "route": "penamayor-pico-texu-y-pico-trigueiro-desde-les-praeres"
+        },
+        {
+            "peak": "pico-cuyargayos-o-pico-argayo",
+            "route": "pr-as-63-ruta-al-picu-cuyargayos-ruta-al-pico-cullargayos"
+        },
+        { "peak": "pico-polio", "route": "ruta-lineal-desde-el-alto-la-mozqueta-al-pico-polio-" },
+        {
+            "peak": "pico-varallonga",
+            "route": "ruta-molin-de-pra-foces-del-rio-pendon-pico-varallonga"
+        }
+    ],
+    "remove": []
+}

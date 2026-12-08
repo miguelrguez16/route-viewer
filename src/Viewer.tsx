@@ -5,6 +5,7 @@ import { RouteInfo } from './components/routes/RouteInfo';
 import { LayerSelector } from './components/map/LayerSelector';
 import { LocationControl } from './components/map/LocationControl';
 import { FitToYear } from './components/map/FitToYear';
+import { FitToSelectedRoute } from './components/map/FitToSelectedRoute';
 import { Timeline } from './components/timeline/Timeline';
 import Filter from './components/filter/Filter';
 import { useFilter } from './context/FilterContext';
@@ -53,6 +54,9 @@ export const Viewer = () => {
 
                 {/* Zoom to the routes of the year picked in the timeline */}
                 <FitToYear />
+
+                {/* Show the route opened from the cordales screen */}
+                <FitToSelectedRoute />
             </MapContainer>
 
             {/* Legend */}
@@ -60,9 +64,17 @@ export const Viewer = () => {
                 <Legend />
             </div>
 
-            {/* Theme Toggle */}
+            {/* Theme Toggle and link to the cordales screen */}
             <div className="theme-toggle-container">
                 <ThemeToggle />
+                <a
+                    className="cordales-link"
+                    href="#/cordales"
+                    title="Cumbres por cordales"
+                    aria-label="Ver cumbres por cordales"
+                >
+                    ⛰️
+                </a>
             </div>
 
             {/* Search box */}

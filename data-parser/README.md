@@ -17,6 +17,8 @@ It writes:
   ascent and descent, highest and lowest point, Wikiloc link, description and a
   simplified track (`[lat, lng, altitude, km from start]` per point).
 - `../public/gpx/<id>.gpx`: a copy of each GPX, for the "Descargar GPX" button.
+- `../src/data/peaks.json`: the summit catalogue in `peaks/cumbres-asturias.json`, each
+  summit with the routes that reach it (for the cordales screen).
 
 The route id is the GPX file name, so keep file names stable.
 
@@ -35,5 +37,22 @@ The route id is the GPX file name, so keep file names stable.
   ground is not counted as climbing.
 - **Track on the map**: simplified with Douglas-Peucker (4 m tolerance) after the
   stats are computed.
+
+## Summits and cordales
+
+`peaks/cumbres-asturias.json` lists 831 Asturian summits with their cordal, zone,
+concejo, altitude, prominence and number in _Las 100 montañas más guapas de Asturias_,
+from the Wikipedia [Anexo:Montañas de Asturias](https://es.wikipedia.org/wiki/Anexo:Monta%C3%B1as_de_Asturias)
+(CC BY-SA). Coordinates come from the IGN Nomenclátor Geográfico Básico (CC BY 4.0),
+which places the name label, sometimes a few hundred metres from the top; 261 summits
+have none yet.
+
+A route reaches a summit when its full track passes within 150 m of it, or within
+500 m at an altitude no more than 40 m from the summit's. To fix a wrong result, add
+`peaks/overrides.json`:
+
+```json
+{ "add": [{ "peak": "pico-trigueiro", "route": "<route id>" }], "remove": [] }
+```
 
 `npm run typecheck` checks the script with TypeScript.
