@@ -11,6 +11,7 @@ import Filter from './components/filter/Filter';
 import { useFilter } from './context/FilterContext';
 import { useVisibleRoutes } from './hook/useVisibleRoutes';
 import './leaflet.css';
+import { AppLink } from './hook/useAppPath';
 import './Viewer.css';
 import { MapContainer, useMapEvents } from 'react-leaflet';
 
@@ -67,14 +68,14 @@ export const Viewer = () => {
             {/* Theme Toggle and link to the cordales screen */}
             <div className="theme-toggle-container">
                 <ThemeToggle />
-                <a
+                <AppLink
                     className="cordales-link"
-                    href="#/cordales"
+                    to="/cordales"
                     title="Cumbres por cordales"
                     aria-label="Ver cumbres por cordales"
                 >
                     ⛰️
-                </a>
+                </AppLink>
             </div>
 
             {/* Search box */}

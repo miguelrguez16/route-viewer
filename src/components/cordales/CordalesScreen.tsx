@@ -13,6 +13,7 @@ import {
     type Peak,
 } from '../../data/peaks';
 import { getRouteById } from '../../data/routes';
+import { AppLink, navigate } from '../../hook/useAppPath';
 import './CordalesScreen.css';
 
 const formatDate = (iso: string | null) =>
@@ -33,7 +34,7 @@ const Progress = ({ done, total }: { done: number; total: number }) => (
 );
 
 interface CordalesScreenProps {
-    // Cordal picked in the URL (#/cordales/<id>); the first started cordal otherwise.
+    // Cordal picked in the URL (/cordales/<id>); the first started cordal otherwise.
     cordalId: string | null;
 }
 
@@ -62,7 +63,7 @@ export const CordalesScreen = ({ cordalId }: CordalesScreenProps) => {
         setRouteNameFilter('');
         setSelectedYear(null);
         setSelectedRouteId(routeId);
-        window.location.hash = '#/';
+        navigate('/');
     };
 
     const selectPeak = (id: string) => {
@@ -75,9 +76,9 @@ export const CordalesScreen = ({ cordalId }: CordalesScreenProps) => {
     return (
         <div className="cordales-screen">
             <header className="cordales-header">
-                <a className="cordales-back" href="#/">
+                <AppLink className="cordales-back" to="/">
                     ← Mapa de rutas
-                </a>
+                </AppLink>
                 <div className="cordales-heading">
                     <h1>Cordales de Asturias</h1>
                     <p>
@@ -120,8 +121,8 @@ export const CordalesScreen = ({ cordalId }: CordalesScreenProps) => {
                                 <ul>
                                     {inZone.map((c) => (
                                         <li key={c.id}>
-                                            <a
-                                                href={`#/cordales/${c.id}`}
+                                            <AppLink
+                                                to={`/cordales/${c.id}`}
                                                 className={`cordal-item${c.id === cordal?.id ? ' active' : ''}${c.isOther ? ' other' : ''}`}
                                                 aria-current={
                                                     c.id === cordal?.id ? 'page' : undefined
@@ -132,7 +133,7 @@ export const CordalesScreen = ({ cordalId }: CordalesScreenProps) => {
                                                     {c.visited}/{c.peaks.length}
                                                 </span>
                                                 <Progress done={c.visited} total={c.peaks.length} />
-                                            </a>
+                                            </AppLink>
                                         </li>
                                     ))}
                                 </ul>
