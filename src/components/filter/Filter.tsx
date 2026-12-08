@@ -25,18 +25,24 @@ const Filter = () => {
 
     return (
         <div className="search-box" role="search">
-            <span className="search-icon" aria-hidden="true">🔍</span>
+            <span className="search-icon" aria-hidden="true">
+                🔍
+            </span>
             <input
                 type="search"
                 value={searchTerm}
-                onChange={(event: ChangeEvent<HTMLInputElement>) => setSearchTerm(event.target.value)}
+                onChange={(event: ChangeEvent<HTMLInputElement>) =>
+                    setSearchTerm(event.target.value)
+                }
                 onKeyDown={(event) => event.key === 'Escape' && clear()}
                 placeholder="Buscar ruta…"
                 aria-label="Buscar ruta por nombre o descripción"
                 className="search-input"
             />
             {visibleCount !== ROUTES.length && (
-                <span className="search-count">{visibleCount}/{ROUTES.length}</span>
+                <span className="search-count">
+                    {visibleCount}/{ROUTES.length}
+                </span>
             )}
             {searchTerm && (
                 <button className="search-clear" onClick={clear} aria-label="Borrar búsqueda">

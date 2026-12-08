@@ -27,21 +27,24 @@ export const Timeline: React.FC = () => {
             km: visibleRoutes.reduce((s, r) => s + r.distanceKm, 0),
             ascent: visibleRoutes.reduce((s, r) => s + r.ascent, 0),
         }),
-        [visibleRoutes]
+        [visibleRoutes],
     );
 
     // Play: show one year after the other, then go back to all years.
     useEffect(() => {
         if (!isPlaying) return;
-        const timer = setTimeout(() => {
-            const index = selectedYear === null ? -1 : ROUTE_YEARS.indexOf(selectedYear);
-            if (index + 1 < ROUTE_YEARS.length) {
-                setSelectedYear(ROUTE_YEARS[index + 1]);
-            } else {
-                setSelectedYear(null);
-                setIsPlaying(false);
-            }
-        }, selectedYear === null ? 0 : PLAY_STEP_MS);
+        const timer = setTimeout(
+            () => {
+                const index = selectedYear === null ? -1 : ROUTE_YEARS.indexOf(selectedYear);
+                if (index + 1 < ROUTE_YEARS.length) {
+                    setSelectedYear(ROUTE_YEARS[index + 1]);
+                } else {
+                    setSelectedYear(null);
+                    setIsPlaying(false);
+                }
+            },
+            selectedYear === null ? 0 : PLAY_STEP_MS,
+        );
         return () => clearTimeout(timer);
     }, [isPlaying, selectedYear, setSelectedYear]);
 
@@ -60,8 +63,8 @@ export const Timeline: React.FC = () => {
             <div className="timeline-header">
                 <span className="timeline-title">📅 Línea temporal</span>
                 <span className="timeline-summary">
-                    {summary.count} {summary.count === 1 ? 'ruta' : 'rutas'} · {formatKm(summary.km)} km · +
-                    {summary.ascent.toLocaleString('es-ES')} m
+                    {summary.count} {summary.count === 1 ? 'ruta' : 'rutas'} ·{' '}
+                    {formatKm(summary.km)} km · +{summary.ascent.toLocaleString('es-ES')} m
                 </span>
                 <div className="timeline-actions">
                     <button

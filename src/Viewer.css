@@ -35,7 +35,7 @@
     border-radius: 3px;
 }
 
-[data-theme="dark"] .legend-container::-webkit-scrollbar-thumb {
+[data-theme='dark'] .legend-container::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.2);
 }
 
@@ -63,21 +63,21 @@
 }
 
 /* Dark theme support for Leaflet controls */
-[data-theme="dark"] .leaflet-control {
+[data-theme='dark'] .leaflet-control {
     background-color: #2a2a2a;
     border-color: #444444;
 }
 
-[data-theme="dark"] .leaflet-control-zoom-in,
-[data-theme="dark"] .leaflet-control-zoom-out {
+[data-theme='dark'] .leaflet-control-zoom-in,
+[data-theme='dark'] .leaflet-control-zoom-out {
     color: #e8e8e8;
 }
 
-[data-theme="dark"] .leaflet-control a {
+[data-theme='dark'] .leaflet-control a {
     color: #e8e8e8;
 }
 
-[data-theme="dark"] .leaflet-control a:hover {
+[data-theme='dark'] .leaflet-control a:hover {
     color: #0ea5e9;
     background-color: #333333;
 }

@@ -29,7 +29,6 @@
                 "id": "map",
                 "color": "terminal.ansiGreen"
             }
-
         },
         {
             "label": "Start Development Server",
@@ -52,7 +51,6 @@
                     "color": "#07f307"
                 }
             }
-
         },
         {
             "label": "Build Project",
@@ -105,14 +103,7 @@
             "detail": "Build and deploy to GitHub Pages",
             "type": "shell",
             "command": "npm",
-            "args": [
-                "run",
-                "predeploy",
-                "&&",
-                "npm",
-                "run",
-                "deploy"
-            ],
+            "args": ["run", "predeploy", "&&", "npm", "run", "deploy"],
             "group": "none",
             "problemMatcher": [],
             "presentation": {

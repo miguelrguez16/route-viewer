@@ -11,7 +11,7 @@ interface LegendProps {
 export const Legend: React.FC<LegendProps> = ({ maxAltitude = ALTITUDE_SCALE_MAX }) => {
     // Start collapsed on phones/tablets so the legend does not cover the map.
     const [isExpanded, setIsExpanded] = useState(
-        () => typeof window === 'undefined' || !window.matchMedia('(max-width: 768px)').matches
+        () => typeof window === 'undefined' || !window.matchMedia('(max-width: 768px)').matches,
     );
 
     const { colorMode, setColorMode } = useFilter();
@@ -21,7 +21,7 @@ export const Legend: React.FC<LegendProps> = ({ maxAltitude = ALTITUDE_SCALE_MAX
         <div className="legend">
             <div className="legend-title">
                 <span>Leyenda</span>
-                <button 
+                <button
                     className="legend-toggle-btn"
                     onClick={() => setIsExpanded(!isExpanded)}
                     title={isExpanded ? 'Plegar' : 'Desplegar'}
@@ -30,7 +30,7 @@ export const Legend: React.FC<LegendProps> = ({ maxAltitude = ALTITUDE_SCALE_MAX
                     {isExpanded ? '−' : '+'}
                 </button>
             </div>
-            
+
             {isExpanded && (
                 <div className="legend-content">
                     {colorMode === 'altitude' ? (
@@ -56,7 +56,9 @@ export const Legend: React.FC<LegendProps> = ({ maxAltitude = ALTITUDE_SCALE_MAX
                                     <span key={year} className="year-swatch">
                                         <span
                                             className="year-swatch-color"
-                                            style={{ background: getColorByYear(year, ROUTE_YEARS) }}
+                                            style={{
+                                                background: getColorByYear(year, ROUTE_YEARS),
+                                            }}
                                         />
                                         {year}
                                     </span>
@@ -68,11 +70,15 @@ export const Legend: React.FC<LegendProps> = ({ maxAltitude = ALTITUDE_SCALE_MAX
                     <div className="legend-section mt-3">
                         <div className="legend-item-title">Interacción</div>
                         <div className="legend-item">
-                            <div className="line-sample default-line"><span /></div>
+                            <div className="line-sample default-line">
+                                <span />
+                            </div>
                             <span>Ruta</span>
                         </div>
                         <div className="legend-item">
-                            <div className="line-sample hover-line"><span /></div>
+                            <div className="line-sample hover-line">
+                                <span />
+                            </div>
                             <span>Ruta resaltada o seleccionada</span>
                         </div>
                         <div className="legend-item">

@@ -16,8 +16,8 @@ export const ROUTE_PANES = {
 export const ALTITUDE_SCALE_MAX = 2500;
 
 export const ALTITUDE_STOPS: { alt: number; color: string }[] = [
-    { alt: 0, color: '#1b8a3a' },    // green: valleys and coast
-    { alt: 700, color: '#c27c00' },  // amber: mid-mountain
+    { alt: 0, color: '#1b8a3a' }, // green: valleys and coast
+    { alt: 700, color: '#c27c00' }, // amber: mid-mountain
     { alt: 1400, color: '#e0461f' }, // orange-red
     { alt: 2000, color: '#b0102e' }, // crimson
     { alt: 2500, color: '#6a1b9a' }, // purple: high mountain
@@ -48,14 +48,20 @@ export const getColorByAltitude = (altitude: number): string => {
 // CSS gradient matching the scale, for the legend bar.
 export const altitudeGradientCss = (): string =>
     `linear-gradient(to right, ${ALTITUDE_STOPS.map(
-        (s) => `${s.color} ${(s.alt / ALTITUDE_SCALE_MAX) * 100}%`
+        (s) => `${s.color} ${(s.alt / ALTITUDE_SCALE_MAX) * 100}%`,
     ).join(', ')})`;
 
 // Colour per year for the "colour by year" mode of the timeline.
 // Colour-blind-friendly categorical palette, dark enough for light basemaps.
 const YEAR_PALETTE = [
-    '#0072b2', '#e69f00', '#009e73', '#cc79a7',
-    '#d55e00', '#56b4e9', '#7b3294', '#8c6d1f',
+    '#0072b2',
+    '#e69f00',
+    '#009e73',
+    '#cc79a7',
+    '#d55e00',
+    '#56b4e9',
+    '#7b3294',
+    '#8c6d1f',
 ];
 
 export const getColorByYear = (year: number | null, years: number[]): string => {

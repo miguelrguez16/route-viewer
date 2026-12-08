@@ -16,12 +16,10 @@ export const FitToYear = () => {
     useEffect(() => {
         if (previousYear.current === selectedYear) return;
         previousYear.current = selectedYear;
-        const routes = ROUTES.filter(
-            (r) => selectedYear === null || routeYear(r) === selectedYear
-        );
+        const routes = ROUTES.filter((r) => selectedYear === null || routeYear(r) === selectedYear);
         if (routes.length === 0) return;
         const bounds = L.latLngBounds(
-            routes.flatMap((r) => r.coords.map(([lat, lng]) => L.latLng(lat, lng)))
+            routes.flatMap((r) => r.coords.map(([lat, lng]) => L.latLng(lat, lng))),
         );
         map.flyToBounds(bounds, { padding: [40, 40], maxZoom: 14, duration: 0.8 });
     }, [map, selectedYear]);

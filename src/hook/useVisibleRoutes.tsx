@@ -12,7 +12,7 @@ export const useVisibleRoutes = (): Route[] => {
                 (selectedYear === null || routeYear(route) === selectedYear) &&
                 (!query ||
                     normalizeText(route.name).includes(query) ||
-                    normalizeText(route.description).includes(query))
+                    normalizeText(route.description).includes(query)),
         );
     }, [routeNameFilter, selectedYear]);
 };
