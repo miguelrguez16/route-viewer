@@ -1,11 +1,5 @@
 import { useEffect } from 'react';
-import {
-    CircleMarker,
-     MapContainer,
-    Polyline,
-     Tooltip,
-    useMap,
-} from 'react-leaflet';
+import { CircleMarker, MapContainer, Polyline, Tooltip, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { isVisited, type Cordal } from '../../data/peaks';
 import { getRouteById } from '../../data/routes';
@@ -15,7 +9,6 @@ import { ASTURIAS_CENTER } from '../../data/points';
 // Also used by the legend in CordalesScreen.css (.dot.visited / .dot.pending).
 const PEAK_COLORS = { visited: '#15803d', pending: '#dc2626' };
 
- 
 // Moves the map to the summits of the cordal whenever the cordal changes.
 const FitToCordal = ({ cordal }: { cordal: Cordal }) => {
     const map = useMap();

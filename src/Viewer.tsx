@@ -25,7 +25,7 @@ const MapEventHandler = ({ onZoom }: { onZoom: (zoom: number) => void }) => {
 };
 
 export const Viewer = () => {
-     const { setZoomLevel, selectedRouteId } = useFilter();
+    const { setZoomLevel, selectedRouteId } = useFilter();
 
     // The selected route, unless the search or the timeline hides it
     const visibleRoutes = useVisibleRoutes();

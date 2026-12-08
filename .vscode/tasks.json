@@ -34,7 +34,7 @@
             "label": "Start Development Server",
             "detail": "Start Vite dev server",
             "type": "npm",
-            "script": "dev",
+            "script": "start",
             "problemMatcher": [],
             "presentation": {
                 "reveal": "always",
@@ -50,6 +50,54 @@
                 "statusbar": {
                     "color": "#07f307"
                 }
+            }
+        },
+        {
+            "label": "Lint",
+            "detail": "Run oxlint",
+            "type": "npm",
+            "script": "lint",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "icon": {
+                "id": "checklist",
+                "color": "terminal.ansiRed"
+            }
+        },
+        {
+            "label": "Format",
+            "detail": "Format the codebase with oxfmt",
+            "type": "npm",
+            "script": "format",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "icon": {
+                "id": "symbol-color",
+                "color": "terminal.ansiWhite"
+            }
+        },
+        {
+            "label": "Format Check",
+            "detail": "Check formatting with oxfmt without writing changes",
+            "type": "npm",
+            "script": "format:check",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "icon": {
+                "id": "symbol-color",
+                "color": "terminal.ansiWhite"
             }
         },
         {
