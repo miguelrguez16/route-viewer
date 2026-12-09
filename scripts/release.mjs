@@ -45,4 +45,6 @@ run(`git push origin ${tag}`);
 // 4. Compilar y publicar en GitHub Pages
 run('npm run deploy');
 
-console.log(`\n✔ ${tag} ${dryRun ? "(simulado) " : ""}publicado en https://miguelrguez16.github.io/route-viewer/`);
+console.log(
+    `\n✔ ${tag} ${dryRun ? '(simulado) ' : ''}publicado en https://miguelrguez16.github.io/route-viewer/`,
+);

@@ -122,31 +122,6 @@
             }
         },
         {
-            "label": "Run Tests",
-            "detail": "Execute test suite",
-            "type": "npm",
-            "script": "test",
-            "group": {
-                "kind": "test",
-                "isDefault": true
-            },
-            "presentation": {
-                "reveal": "always",
-                "panel": "dedicated",
-                "clear": true,
-                "focus": true
-            },
-            "icon": {
-                "id": "beaker",
-                "color": "terminal.ansiMagenta"
-            },
-            "options": {
-                "statusbar": {
-                    "color": "#ff69b4"
-                }
-            }
-        },
-        {
             "label": "Deploy to GitHub Pages",
             "detail": "Build and deploy to GitHub Pages",
             "type": "shell",
@@ -166,8 +141,43 @@
             },
             "options": {
                 "statusbar": {
-                    "color": "#4169e1"
+                    "color": "#ff69b4"
                 }
+            }
+        },
+        {
+            "label": "Release (Dry Run)",
+            "detail": "Show what the release would do, without tagging or deploying",
+            "type": "shell",
+            "command": "npm",
+            "args": ["run", "release", "--", "--dry-run"],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "focus": true
+            },
+            "icon": {
+                "id": "tag",
+                "color": "terminal.ansiWhite"
+            }
+        },
+        {
+            "label": "Release",
+            "detail": "Create the git tag for the current version, push it and deploy",
+            "type": "npm",
+            "script": "release",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "focus": true
+            },
+            "icon": {
+                "id": "tag",
+                "color": "terminal.ansiCyan"
             }
         }
     ]
