@@ -1,0 +1,92 @@
+import data from './rutas2027.json';
+import { PEAKS, isVisited } from './peaks';
+import { UBICACIONES, type Region } from './rutas2027Ubicaciones';
+
+// 2027 outings of two hiking groups, taken from their printed programmes
+// (see data/rutas2027.json "fuentes").
+export type Grupo = 'La Montera' | 'El Alba';
+
+export interface Salida {
+    id: string;
+    grupo: Grupo;
+    // ISO date (yyyy-mm-dd); null for the backup outings with no date.
+    fecha: string | null;
+    // Last day of a multi-day outing.
+    fecha_fin: string | null;
+    dia_semana: string | null;
+    zona: string | null;
+    ruta: string;
+    tipo: string[];
+    hora_salida: string | null;
+    // Backup outing, used if another one is called off.
+    reserva: boolean;
+    notas: string[];
+    // False when the programme was hard to read and the text is a best guess.
+    legible: boolean;
+}
+
+export interface Fuente {
+    grupo: Grupo;
+    documento: string;
+    nota_general: string;
+}
+
+export const GRUPOS: Grupo[] = ['La Montera', 'El Alba'];
+export const FUENTES = data.fuentes as Fuente[];
+export const SALIDAS = data.rutas as Salida[];
+
+export const MESES = [
+    'enero',
+    'febrero',
+    'marzo',
+    'abril',
+    'mayo',
+    'junio',
+    'julio',
+    'agosto',
+    'septiembre',
+    'octubre',
+    'noviembre',
+    'diciembre',
+];
+
+// Month index (0-11) of an ISO date, read from the string to avoid time zones.
+export const monthOf = (iso: string) => Number(iso.slice(5, 7)) - 1;
+export const dayOf = (iso: string) => Number(iso.slice(8, 10));
+
+export interface Punto {
+    lat: number;
+    lng: number;
+    lugar: string;
+    region: Region;
+    // True when the point is a summit from peaks.json, false for a village placed by hand.
+    cumbre: boolean;
+    // The summit is already reached by one of my routes.
+    pisada: boolean;
+}
+
+// Map point of an outing, or null when it has no place.
+export const puntoDe = (id: string): Punto | null => {
+    const u = UBICACIONES[id];
+    if (!u) return null;
+    if ('peakId' in u) {
+        const peak = PEAKS.find((p) => p.id === u.peakId);
+        if (!peak || peak.lat === null || peak.lng === null) return null;
+        return {
+            lat: peak.lat,
+            lng: peak.lng,
+            lugar: u.lugar,
+            region: u.region,
+            cumbre: true,
+            pisada: isVisited(peak),
+        };
+    }
+    return {
+        lat: u.lat,
+        lng: u.lng,
+        lugar: u.lugar,
+        region: u.region,
+        cumbre: false,
+        pisada: false,
+    };
+};

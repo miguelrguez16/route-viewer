@@ -113,56 +113,56 @@
 
 /* Mobile/Tablet adjustments */
 @media (max-width: 768px) {
+    /* Under the theme buttons, clear of the zoom on the left and of the
+       layers and location buttons on the right */
     .legend-container {
-        top: 70px;
-        left: 12px;
-        right: 12px;
-        max-width: calc(100vw - 24px);
+        top: 104px;
+        left: 66px;
+        max-width: calc(100vw - 132px);
         max-height: 40vh;
         border-radius: 8px;
     }
 
+    /* The search box takes the first row, the map buttons go below it */
     .theme-toggle-container {
-        top: 22px;
+        top: 58px;
         left: 66px;
     }
 
     .leaflet-top.leaflet-left {
         left: 12px;
-        top: 12px;
+        top: 48px;
     }
 
     .leaflet-top.leaflet-right {
         right: 12px;
-        top: 12px;
+        top: 48px;
     }
 }
 
 @media (max-width: 480px) {
     .legend-container {
-        top: 100px;
-        left: 8px;
-        right: 8px;
-        max-width: calc(100vw - 16px);
+        top: 96px;
+        left: 60px;
+        max-width: calc(100vw - 116px);
         max-height: 35vh;
         font-size: 11px;
-        padding: 10px;
         border-radius: 6px;
     }
 
     .theme-toggle-container {
-        top: 18px;
+        top: 54px;
         left: 60px;
     }
 
     .leaflet-top.leaflet-left {
         left: 8px;
-        top: 8px;
+        top: 44px;
     }
 
     .leaflet-top.leaflet-right {
         right: 8px;
-        top: 8px;
+        top: 44px;
     }
 
     .leaflet-control-zoom {

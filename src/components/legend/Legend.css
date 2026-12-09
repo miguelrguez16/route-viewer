@@ -185,8 +185,9 @@
 
 /* Responsive - Tablets and up */
 @media (max-width: 768px) {
+    /* Fit the content: a small chip when folded */
     .legend {
-        width: calc(100vw - 32px);
+        width: auto;
         max-width: 400px;
         padding: 12px;
         font-size: 11px;
@@ -201,7 +202,7 @@
 /* Mobile - Small screens */
 @media (max-width: 480px) {
     .legend {
-        width: calc(100vw - 24px);
+        width: auto;
         max-width: 100%;
         padding: 10px;
         font-size: 10px;
