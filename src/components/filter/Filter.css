@@ -65,7 +65,8 @@
 @media (max-width: 768px) {
     .search-box {
         top: 12px;
-        left: 154px;
+        /* Clear of the theme, cordales and 2027 outings buttons */
+        left: 214px;
         right: 60px;
         transform: none;
         width: auto;
@@ -76,7 +77,7 @@
 @media (max-width: 480px) {
     .search-box {
         top: 8px;
-        left: 140px;
+        left: 204px;
         right: 52px;
     }
 }

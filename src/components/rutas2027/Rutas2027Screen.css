@@ -1,0 +1,87 @@
+/* Builds on CordalesScreen.css: same header, side list and table. */
+.rutas-month {
+    width: 100%;
+    font: inherit;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.rutas-month:disabled {
+    cursor: default;
+}
+
+.rutas-month:disabled:hover {
+    background: none;
+}
+
+.rutas-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    vertical-align: -1px;
+    border-radius: 50%;
+}
+
+.rutas-dot.montera {
+    background: #2563eb;
+}
+
+.rutas-dot.alba {
+    background: #ea580c;
+}
+
+.rutas-month-block {
+    scroll-margin-top: 12px;
+}
+
+.rutas-month-block + .rutas-month-block {
+    margin-top: 18px;
+}
+
+.rutas-month-block h2 {
+    margin-bottom: 6px;
+    font-size: 16px;
+    text-transform: capitalize;
+}
+
+.rutas-table tr.rutas-next td:first-child {
+    box-shadow: inset 3px 0 0 var(--primary-color);
+}
+
+.rutas-table {
+    table-layout: fixed;
+}
+
+.rutas-table th:nth-child(1) {
+    width: 64px;
+}
+
+.rutas-table th:nth-child(3) {
+    width: 20%;
+}
+
+.rutas-table th:nth-child(4) {
+    width: 14%;
+}
+
+.rutas-table th:nth-child(5) {
+    width: 70px;
+}
+
+.rutas-day {
+    display: block;
+    font-weight: 600;
+}
+
+.rutas-weekday {
+    display: block;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.rutas-past {
+    opacity: 0.55;
+}

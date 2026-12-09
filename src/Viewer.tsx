@@ -65,7 +65,7 @@ export const Viewer = () => {
                 <Legend />
             </div>
 
-            {/* Theme Toggle and link to the cordales screen */}
+            {/* Theme Toggle and links to the cordales and 2027 outings screens */}
             <div className="theme-toggle-container">
                 <ThemeToggle />
                 <AppLink
@@ -75,6 +75,14 @@ export const Viewer = () => {
                     aria-label="Ver cumbres por cordales"
                 >
                     ⛰️
+                </AppLink>
+                <AppLink
+                    className="cordales-link"
+                    to="/rutas-2027"
+                    title="Salidas 2027"
+                    aria-label="Ver salidas de 2027"
+                >
+                    📅
                 </AppLink>
             </div>
 

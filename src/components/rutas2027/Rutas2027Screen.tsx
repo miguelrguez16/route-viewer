@@ -1,0 +1,250 @@
+import { useMemo, useState } from 'react';
+import { Rutas2027Map, type SalidaEnMapa } from './Rutas2027Map';
+import { ThemeToggle } from '../theme/ThemeToggle';
+import {
+    FUENTES,
+    GRUPOS,
+    MESES,
+    SALIDAS,
+    dayOf,
+    monthOf,
+    puntoDe,
+    type Grupo,
+    type Salida,
+} from '../../data/rutas2027';
+import { AppLink } from '../../hook/useAppPath';
+import '../cordales/CordalesScreen.css';
+import './Rutas2027Screen.css';
+
+type Filtro = 'all' | Grupo;
+
+const FILTROS: { id: Filtro; label: string }[] = [
+    { id: 'all', label: 'Todas' },
+    ...GRUPOS.map((g) => ({ id: g, label: g })),
+];
+
+const grupoClass = (grupo: Grupo) => (grupo === 'La Montera' ? 'montera' : 'alba');
+
+// Today as yyyy-mm-dd in local time, to mark the next outing.
+const today = () => {
+    const d = new Date();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
+
+const formatFecha = (s: Salida) => {
+    if (!s.fecha) return 'Sin fecha';
+    const start = `${dayOf(s.fecha)}`;
+    if (!s.fecha_fin) return start;
+    const sameMonth = monthOf(s.fecha) === monthOf(s.fecha_fin);
+    return `${start}–${dayOf(s.fecha_fin)}${sameMonth ? '' : ` ${MESES[monthOf(s.fecha_fin)].slice(0, 3)}`}`;
+};
+
+const sectionId = (month: number | null) => `mes-${month === null ? 'reserva' : month}`;
+
+export const Rutas2027Screen = () => {
+    const [filtro, setFiltro] = useState<Filtro>('all');
+    const [selectedId, setSelectedId] = useState<string | null>(null);
+
+    const salidas = useMemo(
+        () =>
+            SALIDAS.filter((s) => filtro === 'all' || s.grupo === filtro).sort((a, b) =>
+                (a.fecha ?? '9999').localeCompare(b.fecha ?? '9999'),
+            ),
+        [filtro],
+    );
+
+    const enMapa = useMemo(
+        () =>
+            salidas.flatMap((salida): SalidaEnMapa[] => {
+                const punto = puntoDe(salida.id);
+                return punto ? [{ salida, punto }] : [];
+            }),
+        [salidas],
+    );
+
+    const selectSalida = (id: string) => {
+        setSelectedId(id);
+        document
+            .getElementById(`salida-${id}`)
+            ?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    };
+
+    const months = MESES.map((name, i) => ({
+        month: i as number | null,
+        name,
+        salidas: salidas.filter((s) => s.fecha && monthOf(s.fecha) === i),
+    }));
+    months.push({
+        month: null,
+        name: 'De reserva',
+        salidas: salidas.filter((s) => !s.fecha),
+    });
+
+    const hoy = today();
+    const proxima = salidas.find((s) => s.fecha && (s.fecha_fin ?? s.fecha) >= hoy);
+
+    const scrollTo = (month: number | null) =>
+        document
+            .getElementById(sectionId(month))
+            ?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+
+    return (
+        <div className="cordales-screen">
+            <header className="cordales-header">
+                <AppLink className="cordales-back" to="/">
+                    Mapa de rutas
+                </AppLink>
+                <div className="cordales-heading">
+                    <h1>Salidas 2027</h1>
+                    <p>
+                        {salidas.filter((s) => s.fecha).length} salidas con fecha
+                        {filtro === 'all' ? ' de La Montera y El Alba' : ` de ${filtro}`}
+                        {proxima?.fecha &&
+                            ` · próxima: ${dayOf(proxima.fecha)} de ${MESES[monthOf(proxima.fecha)]}`}
+                    </p>
+                </div>
+                <ThemeToggle />
+            </header>
+
+            <div className="cordales-body">
+                <aside className="cordales-list" aria-label="Meses">
+                    <div className="cordales-challenges" role="tablist">
+                        {FILTROS.map((f) => (
+                            <button
+                                key={f.id}
+                                role="tab"
+                                aria-selected={f.id === filtro}
+                                className={f.id === filtro ? 'active' : ''}
+                                onClick={() => setFiltro(f.id)}
+                            >
+                                {f.label}
+                            </button>
+                        ))}
+                    </div>
+                    <section className="cordales-zone">
+                        <h2>Meses</h2>
+                        <ul>
+                            {months.map(({ month, name, salidas: inMonth }) => (
+                                <li key={name}>
+                                    <button
+                                        className={`cordal-item rutas-month${inMonth.length ? '' : ' other'}`}
+                                        onClick={() => scrollTo(month)}
+                                        disabled={!inMonth.length}
+                                    >
+                                        <span className="cordal-item-name">{name}</span>
+                                        <span className="cordal-item-count">{inMonth.length}</span>
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                </aside>
+
+                <main className="cordal-detail">
+                    <div className="cordal-map-wrap">
+                        <Rutas2027Map
+                            items={enMapa}
+                            selectedId={selectedId}
+                            onSelect={selectSalida}
+                        />
+                        <div className="cordal-map-legend">
+                            {GRUPOS.map((g) => (
+                                <span key={g}>
+                                    <i className={`rutas-dot ${grupoClass(g)}`} /> {g}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+                    {months.map(({ month, name, salidas: inMonth }) =>
+                        inMonth.length ? (
+                            <section key={name} id={sectionId(month)} className="rutas-month-block">
+                                <h2>{name}</h2>
+                                <table className="cordal-table rutas-table">
+                                    <thead>
+                                        <tr>
+                                            <th className="num">Día</th>
+                                            <th>Ruta</th>
+                                            <th className="hide-sm">Lugar</th>
+                                            <th className="hide-sm">Tipo</th>
+                                            <th className="num">Salida</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {inMonth.map((s) => (
+                                            <SalidaRow
+                                                key={s.id}
+                                                salida={s}
+                                                proxima={s.id === proxima?.id}
+                                                selected={s.id === selectedId}
+                                                onSelect={() => setSelectedId(s.id)}
+                                                pasada={!!s.fecha && (s.fecha_fin ?? s.fecha) < hoy}
+                                            />
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </section>
+                        ) : null,
+                    )}
+                    <p className="cordal-note">
+                        Cada punto del mapa es la cumbre de la ruta cuando está en el catálogo de
+                        cumbres; si no, el pueblo o lugar de salida, colocado a mano (aproximado).
+                    </p>
+                    {FUENTES.map((f) => (
+                        <p key={f.grupo} className="cordal-note">
+                            {f.grupo} ({f.documento}): {f.nota_general}
+                        </p>
+                    ))}
+                </main>
+            </div>
+        </div>
+    );
+};
+
+interface SalidaRowProps {
+    salida: Salida;
+    proxima: boolean;
+    selected: boolean;
+    onSelect: () => void;
+    pasada: boolean;
+}
+
+const SalidaRow = ({ salida: s, proxima, selected, onSelect, pasada }: SalidaRowProps) => {
+    const punto = puntoDe(s.id);
+    return (
+        <tr
+            id={`salida-${s.id}`}
+            className={`${proxima ? 'rutas-next' : ''}${selected ? ' selected' : ''}${pasada ? ' rutas-past' : ''}`}
+            onClick={onSelect}
+        >
+            <td className="num">
+                <span className="rutas-day">{formatFecha(s)}</span>
+                {s.dia_semana && <span className="rutas-weekday">{s.dia_semana}</span>}
+            </td>
+            <td>
+                <span className={`rutas-dot ${grupoClass(s.grupo)}`} title={s.grupo} />
+                <span className="peak-name">{s.ruta}</span>
+                {proxima && <span className="peak-badge">próxima</span>}
+                {punto?.pisada && (
+                    <span
+                        className="peak-badge"
+                        title="Ya tienes una ruta que pasa por esta cumbre"
+                    >
+                        cumbre pisada
+                    </span>
+                )}
+                <span className="peak-shared">
+                    {s.grupo}
+                    {s.notas.length > 0 && ` · ${s.notas.join(' · ')}`}
+                    {!s.legible && ' · lectura dudosa'}
+                </span>
+            </td>
+            <td className="hide-sm">
+                {s.zona ?? punto?.lugar ?? '—'}
+                {punto && <span className="peak-shared">{punto.region}</span>}
+            </td>
+            <td className="hide-sm">{s.tipo.length ? s.tipo.join(', ') : '—'}</td>
+            <td className="num">{s.hora_salida ?? '—'}</td>
+        </tr>
+    );
+};
