@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { CordalMap } from './CordalMap';
+import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { CordalMap, type PeakFocus } from './CordalMap';
 import { ThemeToggle } from '../theme/ThemeToggle';
 import { useFilter } from '../../context/FilterContext';
 import {
@@ -8,6 +8,9 @@ import {
     ZONES,
     groupCordales,
     isVisited,
+    peakGroupId,
+    peakGroupName,
+    searchPeaks,
     type Challenge,
     type Cordal,
     type GroupBy,
@@ -63,6 +66,9 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
     const { setSelectedRouteId, setSelectedYear, setRouteNameFilter } = useFilter();
     const [challenge, setChallenge] = useState<Challenge>('all');
     const [selectedPeakId, setSelectedPeakId] = useState<string | null>(null);
+    const [query, setQuery] = useState('');
+    const [focus, setFocus] = useState<PeakFocus | null>(null);
+    const mapWrapRef = useRef<HTMLDivElement>(null);
 
     const peaks = useMemo(() => {
         const test = CHALLENGES.find((c) => c.id === challenge)!.test;
@@ -95,6 +101,19 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
             ?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     };
 
+    // A summit picked in the search box: open its group (showing every summit
+    // if the current challenge hides it), select it and centre the map on it.
+    const pickPeak = (peak: Peak) => {
+        if (!CHALLENGES.find((c) => c.id === challenge)!.test(peak)) setChallenge('all');
+        setQuery('');
+        setSelectedPeakId(peak.id);
+        setFocus({ peak });
+        navigate(`${grouping.path}/${peakGroupId(peak, groupBy)}`);
+        requestAnimationFrame(() =>
+            mapWrapRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }),
+        );
+    };
+
     return (
         <div className="cordales-screen">
             <header className="cordales-header">
@@ -113,6 +132,12 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
 
             <div className="cordales-body">
                 <aside className="cordales-list" aria-label={grouping.title}>
+                    <PeakSearch
+                        query={query}
+                        onQueryChange={setQuery}
+                        groupBy={groupBy}
+                        onPick={pickPeak}
+                    />
                     <nav className="cordales-challenges cordales-grouping">
                         {GROUPINGS.map((g) => (
                             <AppLink
@@ -139,6 +164,8 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
                         ))}
                     </div>
 
+                    {query.trim() === '' && (
+                        <>
                     {ZONES.map((zone) => {
                         const inZone = cordales.filter((c) => c.zone === zone);
                         if (inZone.length === 0) return null;
@@ -172,8 +199,10 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
                                     ))}
                                 </ul>
                             </section>
-                        );
-                    })}
+                                );
+                            })}
+                        </>
+                    )}
                 </aside>
 
                 {cordal ? (
@@ -194,11 +223,12 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
                             </div>
                         </div>
 
-                        <div className="cordal-map-wrap">
+                        <div className="cordal-map-wrap" ref={mapWrapRef}>
                             <CordalMap
                                 cordal={cordal}
                                 selectedPeakId={selectedPeakId}
                                 onSelectPeak={selectPeak}
+                                focus={focus}
                             />
                             <div className="cordal-map-legend">
                                 <span>
@@ -242,6 +272,101 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
                     <main className="cordal-detail empty">No hay cumbres en este reto.</main>
                 )}
             </div>
+        </div>
+    );
+};
+
+interface PeakSearchProps {
+    query: string;
+    onQueryChange: (query: string) => void;
+    groupBy: GroupBy;
+    onPick: (peak: Peak) => void;
+}
+
+// Search box over every summit, whatever the challenge or group shown.
+const PeakSearch = ({ query, onQueryChange, groupBy, onPick }: PeakSearchProps) => {
+    const results = useMemo(() => searchPeaks(query), [query]);
+    const [active, setActive] = useState(0);
+    const showResults = query.trim() !== '';
+    const current = Math.min(active, results.length - 1);
+
+    const pick = (peak: Peak, input: HTMLInputElement | null) => {
+        onPick(peak);
+        setActive(0);
+        // Hide the on-screen keyboard on phones so the map is visible.
+        input?.blur();
+    };
+
+    const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (results.length === 0) return;
+            const step = e.key === 'ArrowDown' ? 1 : -1;
+            setActive((current + step + results.length) % results.length);
+        } else if (e.key === 'Enter' && results[current]) {
+            e.preventDefault();
+            pick(results[current], e.currentTarget);
+        } else if (e.key === 'Escape') {
+            onQueryChange('');
+            setActive(0);
+        }
+    };
+
+    return (
+        <div className="peak-search">
+            <input
+                type="search"
+                className="peak-search-input"
+                placeholder="Buscar cumbre…"
+                aria-label="Buscar cumbre por nombre"
+                role="combobox"
+                aria-expanded={showResults}
+                aria-controls="peak-search-results"
+                aria-autocomplete="list"
+                aria-activedescendant={
+                    showResults && results[current]
+                        ? `peak-result-${results[current].id}`
+                        : undefined
+                }
+                autoComplete="off"
+                enterKeyHint="search"
+                value={query}
+                onChange={(e) => {
+                    onQueryChange(e.target.value);
+                    setActive(0);
+                }}
+                onKeyDown={onKeyDown}
+            />
+            {showResults && (
+                <ul id="peak-search-results" className="peak-search-results" role="listbox">
+                    {results.length === 0 && (
+                        <li className="peak-search-empty">Ninguna cumbre se llama así.</li>
+                    )}
+                    {results.map((peak, i) => (
+                        <li
+                            key={peak.id}
+                            id={`peak-result-${peak.id}`}
+                            role="option"
+                            aria-selected={i === current}
+                            className={i === current ? 'active' : ''}
+                            // Keep the focus in the box until the click lands.
+                            onMouseDown={(e) => e.preventDefault()}
+                            onMouseEnter={() => setActive(i)}
+                            onClick={() => pick(peak, null)}
+                        >
+                            <i className={`dot ${isVisited(peak) ? 'visited' : 'pending'}`} />
+                            <span className="peak-search-name">{peak.name}</span>
+                            <span className="peak-search-alt">
+                                {peak.alt.toLocaleString('es-ES')} m
+                            </span>
+                            <span className="peak-search-group">
+                                {peakGroupName(peak, groupBy)}
+                                {peak.lat === null ? ' · sin ubicar' : ''}
+                            </span>
+                        </li>
+                    ))}
+                </ul>
+            )}
         </div>
     );
 };

@@ -80,12 +80,30 @@ const groupName = (peak: Peak, by: GroupBy): string | null =>
 const otherName = (zone: Zone, by: GroupBy) =>
     by === 'cordal' ? `Otras cumbres · ${zone}` : `Fuera de parques · ${zone}`;
 
+// Name and id of the group (cordal or park) a summit is listed in by groupCordales.
+export const peakGroupName = (peak: Peak, by: GroupBy) =>
+    groupName(peak, by) ?? otherName(peak.zone, by);
+
+export const peakGroupId = (peak: Peak, by: GroupBy) => slug(peakGroupName(peak, by));
+
+// Summits whose name contains the query, ignoring accents and case; names that
+// start with it first, then the highest.
+export const searchPeaks = (query: string, limit = 12): Peak[] => {
+    const q = normalizeText(query);
+    if (!q) return [];
+    return PEAKS.map((peak) => ({ peak, at: normalizeText(peak.name).indexOf(q) }))
+        .filter(({ at }) => at >= 0)
+        .sort((a, b) => Number(a.at > 0) - Number(b.at > 0) || b.peak.alt - a.peak.alt)
+        .slice(0, limit)
+        .map(({ peak }) => peak);
+};
+
 // Groups the summits by cordal (or by park). Each zone lists its groups from
 // the highest summit down, with the summits outside them in a last group.
 export const groupCordales = (peaks: Peak[], by: GroupBy = 'cordal'): Cordal[] => {
     const groups = new Map<string, Peak[]>();
     for (const peak of peaks) {
-        const name = groupName(peak, by) ?? otherName(peak.zone, by);
+        const name = peakGroupName(peak, by);
         const list = groups.get(name);
         if (list) list.push(peak);
         else groups.set(name, [peak]);

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { CircleMarker, MapContainer, Polyline, Tooltip, useMap } from 'react-leaflet';
 import L from 'leaflet';
-import { isVisited, type Cordal } from '../../data/peaks';
+import { isVisited, type Cordal, type Peak } from '../../data/peaks';
 import { getRouteById } from '../../data/routes';
 import { LayerSelector } from '../map/LayerSelector';
 import { ASTURIAS_CENTER } from '../../data/points';
@@ -22,13 +22,32 @@ const FitToCordal = ({ cordal }: { cordal: Cordal }) => {
     return null;
 };
 
+// Centres the map on a summit picked in the search box. Placed after
+// FitToCordal so it wins when the search also changes the cordal.
+const FocusPeak = ({ focus }: { focus: PeakFocus | null }) => {
+    const map = useMap();
+    useEffect(() => {
+        const peak = focus?.peak;
+        if (!peak || peak.lat === null || peak.lng === null) return;
+        map.setView([peak.lat, peak.lng], Math.max(map.getZoom(), 14));
+    }, [map, focus]);
+    return null;
+};
+
+// A new object for every search pick, so picking the same summit again
+// still moves the map back to it.
+export interface PeakFocus {
+    peak: Peak;
+}
+
 interface CordalMapProps {
     cordal: Cordal;
     selectedPeakId: string | null;
     onSelectPeak: (id: string) => void;
+    focus: PeakFocus | null;
 }
 
-export const CordalMap = ({ cordal, selectedPeakId, onSelectPeak }: CordalMapProps) => {
+export const CordalMap = ({ cordal, selectedPeakId, onSelectPeak, focus }: CordalMapProps) => {
     const located = cordal.peaks.filter((p) => p.lat !== null && p.lng !== null);
     // Routes that reach at least one summit of this cordal.
     const routeIds = [...new Set(cordal.peaks.flatMap((p) => p.visits.map((v) => v.routeId)))];
@@ -43,6 +62,7 @@ export const CordalMap = ({ cordal, selectedPeakId, onSelectPeak }: CordalMapPro
         >
             <LayerSelector />
             <FitToCordal cordal={cordal} />
+            <FocusPeak focus={focus} />
             {routes.map((route) => (
                 <Polyline
                     key={route.id}
