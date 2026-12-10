@@ -1,6 +1,7 @@
-import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { CordalMap, type PeakFocus } from './CordalMap';
 import { ThemeToggle } from '../theme/ThemeToggle';
+import { ListSearch } from '../search/ListSearch';
 import { useFilter } from '../../context/FilterContext';
 import {
     CHALLENGES,
@@ -69,6 +70,7 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
     const [query, setQuery] = useState('');
     const [focus, setFocus] = useState<PeakFocus | null>(null);
     const mapWrapRef = useRef<HTMLDivElement>(null);
+    const searchResults = useMemo(() => searchPeaks(query), [query]);
 
     const peaks = useMemo(() => {
         const test = CHALLENGES.find((c) => c.id === challenge)!.test;
@@ -132,11 +134,33 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
 
             <div className="cordales-body">
                 <aside className="cordales-list" aria-label={grouping.title}>
-                    <PeakSearch
+                    <ListSearch
+                        id="peak-search"
                         query={query}
                         onQueryChange={setQuery}
-                        groupBy={groupBy}
+                        results={searchResults}
+                        getKey={(peak) => peak.id}
+                        renderResult={(peak) => (
+                            <>
+                                <i className={`dot ${isVisited(peak) ? 'visited' : 'pending'}`} />
+                                <span className="search-result-name">{peak.name}</span>
+                                <span className="search-result-meta">
+                                    {peak.alt.toLocaleString('es-ES')} m
+                                </span>
+                                <span className="search-result-group">
+                                    {peakGroupName(peak, groupBy)}
+                                    {peak.lat === null ? ' · sin ubicar' : ''}
+                                </span>
+                            </>
+                        )}
                         onPick={pickPeak}
+                        placeholder="Buscar cumbre…"
+                        label="Buscar cumbre por nombre"
+                        empty={{
+                            icon: '▲',
+                            title: (q) => `Ninguna cumbre coincide con «${q}»`,
+                            hint: 'Prueba con una sola palabra del nombre, como «cerredo» o «ubiña».',
+                        }}
                     />
                     <nav className="cordales-challenges cordales-grouping">
                         {GROUPINGS.map((g) => (
@@ -277,104 +301,6 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
                     <main className="cordal-detail empty">No hay cumbres en este reto.</main>
                 )}
             </div>
-        </div>
-    );
-};
-
-interface PeakSearchProps {
-    query: string;
-    onQueryChange: (query: string) => void;
-    groupBy: GroupBy;
-    onPick: (peak: Peak) => void;
-}
-
-// Search box over every summit, whatever the challenge or group shown.
-const PeakSearch = ({ query, onQueryChange, groupBy, onPick }: PeakSearchProps) => {
-    const results = useMemo(() => searchPeaks(query), [query]);
-    const [active, setActive] = useState(0);
-    const showResults = query.trim() !== '';
-    const current = Math.min(active, results.length - 1);
-
-    const inputRef = useRef<HTMLInputElement>(null);
-
-    const pick = (peak: Peak) => {
-        onPick(peak);
-        setActive(0);
-        // Hide the on-screen keyboard on phones so the map is visible.
-        inputRef.current?.blur();
-    };
-
-    const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-            e.preventDefault();
-            if (results.length === 0) return;
-            const step = e.key === 'ArrowDown' ? 1 : -1;
-            setActive((current + step + results.length) % results.length);
-        } else if (e.key === 'Enter' && results[current]) {
-            e.preventDefault();
-            pick(results[current]);
-        } else if (e.key === 'Escape') {
-            onQueryChange('');
-            setActive(0);
-        }
-    };
-
-    return (
-        <div className="peak-search">
-            <input
-                ref={inputRef}
-                type="search"
-                className="peak-search-input"
-                placeholder="Buscar cumbre…"
-                aria-label="Buscar cumbre por nombre"
-                role="combobox"
-                aria-expanded={showResults}
-                aria-controls="peak-search-results"
-                aria-autocomplete="list"
-                aria-activedescendant={
-                    showResults && results[current]
-                        ? `peak-result-${results[current].id}`
-                        : undefined
-                }
-                autoComplete="off"
-                enterKeyHint="search"
-                value={query}
-                onChange={(e) => {
-                    onQueryChange(e.target.value);
-                    setActive(0);
-                }}
-                onKeyDown={onKeyDown}
-            />
-            {showResults && (
-                <ul id="peak-search-results" className="peak-search-results" role="listbox">
-                    {results.length === 0 && (
-                        <li className="peak-search-empty">Ninguna cumbre se llama así.</li>
-                    )}
-                    {results.map((peak, i) => (
-                        <li
-                            key={peak.id}
-                            id={`peak-result-${peak.id}`}
-                            role="option"
-                            aria-selected={i === current}
-                            className={i === current ? 'active' : ''}
-                            // Keep the focus in the box until the click lands.
-                            onMouseDown={(e) => e.preventDefault()}
-                            onMouseEnter={() => setActive(i)}
-                            onClick={() => pick(peak)}
-                        >
-                            <i className={`dot ${isVisited(peak) ? 'visited' : 'pending'}`} />
-                            <span className="peak-search-name">{peak.name}</span>
-                            <span className="peak-search-alt">
-                                {peak.alt.toLocaleString('es-ES')} m
-                            </span>
-                            <span className="peak-search-group">
-                                {peakGroupName(peak, groupBy)}
-                                {peak.lat === null ? ' · sin ubicar' : ''}
-                            </span>
-                        </li>
-                    ))}
-                </ul>
-            )}
         </div>
     );
 };

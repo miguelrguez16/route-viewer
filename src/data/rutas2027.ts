@@ -1,5 +1,6 @@
 import data from './rutas2027.json';
 import { PEAKS, isVisited } from './peaks';
+import { createSearch } from './search';
 import { UBICACIONES, type Region } from './rutas2027Ubicaciones';
 
 // 2027 outings of two hiking groups, taken from their printed programmes
@@ -90,3 +91,12 @@ export const puntoDe = (id: string): Punto | null => {
         pisada: false,
     };
 };
+
+const salidaSearch = createSearch(SALIDAS, (s) =>
+    [s.ruta, s.zona, UBICACIONES[s.id]?.lugar].filter(Boolean).join(' · '),
+);
+
+// Outings whose route, area or place matches the query (see createSearch),
+// in date order with the backup ones last.
+export const searchSalidas = (query: string, limit = 12): Salida[] =>
+    salidaSearch(query, (a, b) => (a.fecha ?? '9999').localeCompare(b.fecha ?? '9999'), limit);

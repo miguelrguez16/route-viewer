@@ -32,16 +32,34 @@ const FitToSalidas = ({ items }: { items: SalidaEnMapa[] }) => {
     return null;
 };
 
+// Centres the map on an outing picked in the search box. Placed after
+// FitToSalidas so it wins when the search also changes the filter.
+// A new object for every pick, so picking the same outing again moves the map back.
+export interface SalidaFocus {
+    punto: Punto;
+}
+
+const FocusSalida = ({ focus }: { focus: SalidaFocus | null }) => {
+    const map = useMap();
+    useEffect(() => {
+        if (!focus) return;
+        map.setView([focus.punto.lat, focus.punto.lng], Math.max(map.getZoom(), 12));
+    }, [map, focus]);
+    return null;
+};
+
 interface Rutas2027MapProps {
     items: SalidaEnMapa[];
     selectedId: string | null;
     onSelect: (id: string) => void;
+    focus: SalidaFocus | null;
 }
 
-export const Rutas2027Map = ({ items, selectedId, onSelect }: Rutas2027MapProps) => (
+export const Rutas2027Map = ({ items, selectedId, onSelect, focus }: Rutas2027MapProps) => (
     <MapContainer center={ASTURIAS_CENTER} zoom={8} scrollWheelZoom={true} className="cordal-map">
         <LayerSelector />
         <FitToSalidas items={items} />
+        <FocusSalida focus={focus} />
         {items.map(({ salida, punto }) => {
             const selected = salida.id === selectedId;
             return (

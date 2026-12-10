@@ -1,0 +1,103 @@
+/* List search box at the top of a side list (.cordales-list, padding 12px). */
+.list-search {
+    position: sticky;
+    top: -12px;
+    z-index: 2;
+    margin: -12px -12px 12px;
+    padding: 12px 12px 0;
+    background: var(--bg-primary);
+}
+
+.list-search-input {
+    width: 100%;
+    padding: 8px 10px;
+    /* 16px keeps iOS Safari from zooming in when the box gets the focus. */
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+.list-search-results {
+    list-style: none;
+    margin-top: 8px;
+    padding-bottom: 4px;
+}
+
+.list-search-results li[role='option'] {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 2px 6px;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.list-search-results li.active {
+    background: var(--bg-secondary);
+    box-shadow: inset 3px 0 0 var(--primary-color);
+}
+
+.list-search-results .dot {
+    margin-right: 0;
+}
+
+.search-result-name {
+    font-size: 14px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.search-result-meta {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.search-result-group {
+    grid-column: 2 / -1;
+    font-size: 12px;
+    color: var(--text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.list-search-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 24px 12px;
+    font-size: 13px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.list-search-empty strong {
+    font-size: 14px;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+.list-search-empty-icon {
+    font-size: 28px;
+    line-height: 1;
+    color: var(--border-color);
+}
+
+.list-search-clear {
+    margin-top: 6px;
+    padding: 8px 14px;
+    font: inherit;
+    color: var(--primary-color);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.list-search-clear:hover {
+    border-color: var(--primary-color);
+}

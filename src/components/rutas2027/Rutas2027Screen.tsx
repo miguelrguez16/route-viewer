@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
-import { Rutas2027Map, type SalidaEnMapa } from './Rutas2027Map';
+import { useMemo, useRef, useState } from 'react';
+import { Rutas2027Map, type SalidaEnMapa, type SalidaFocus } from './Rutas2027Map';
 import { ThemeToggle } from '../theme/ThemeToggle';
+import { ListSearch } from '../search/ListSearch';
 import {
     FUENTES,
     GRUPOS,
@@ -9,6 +10,7 @@ import {
     dayOf,
     monthOf,
     puntoDe,
+    searchSalidas,
     type Grupo,
     type Salida,
 } from '../../data/rutas2027';
@@ -45,6 +47,10 @@ const sectionId = (month: number | null) => `mes-${month === null ? 'reserva' : 
 export const Rutas2027Screen = () => {
     const [filtro, setFiltro] = useState<Filtro>('all');
     const [selectedId, setSelectedId] = useState<string | null>(null);
+    const [query, setQuery] = useState('');
+    const [focus, setFocus] = useState<SalidaFocus | null>(null);
+    const mapWrapRef = useRef<HTMLDivElement>(null);
+    const searchResults = useMemo(() => searchSalidas(query), [query]);
 
     const salidas = useMemo(
         () =>
@@ -89,6 +95,22 @@ export const Rutas2027Screen = () => {
             .getElementById(sectionId(month))
             ?.scrollIntoView({ block: 'start', behavior: 'smooth' });
 
+    // An outing picked in the search box: show it (all groups if the filter
+    // hides it), select it and centre the map on it; with no place, go to its row.
+    const pickSalida = (salida: Salida) => {
+        if (filtro !== 'all' && salida.grupo !== filtro) setFiltro('all');
+        setQuery('');
+        setSelectedId(salida.id);
+        const punto = puntoDe(salida.id);
+        if (punto) setFocus({ punto });
+        requestAnimationFrame(() => {
+            const target = punto
+                ? mapWrapRef.current
+                : document.getElementById(`salida-${salida.id}`);
+            target?.scrollIntoView({ block: punto ? 'nearest' : 'center', behavior: 'smooth' });
+        });
+    };
+
     return (
         <div className="cordales-screen">
             <header className="cordales-header">
@@ -109,6 +131,22 @@ export const Rutas2027Screen = () => {
 
             <div className="cordales-body">
                 <aside className="cordales-list" aria-label="Meses">
+                    <ListSearch
+                        id="salida-search"
+                        query={query}
+                        onQueryChange={setQuery}
+                        results={searchResults}
+                        getKey={(s) => s.id}
+                        renderResult={(s) => <SalidaResult salida={s} />}
+                        onPick={pickSalida}
+                        placeholder="Buscar salida…"
+                        label="Buscar salida por ruta o lugar"
+                        empty={{
+                            icon: '🥾',
+                            title: (q) => `Ninguna salida coincide con «${q}»`,
+                            hint: 'Prueba con el nombre de un pico, un pueblo o una zona, como «cares» o «oscos».',
+                        }}
+                    />
                     <div className="cordales-challenges" role="tablist">
                         {FILTROS.map((f) => (
                             <button
@@ -122,31 +160,36 @@ export const Rutas2027Screen = () => {
                             </button>
                         ))}
                     </div>
-                    <section className="cordales-zone">
-                        <h2>Meses</h2>
-                        <ul>
-                            {months.map(({ month, name, salidas: inMonth }) => (
-                                <li key={name}>
-                                    <button
-                                        className={`cordal-item rutas-month${inMonth.length ? '' : ' other'}`}
-                                        onClick={() => scrollTo(month)}
-                                        disabled={!inMonth.length}
-                                    >
-                                        <span className="cordal-item-name">{name}</span>
-                                        <span className="cordal-item-count">{inMonth.length}</span>
-                                    </button>
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
+                    {query.trim() === '' && (
+                        <section className="cordales-zone">
+                            <h2>Meses</h2>
+                            <ul>
+                                {months.map(({ month, name, salidas: inMonth }) => (
+                                    <li key={name}>
+                                        <button
+                                            className={`cordal-item rutas-month${inMonth.length ? '' : ' other'}`}
+                                            onClick={() => scrollTo(month)}
+                                            disabled={!inMonth.length}
+                                        >
+                                            <span className="cordal-item-name">{name}</span>
+                                            <span className="cordal-item-count">
+                                                {inMonth.length}
+                                            </span>
+                                        </button>
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
+                    )}
                 </aside>
 
                 <main className="cordal-detail">
-                    <div className="cordal-map-wrap">
+                    <div className="cordal-map-wrap" ref={mapWrapRef}>
                         <Rutas2027Map
                             items={enMapa}
                             selectedId={selectedId}
                             onSelect={selectSalida}
+                            focus={focus}
                         />
                         <div className="cordal-map-legend">
                             {GRUPOS.map((g) => (
@@ -198,6 +241,24 @@ export const Rutas2027Screen = () => {
                 </main>
             </div>
         </div>
+    );
+};
+
+// A search result: route, start date and where.
+const SalidaResult = ({ salida: s }: { salida: Salida }) => {
+    const lugar = s.zona ?? puntoDe(s.id)?.lugar;
+    return (
+        <>
+            <i className={`rutas-dot ${grupoClass(s.grupo)}`} />
+            <span className="search-result-name">{s.ruta}</span>
+            <span className="search-result-meta">
+                {s.fecha ? `${dayOf(s.fecha)} ${MESES[monthOf(s.fecha)].slice(0, 3)}` : 'reserva'}
+            </span>
+            <span className="search-result-group">
+                {s.grupo}
+                {lugar && ` · ${lugar}`}
+            </span>
+        </>
     );
 };
 
