@@ -166,39 +166,44 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
 
                     {query.trim() === '' && (
                         <>
-                    {ZONES.map((zone) => {
-                        const inZone = cordales.filter((c) => c.zone === zone);
-                        if (inZone.length === 0) return null;
-                        const total = inZone.reduce((n, c) => n + c.peaks.length, 0);
-                        const done = inZone.reduce((n, c) => n + c.visited, 0);
-                        return (
-                            <section key={zone} className="cordales-zone">
-                                <h2>
-                                    {zone}
-                                    <span>
-                                        {done}/{total}
-                                    </span>
-                                </h2>
-                                <ul>
-                                    {inZone.map((c) => (
-                                        <li key={c.id}>
-                                            <AppLink
-                                                to={`${grouping.path}/${c.id}`}
-                                                className={`cordal-item${c.id === cordal?.id ? ' active' : ''}${c.isOther ? ' other' : ''}`}
-                                                aria-current={
-                                                    c.id === cordal?.id ? 'page' : undefined
-                                                }
-                                            >
-                                                <span className="cordal-item-name">{c.name}</span>
-                                                <span className="cordal-item-count">
-                                                    {c.visited}/{c.peaks.length}
-                                                </span>
-                                                <Progress done={c.visited} total={c.peaks.length} />
-                                            </AppLink>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </section>
+                            {ZONES.map((zone) => {
+                                const inZone = cordales.filter((c) => c.zone === zone);
+                                if (inZone.length === 0) return null;
+                                const total = inZone.reduce((n, c) => n + c.peaks.length, 0);
+                                const done = inZone.reduce((n, c) => n + c.visited, 0);
+                                return (
+                                    <section key={zone} className="cordales-zone">
+                                        <h2>
+                                            {zone}
+                                            <span>
+                                                {done}/{total}
+                                            </span>
+                                        </h2>
+                                        <ul>
+                                            {inZone.map((c) => (
+                                                <li key={c.id}>
+                                                    <AppLink
+                                                        to={`${grouping.path}/${c.id}`}
+                                                        className={`cordal-item${c.id === cordal?.id ? ' active' : ''}${c.isOther ? ' other' : ''}`}
+                                                        aria-current={
+                                                            c.id === cordal?.id ? 'page' : undefined
+                                                        }
+                                                    >
+                                                        <span className="cordal-item-name">
+                                                            {c.name}
+                                                        </span>
+                                                        <span className="cordal-item-count">
+                                                            {c.visited}/{c.peaks.length}
+                                                        </span>
+                                                        <Progress
+                                                            done={c.visited}
+                                                            total={c.peaks.length}
+                                                        />
+                                                    </AppLink>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </section>
                                 );
                             })}
                         </>
@@ -290,11 +295,13 @@ const PeakSearch = ({ query, onQueryChange, groupBy, onPick }: PeakSearchProps) 
     const showResults = query.trim() !== '';
     const current = Math.min(active, results.length - 1);
 
-    const pick = (peak: Peak, input: HTMLInputElement | null) => {
+    const inputRef = useRef<HTMLInputElement>(null);
+
+    const pick = (peak: Peak) => {
         onPick(peak);
         setActive(0);
         // Hide the on-screen keyboard on phones so the map is visible.
-        input?.blur();
+        inputRef.current?.blur();
     };
 
     const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -305,7 +312,7 @@ const PeakSearch = ({ query, onQueryChange, groupBy, onPick }: PeakSearchProps) 
             setActive((current + step + results.length) % results.length);
         } else if (e.key === 'Enter' && results[current]) {
             e.preventDefault();
-            pick(results[current], e.currentTarget);
+            pick(results[current]);
         } else if (e.key === 'Escape') {
             onQueryChange('');
             setActive(0);
@@ -315,6 +322,7 @@ const PeakSearch = ({ query, onQueryChange, groupBy, onPick }: PeakSearchProps) 
     return (
         <div className="peak-search">
             <input
+                ref={inputRef}
                 type="search"
                 className="peak-search-input"
                 placeholder="Buscar cumbre…"
@@ -352,7 +360,7 @@ const PeakSearch = ({ query, onQueryChange, groupBy, onPick }: PeakSearchProps) 
                             // Keep the focus in the box until the click lands.
                             onMouseDown={(e) => e.preventDefault()}
                             onMouseEnter={() => setActive(i)}
-                            onClick={() => pick(peak, null)}
+                            onClick={() => pick(peak)}
                         >
                             <i className={`dot ${isVisited(peak) ? 'visited' : 'pending'}`} />
                             <span className="peak-search-name">{peak.name}</span>

@@ -86,14 +86,34 @@ export const peakGroupName = (peak: Peak, by: GroupBy) =>
 
 export const peakGroupId = (peak: Peak, by: GroupBy) => slug(peakGroupName(peak, by));
 
-// Summits whose name contains the query, ignoring accents and case; names that
-// start with it first, then the highest.
+// Search key: no accents or case, and the Asturian -u endings as -o, so
+// "picu urriellu" finds "Pico Urriello" and the other way round.
+const searchKey = (text: string) => normalizeText(text).replace(/u\b/g, 'o');
+
+const compact = (key: string) => key.replace(/[^a-z0-9]/g, '');
+
+const searchIndex = PEAKS.map((peak) => {
+    const key = searchKey(peak.name);
+    return { peak, key, compact: compact(key) };
+});
+
+// Summits whose name has every word of the query, or the query with its spaces
+// taken out ("torre cerredo" finds Torrecerredo). Names that start with the
+// query go first, then names with a word that starts with it, highest first.
 export const searchPeaks = (query: string, limit = 12): Peak[] => {
-    const q = normalizeText(query);
-    if (!q) return [];
-    return PEAKS.map((peak) => ({ peak, at: normalizeText(peak.name).indexOf(q) }))
-        .filter(({ at }) => at >= 0)
-        .sort((a, b) => Number(a.at > 0) - Number(b.at > 0) || b.peak.alt - a.peak.alt)
+    const q = searchKey(query);
+    const words = q.split(/[^a-z0-9]+/).filter(Boolean);
+    if (words.length === 0) return [];
+    const qCompact = compact(q);
+    const rank = (key: string) =>
+        key.startsWith(words[0]) ? 0 : new RegExp(`\\b${words[0]}`).test(key) ? 1 : 2;
+    return searchIndex
+        .filter(
+            (entry) =>
+                words.every((w) => entry.key.includes(w)) || entry.compact.includes(qCompact),
+        )
+        .map((entry) => ({ peak: entry.peak, rank: rank(entry.key) }))
+        .sort((a, b) => a.rank - b.rank || b.peak.alt - a.peak.alt)
         .slice(0, limit)
         .map(({ peak }) => peak);
 };
