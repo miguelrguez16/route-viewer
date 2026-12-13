@@ -231,7 +231,8 @@ const parseFile = (file: string): { route: RouteData; points: TrackPoint[] } => 
 };
 
 // A summit of the catalogue in peaks/. The coordinates come from the IGN
-// gazetteer, which places the name label and not always the summit itself.
+// gazetteer, which places the name label and not always the summit itself, or
+// for the summits it lacks, from OpenStreetMap peaks.
 interface Peak {
     id: string;
     name: string;
