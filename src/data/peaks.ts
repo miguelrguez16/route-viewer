@@ -125,3 +125,25 @@ export const groupCordales = (peaks: Peak[], by: GroupBy = 'cordal'): Cordal[] =
             b.peaks[0].alt - a.peaks[0].alt,
     );
 };
+
+// Colour of each group (cordal or park) on the map of all the summits, by
+// group id; null for the groups of summits outside any cordal or park. Taken
+// from every summit, so a group keeps its colour whatever the challenge.
+// Hues step by the golden angle, so groups listed one after another (the
+// neighbours on the map, mostly) never get similar colours.
+export const groupColors = (by: GroupBy): Map<string, string | null> => {
+    const colors = new Map<string, string | null>();
+    let i = 0;
+    for (const group of groupCordales(PEAKS, by)) {
+        if (group.isOther) {
+            colors.set(group.id, null);
+            continue;
+        }
+        const hue = Math.round((i * 137.508 + 10) % 360);
+        // Alternate lightness too, for the hues that end up close.
+        const light = i % 2 === 0 ? 42 : 52;
+        colors.set(group.id, `hsl(${hue} 75% ${light}%)`);
+        i++;
+    }
+    return colors;
+};

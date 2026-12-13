@@ -47,8 +47,10 @@ The route id is the GPX file name, so keep file names stable.
 concejo, altitude, prominence and number in _Las 100 montañas más guapas de Asturias_,
 from the Wikipedia [Anexo:Montañas de Asturias](https://es.wikipedia.org/wiki/Anexo:Monta%C3%B1as_de_Asturias)
 (CC BY-SA). Coordinates come from the IGN Nomenclátor Geográfico Básico (CC BY 4.0),
-which places the name label, sometimes a few hundred metres from the top; 261 summits
-have none yet.
+which places the name label, sometimes a few hundred metres from the top. For 132
+summits the IGN had none, so they come from OpenStreetMap `natural=peak` nodes
+(© OpenStreetMap contributors, ODbL), matched by name, concejo and altitude;
+145 summits have none yet.
 
 A route reaches a summit when its full track passes within 150 m of it, or within
 500 m at an altitude no more than 40 m from the summit's. To fix a wrong result, add

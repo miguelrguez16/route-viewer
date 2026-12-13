@@ -438,3 +438,54 @@
         display: none;
     }
 }
+
+/* Map of all the summits, shown when no cordal (or park) is picked */
+.cordal-all {
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.group-swatch {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 7px;
+    border-radius: 50%;
+    vertical-align: 0;
+}
+
+/* Phones keep the height of the cordal map, so the whole map is in view
+   under the list. */
+@media (min-width: 769px) {
+    .cordal-overview .cordal-map {
+        height: clamp(360px, 70vh, 900px);
+    }
+}
+
+@media (min-width: 1200px) {
+    .cordal-overview .cordal-map-wrap {
+        flex: 1;
+        min-height: 0;
+    }
+
+    .cordal-overview .cordal-map {
+        height: 100%;
+    }
+}
+
+.dot.big,
+.dot.small {
+    background: conic-gradient(#e11d48 0 25%, #2563eb 0 50%, #16a34a 0 75%, #d97706 0);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px var(--border-color);
+}
+
+.dot.small {
+    width: 8px;
+    height: 8px;
+    opacity: 0.75;
+}
+
+.dot.other {
+    background: #8a8f98;
+}
