@@ -200,9 +200,63 @@
 }
 
 .cordal-map {
-    height: 360px;
+    /* Tall enough to read a whole park, but leaving part of the table in
+       view below it. */
+    height: clamp(320px, 58vh, 620px);
     border: 1px solid var(--border-color);
     border-radius: 8px;
+}
+
+/* Wide screens: table on the left, map on the right filling the height of
+   the window. Only the table scrolls, so the map stays in view while going
+   through the summits. */
+@media (min-width: 1200px) {
+    .cordal-detail {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding-bottom: 16px;
+    }
+
+    .cordal-detail-body {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        grid-template-areas: 'list map';
+        gap: 16px;
+    }
+
+    .cordal-detail-list {
+        grid-area: list;
+        min-height: 0;
+        overflow-y: auto;
+        /* Keeps the scrollbar off the table border. */
+        padding-right: 4px;
+    }
+
+    .cordal-map-wrap {
+        grid-area: map;
+        margin-bottom: 0;
+    }
+
+    .cordal-map {
+        height: 100%;
+    }
+
+    .cordal-table th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: var(--bg-primary);
+    }
+}
+
+/* Narrower wide screens: the concejo column gives its room to the map. */
+@media (min-width: 1200px) and (max-width: 1499px) {
+    .hide-md {
+        display: none;
+    }
 }
 
 .cordal-map-legend {
@@ -376,7 +430,8 @@
     }
 
     .cordal-map {
-        height: 280px;
+        /* svh: the height does not jump when the browser bar hides. */
+        height: clamp(280px, 52svh, 460px);
     }
 
     .hide-sm {

@@ -9,15 +9,43 @@ import { ASTURIAS_CENTER } from '../../data/points';
 // Also used by the legend in CordalesScreen.css (.dot.visited / .dot.pending).
 const PEAK_COLORS = { visited: '#15803d', pending: '#dc2626' };
 
-// Moves the map to the summits of the cordal whenever the cordal changes.
+const peakBounds = (cordal: Cordal) => {
+    const points = cordal.peaks
+        .filter((p) => p.lat !== null && p.lng !== null)
+        .map((p): [number, number] => [p.lat!, p.lng!]);
+    return points.length > 0 ? L.latLngBounds(points) : null;
+};
+
+// Room for the controls drawn over the map: zoom buttons and layer picker
+// at the top, legend at the bottom.
+const FIT_OPTIONS: L.FitBoundsOptions = {
+    paddingTopLeft: [40, 40],
+    paddingBottomRight: [40, 44],
+    maxZoom: 14,
+};
+
+// Moves the map to the summits of the cordal whenever the cordal changes,
+// and again when the map changes size (the window or the layout) while it
+// was still showing the whole cordal.
 const FitToCordal = ({ cordal }: { cordal: Cordal }) => {
     const map = useMap();
     useEffect(() => {
-        const points = cordal.peaks
-            .filter((p) => p.lat !== null && p.lng !== null)
-            .map((p): [number, number] => [p.lat!, p.lng!]);
-        if (points.length === 0) return;
-        map.fitBounds(L.latLngBounds(points), { padding: [30, 30], maxZoom: 14 });
+        const bounds = peakBounds(cordal);
+        if (!bounds) return;
+        map.fitBounds(bounds, FIT_OPTIONS);
+
+        const container = map.getContainer();
+        let size = { w: container.clientWidth, h: container.clientHeight };
+        const observer = new ResizeObserver(() => {
+            const next = { w: container.clientWidth, h: container.clientHeight };
+            if (next.w === size.w && next.h === size.h) return;
+            size = next;
+            const showingAll = map.getBounds().contains(bounds);
+            map.invalidateSize({ pan: false });
+            if (showingAll) map.fitBounds(bounds, FIT_OPTIONS);
+        });
+        observer.observe(container);
+        return () => observer.disconnect();
     }, [map, cordal]);
     return null;
 };
@@ -34,6 +62,17 @@ const FocusPeak = ({ focus }: { focus: PeakFocus | null }) => {
     return null;
 };
 
+// Brings a summit picked in the table into view when it is off the map.
+const RevealSelected = ({ peak }: { peak: Peak | undefined }) => {
+    const map = useMap();
+    useEffect(() => {
+        if (!peak || peak.lat === null || peak.lng === null) return;
+        const latLng = L.latLng(peak.lat, peak.lng);
+        if (!map.getBounds().pad(-0.05).contains(latLng)) map.panTo(latLng);
+    }, [map, peak]);
+    return null;
+};
+
 // A new object for every search pick, so picking the same summit again
 // still moves the map back to it.
 export interface PeakFocus {
@@ -47,8 +86,16 @@ interface CordalMapProps {
     focus: PeakFocus | null;
 }
 
+// Pending summits first, then the visited ones and the selected one last, so
+// they are drawn on top where markers overlap.
+const drawOrder = (peak: Peak, selectedPeakId: string | null) =>
+    peak.id === selectedPeakId ? 2 : isVisited(peak) ? 1 : 0;
+
 export const CordalMap = ({ cordal, selectedPeakId, onSelectPeak, focus }: CordalMapProps) => {
-    const located = cordal.peaks.filter((p) => p.lat !== null && p.lng !== null);
+    const located = cordal.peaks
+        .filter((p) => p.lat !== null && p.lng !== null)
+        .sort((a, b) => drawOrder(a, selectedPeakId) - drawOrder(b, selectedPeakId));
+    const selected = located.find((p) => p.id === selectedPeakId);
     // Routes that reach at least one summit of this cordal.
     const routeIds = [...new Set(cordal.peaks.flatMap((p) => p.visits.map((v) => v.routeId)))];
     const routes = routeIds.map(getRouteById).filter((r) => r !== null);
@@ -57,12 +104,16 @@ export const CordalMap = ({ cordal, selectedPeakId, onSelectPeak, focus }: Corda
         <MapContainer
             center={ASTURIAS_CENTER}
             zoom={9}
+            // Fractional zoom so the summits fill the map instead of jumping
+            // to the next whole zoom level out.
+            zoomSnap={0.25}
             scrollWheelZoom={true}
             className="cordal-map"
         >
             <LayerSelector />
             <FitToCordal cordal={cordal} />
             <FocusPeak focus={focus} />
+            <RevealSelected peak={selected} />
             {routes.map((route) => (
                 <Polyline
                     key={route.id}
@@ -72,17 +123,19 @@ export const CordalMap = ({ cordal, selectedPeakId, onSelectPeak, focus }: Corda
             ))}
             {located.map((peak) => {
                 const visited = isVisited(peak);
-                const selected = peak.id === selectedPeakId;
+                const isSelected = peak.id === selectedPeakId;
                 return (
                     <CircleMarker
-                        key={peak.id}
+                        // Leaflet stacks markers in the order they are added:
+                        // a new key re-adds the selected one on top.
+                        key={`${peak.id}${isSelected ? '-selected' : ''}`}
                         center={[peak.lat!, peak.lng!]}
-                        radius={selected ? 10 : 7}
+                        radius={isSelected ? 10 : 7}
                         pathOptions={{
                             // White outline so both colours stand out on the
                             // greens and browns of the relief map.
                             color: '#ffffff',
-                            weight: selected ? 3 : 2,
+                            weight: isSelected ? 3 : 2,
                             fillColor: visited ? PEAK_COLORS.visited : PEAK_COLORS.pending,
                             fillOpacity: 1,
                         }}
