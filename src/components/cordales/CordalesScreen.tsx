@@ -252,50 +252,55 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
                             </div>
                         </div>
 
-                        <div className="cordal-map-wrap" ref={mapWrapRef}>
-                            <CordalMap
-                                cordal={cordal}
-                                selectedPeakId={selectedPeakId}
-                                onSelectPeak={selectPeak}
-                                focus={focus}
-                            />
-                            <div className="cordal-map-legend">
-                                <span>
-                                    <i className="dot visited" /> Pisada
-                                </span>
-                                <span>
-                                    <i className="dot pending" /> Pendiente
-                                </span>
+                        <div className="cordal-detail-body">
+                            <div className="cordal-map-wrap" ref={mapWrapRef}>
+                                <CordalMap
+                                    cordal={cordal}
+                                    selectedPeakId={selectedPeakId}
+                                    onSelectPeak={selectPeak}
+                                    focus={focus}
+                                />
+                                <div className="cordal-map-legend">
+                                    <span>
+                                        <i className="dot visited" /> Pisada
+                                    </span>
+                                    <span>
+                                        <i className="dot pending" /> Pendiente
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div className="cordal-detail-list">
+                                <table className="cordal-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Cumbre</th>
+                                            <th className="num">Altitud (m)</th>
+                                            <th className="num hide-sm">Prominencia (m)</th>
+                                            <th className="hide-sm hide-md">Concejo</th>
+                                            <th>Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {cordal.peaks.map((peak) => (
+                                            <PeakRow
+                                                key={peak.id}
+                                                peak={peak}
+                                                selected={peak.id === selectedPeakId}
+                                                onSelect={() => setSelectedPeakId(peak.id)}
+                                                onOpenRoute={openRoute}
+                                            />
+                                        ))}
+                                    </tbody>
+                                </table>
+                                <p className="cordal-note">
+                                    Una cumbre cuenta como pisada si alguna ruta pasa a menos de 150
+                                    m, o a menos de 500 m y a su altitud. Fuentes: Anexo «Montañas
+                                    de Asturias» de Wikipedia (CC BY-SA) y Nomenclátor Geográfico
+                                    del IGN (CC BY 4.0).
+                                </p>
                             </div>
                         </div>
-
-                        <table className="cordal-table">
-                            <thead>
-                                <tr>
-                                    <th>Cumbre</th>
-                                    <th className="num">Altitud (m)</th>
-                                    <th className="num hide-sm">Prominencia (m)</th>
-                                    <th className="hide-sm">Concejo</th>
-                                    <th>Estado</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {cordal.peaks.map((peak) => (
-                                    <PeakRow
-                                        key={peak.id}
-                                        peak={peak}
-                                        selected={peak.id === selectedPeakId}
-                                        onSelect={() => setSelectedPeakId(peak.id)}
-                                        onOpenRoute={openRoute}
-                                    />
-                                ))}
-                            </tbody>
-                        </table>
-                        <p className="cordal-note">
-                            Una cumbre cuenta como pisada si alguna ruta pasa a menos de 150 m, o a
-                            menos de 500 m y a su altitud. Fuentes: Anexo «Montañas de Asturias» de
-                            Wikipedia (CC BY-SA) y Nomenclátor Geográfico del IGN (CC BY 4.0).
-                        </p>
                     </main>
                 ) : (
                     <main className="cordal-detail empty">No hay cumbres en este reto.</main>
@@ -332,7 +337,7 @@ const PeakRow = ({ peak, selected, onSelect, onOpenRoute }: PeakRowProps) => {
             </td>
             <td className="num">{peak.alt.toLocaleString('es-ES')}</td>
             <td className="num hide-sm">{peak.prom?.toLocaleString('es-ES') ?? '—'}</td>
-            <td className="hide-sm">{peak.concejo}</td>
+            <td className="hide-sm hide-md">{peak.concejo}</td>
             <td>
                 {first && route ? (
                     <button
