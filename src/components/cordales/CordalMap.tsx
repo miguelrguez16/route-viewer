@@ -9,8 +9,8 @@ import { ASTURIAS_CENTER } from '../../data/points';
 // Also used by the legend in CordalesScreen.css (.dot.visited / .dot.pending).
 const PEAK_COLORS = { visited: '#15803d', pending: '#dc2626' };
 
-const peakBounds = (cordal: Cordal) => {
-    const points = cordal.peaks
+const peakBounds = (peaks: Peak[]) => {
+    const points = peaks
         .filter((p) => p.lat !== null && p.lng !== null)
         .map((p): [number, number] => [p.lat!, p.lng!]);
     return points.length > 0 ? L.latLngBounds(points) : null;
@@ -24,13 +24,13 @@ const FIT_OPTIONS: L.FitBoundsOptions = {
     maxZoom: 14,
 };
 
-// Moves the map to the summits of the cordal whenever the cordal changes,
-// and again when the map changes size (the window or the layout) while it
-// was still showing the whole cordal.
-const FitToCordal = ({ cordal }: { cordal: Cordal }) => {
+// Moves the map to the summits whenever they change (a new cordal, or a
+// new challenge on the map of all of them), and again when the map changes
+// size (the window or the layout) while it was still showing all of them.
+const FitToPeaks = ({ peaks }: { peaks: Peak[] }) => {
     const map = useMap();
     useEffect(() => {
-        const bounds = peakBounds(cordal);
+        const bounds = peakBounds(peaks);
         if (!bounds) return;
         map.fitBounds(bounds, FIT_OPTIONS);
 
@@ -46,12 +46,12 @@ const FitToCordal = ({ cordal }: { cordal: Cordal }) => {
         });
         observer.observe(container);
         return () => observer.disconnect();
-    }, [map, cordal]);
+    }, [map, peaks]);
     return null;
 };
 
 // Centres the map on a summit picked in the search box. Placed after
-// FitToCordal so it wins when the search also changes the cordal.
+// FitToPeaks so it wins when the search also changes the cordal.
 const FocusPeak = ({ focus }: { focus: PeakFocus | null }) => {
     const map = useMap();
     useEffect(() => {
@@ -111,7 +111,7 @@ export const CordalMap = ({ cordal, selectedPeakId, onSelectPeak, focus }: Corda
             className="cordal-map"
         >
             <LayerSelector />
-            <FitToCordal cordal={cordal} />
+            <FitToPeaks peaks={cordal.peaks} />
             <FocusPeak focus={focus} />
             <RevealSelected peak={selected} />
             {routes.map((route) => (
@@ -144,6 +144,71 @@ export const CordalMap = ({ cordal, selectedPeakId, onSelectPeak, focus }: Corda
                         <Tooltip direction="top" offset={[0, -6]}>
                             {peak.name} · {peak.alt.toLocaleString('es-ES')} m
                             {visited ? ' · pisada' : ''}
+                        </Tooltip>
+                    </CircleMarker>
+                );
+            })}
+        </MapContainer>
+    );
+};
+
+interface OverviewMapProps {
+    peaks: Peak[];
+    // Group (cordal or park) of each summit, and its colour; null for the
+    // summits outside any, drawn in grey.
+    groupOf: (peak: Peak) => { name: string; color: string | null };
+    onSelectPeak: (peak: Peak) => void;
+}
+
+// Grey of the summits outside any cordal or park.
+export const OTHER_COLOR = '#8a8f98';
+
+// Summits outside the groups first, then pending, then visited, so the
+// coloured and the visited ones are drawn on top where markers overlap.
+const overviewOrder = (peak: Peak, color: string | null) =>
+    (color ? 2 : 0) + (isVisited(peak) ? 1 : 0);
+
+// Every summit of the challenge, coloured by its cordal (or park). Visited
+// ones are bigger and solid; pending ones smaller and paler.
+export const OverviewMap = ({ peaks, groupOf, onSelectPeak }: OverviewMapProps) => {
+    const located = peaks
+        .filter((p) => p.lat !== null && p.lng !== null)
+        .map((peak) => ({ peak, group: groupOf(peak) }))
+        .sort(
+            (a, b) => overviewOrder(a.peak, a.group.color) - overviewOrder(b.peak, b.group.color),
+        );
+
+    return (
+        <MapContainer
+            center={ASTURIAS_CENTER}
+            zoom={9}
+            zoomSnap={0.25}
+            scrollWheelZoom={true}
+            className="cordal-map"
+        >
+            <LayerSelector />
+            <FitToPeaks peaks={peaks} />
+            {located.map(({ peak, group }) => {
+                const visited = isVisited(peak);
+                const color = group.color ?? OTHER_COLOR;
+                return (
+                    <CircleMarker
+                        key={peak.id}
+                        center={[peak.lat!, peak.lng!]}
+                        radius={visited ? 7 : group.color ? 5 : 4}
+                        pathOptions={{
+                            color: '#ffffff',
+                            weight: visited ? 2 : 1,
+                            fillColor: color,
+                            fillOpacity: visited ? 1 : 0.75,
+                        }}
+                        eventHandlers={{ click: () => onSelectPeak(peak) }}
+                    >
+                        <Tooltip direction="top" offset={[0, -6]}>
+                            <strong>{peak.name}</strong> · {peak.alt.toLocaleString('es-ES')} m
+                            {visited ? ' · pisada' : ''}
+                            <br />
+                            {group.name}
                         </Tooltip>
                     </CircleMarker>
                 );

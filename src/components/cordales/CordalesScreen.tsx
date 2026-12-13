@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { CordalMap, type PeakFocus } from './CordalMap';
+import { CordalMap, OTHER_COLOR, OverviewMap, type PeakFocus } from './CordalMap';
 import { ThemeToggle } from '../theme/ThemeToggle';
 import { ListSearch } from '../search/ListSearch';
 import { useFilter } from '../../context/FilterContext';
@@ -7,6 +7,7 @@ import {
     CHALLENGES,
     PEAKS,
     ZONES,
+    groupColors,
     groupCordales,
     isVisited,
     peakGroupId,
@@ -58,7 +59,8 @@ const GROUPINGS: { id: GroupBy; label: string; path: string; title: string; noun
 
 interface CordalesScreenProps {
     groupBy: GroupBy;
-    // Group picked in the URL (/cordales/<id>, /parques/<id>); the first started one otherwise.
+    // Group picked in the URL (/cordales/<id>, /parques/<id>); null for the
+    // map of all the summits.
     cordalId: string | null;
 }
 
@@ -79,10 +81,13 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
 
     const cordales = useMemo(() => groupCordales(peaks, groupBy), [peaks, groupBy]);
 
-    const cordal: Cordal | undefined =
-        cordales.find((c) => c.id === cordalId) ??
-        cordales.find((c) => c.visited > 0) ??
-        cordales[0];
+    // No group picked (or one the challenge hides): the map of all the summits.
+    const cordal: Cordal | undefined = cordales.find((c) => c.id === cordalId);
+    const colors = useMemo(() => groupColors(groupBy), [groupBy]);
+    const groupOf = (peak: Peak) => ({
+        name: peakGroupName(peak, groupBy),
+        color: colors.get(peakGroupId(peak, groupBy)) ?? null,
+    });
 
     const visitedCount = peaks.filter(isVisited).length;
     const startedCount = cordales.filter((c) => c.visited > 0 && !c.isOther).length;
@@ -113,6 +118,17 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
         navigate(`${grouping.path}/${peakGroupId(peak, groupBy)}`);
         requestAnimationFrame(() =>
             mapWrapRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }),
+        );
+    };
+
+    // A summit clicked on the map of all of them: open its group with it selected.
+    const openPeak = (peak: Peak) => {
+        setSelectedPeakId(peak.id);
+        navigate(`${grouping.path}/${peakGroupId(peak, groupBy)}`);
+        requestAnimationFrame(() =>
+            document
+                .getElementById(`peak-${peak.id}`)
+                ?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }),
         );
     };
 
@@ -190,6 +206,17 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
 
                     {query.trim() === '' && (
                         <>
+                            <AppLink
+                                to={grouping.path}
+                                className={`cordal-item cordal-all${cordal ? '' : ' active'}`}
+                                aria-current={cordal ? undefined : 'page'}
+                            >
+                                <span className="cordal-item-name">Todas las cumbres</span>
+                                <span className="cordal-item-count">
+                                    {visitedCount}/{peaks.length}
+                                </span>
+                                <Progress done={visitedCount} total={peaks.length} />
+                            </AppLink>
                             {ZONES.map((zone) => {
                                 const inZone = cordales.filter((c) => c.zone === zone);
                                 if (inZone.length === 0) return null;
@@ -214,6 +241,14 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
                                                         }
                                                     >
                                                         <span className="cordal-item-name">
+                                                            <i
+                                                                className="group-swatch"
+                                                                style={{
+                                                                    background:
+                                                                        colors.get(c.id) ??
+                                                                        OTHER_COLOR,
+                                                                }}
+                                                            />
                                                             {c.name}
                                                         </span>
                                                         <span className="cordal-item-count">
@@ -299,6 +334,40 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
                                     de Asturias» de Wikipedia (CC BY-SA) y Nomenclátor Geográfico
                                     del IGN (CC BY 4.0).
                                 </p>
+                            </div>
+                        </div>
+                    </main>
+                ) : peaks.length > 0 ? (
+                    <main className="cordal-detail cordal-overview">
+                        <div className="cordal-detail-head">
+                            <div>
+                                <h2>Todas las cumbres</h2>
+                                <p>
+                                    Coloreadas por {groupBy === 'cordal' ? 'cordal' : 'parque'}; en
+                                    gris, las de fuera de {grouping.noun}. Pulsa una para ver su{' '}
+                                    {groupBy === 'cordal' ? 'cordal' : 'parque'}.
+                                </p>
+                            </div>
+                            <div className="cordal-detail-score">
+                                <strong>
+                                    {visitedCount}/{peaks.length}
+                                </strong>
+                                <span>{percent(visitedCount, peaks.length)} %</span>
+                            </div>
+                        </div>
+                        <div className="cordal-map-wrap" ref={mapWrapRef}>
+                            <OverviewMap peaks={peaks} groupOf={groupOf} onSelectPeak={openPeak} />
+                            <div className="cordal-map-legend">
+                                <span>
+                                    <i className="dot big" /> Pisada
+                                </span>
+                                <span>
+                                    <i className="dot small" /> Pendiente
+                                </span>
+                                <span>
+                                    <i className="dot small other" /> Sin{' '}
+                                    {groupBy === 'cordal' ? 'cordal' : 'parque'}
+                                </span>
                             </div>
                         </div>
                     </main>
