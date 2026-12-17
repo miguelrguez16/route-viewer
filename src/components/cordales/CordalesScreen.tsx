@@ -71,6 +71,10 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
     const [selectedPeakId, setSelectedPeakId] = useState<string | null>(null);
     const [query, setQuery] = useState('');
     const [focus, setFocus] = useState<PeakFocus | null>(null);
+    // Phones: the list of groups folds behind a button, so the top of the
+    // screen is not a scrolling list stacked on the map.
+    const [listOpen, setListOpen] = useState(false);
+    const closeList = () => setListOpen(false);
     const mapWrapRef = useRef<HTMLDivElement>(null);
     const searchResults = useMemo(() => searchPeaks(query), [query]);
 
@@ -206,65 +210,89 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
 
                     {query.trim() === '' && (
                         <>
-                            <AppLink
-                                to={grouping.path}
-                                className={`cordal-item cordal-all${cordal ? '' : ' active'}`}
-                                aria-current={cordal ? undefined : 'page'}
+                            <button
+                                type="button"
+                                className="cordales-list-toggle"
+                                aria-expanded={listOpen}
+                                aria-controls="cordales-groups"
+                                onClick={() => setListOpen((open) => !open)}
                             >
-                                <span className="cordal-item-name">Todas las cumbres</span>
-                                <span className="cordal-item-count">
-                                    {visitedCount}/{peaks.length}
+                                <span>
+                                    {listOpen ? 'Ocultar' : 'Elegir'}{' '}
+                                    {groupBy === 'park' ? 'parque' : 'cordal'}
                                 </span>
-                                <Progress done={visitedCount} total={peaks.length} />
-                            </AppLink>
-                            {ZONES.map((zone) => {
-                                const inZone = cordales.filter((c) => c.zone === zone);
-                                if (inZone.length === 0) return null;
-                                const total = inZone.reduce((n, c) => n + c.peaks.length, 0);
-                                const done = inZone.reduce((n, c) => n + c.visited, 0);
-                                return (
-                                    <section key={zone} className="cordales-zone">
-                                        <h2>
-                                            {zone}
-                                            <span>
-                                                {done}/{total}
-                                            </span>
-                                        </h2>
-                                        <ul>
-                                            {inZone.map((c) => (
-                                                <li key={c.id}>
-                                                    <AppLink
-                                                        to={`${grouping.path}/${c.id}`}
-                                                        className={`cordal-item${c.id === cordal?.id ? ' active' : ''}${c.isOther ? ' other' : ''}`}
-                                                        aria-current={
-                                                            c.id === cordal?.id ? 'page' : undefined
-                                                        }
-                                                    >
-                                                        <span className="cordal-item-name">
-                                                            <i
-                                                                className="group-swatch"
-                                                                style={{
-                                                                    background:
-                                                                        colors.get(c.id) ??
-                                                                        OTHER_COLOR,
-                                                                }}
+                                <span className="cordales-list-toggle-current">
+                                    {cordal?.name ?? 'Todas las cumbres'} {listOpen ? '▴' : '▾'}
+                                </span>
+                            </button>
+                            <div
+                                id="cordales-groups"
+                                className={`cordales-groups${listOpen ? ' open' : ''}`}
+                            >
+                                <AppLink
+                                    to={grouping.path}
+                                    onClick={closeList}
+                                    className={`cordal-item cordal-all${cordal ? '' : ' active'}`}
+                                    aria-current={cordal ? undefined : 'page'}
+                                >
+                                    <span className="cordal-item-name">Todas las cumbres</span>
+                                    <span className="cordal-item-count">
+                                        {visitedCount}/{peaks.length}
+                                    </span>
+                                    <Progress done={visitedCount} total={peaks.length} />
+                                </AppLink>
+                                {ZONES.map((zone) => {
+                                    const inZone = cordales.filter((c) => c.zone === zone);
+                                    if (inZone.length === 0) return null;
+                                    const total = inZone.reduce((n, c) => n + c.peaks.length, 0);
+                                    const done = inZone.reduce((n, c) => n + c.visited, 0);
+                                    return (
+                                        <section key={zone} className="cordales-zone">
+                                            <h2>
+                                                {zone}
+                                                <span>
+                                                    {done}/{total}
+                                                </span>
+                                            </h2>
+                                            <ul>
+                                                {inZone.map((c) => (
+                                                    <li key={c.id}>
+                                                        <AppLink
+                                                            to={`${grouping.path}/${c.id}`}
+                                                            onClick={closeList}
+                                                            className={`cordal-item${c.id === cordal?.id ? ' active' : ''}${c.isOther ? ' other' : ''}`}
+                                                            aria-current={
+                                                                c.id === cordal?.id
+                                                                    ? 'page'
+                                                                    : undefined
+                                                            }
+                                                        >
+                                                            <span className="cordal-item-name">
+                                                                <i
+                                                                    className="group-swatch"
+                                                                    style={{
+                                                                        background:
+                                                                            colors.get(c.id) ??
+                                                                            OTHER_COLOR,
+                                                                    }}
+                                                                />
+                                                                {c.name}
+                                                            </span>
+                                                            <span className="cordal-item-count">
+                                                                {c.visited}/{c.peaks.length}
+                                                            </span>
+                                                            <Progress
+                                                                done={c.visited}
+                                                                total={c.peaks.length}
                                                             />
-                                                            {c.name}
-                                                        </span>
-                                                        <span className="cordal-item-count">
-                                                            {c.visited}/{c.peaks.length}
-                                                        </span>
-                                                        <Progress
-                                                            done={c.visited}
-                                                            total={c.peaks.length}
-                                                        />
-                                                    </AppLink>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </section>
-                                );
-                            })}
+                                                        </AppLink>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </section>
+                                    );
+                                })}
+                            </div>
                         </>
                     )}
                 </aside>

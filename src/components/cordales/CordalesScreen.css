@@ -152,6 +152,11 @@
     background: var(--success-color);
 }
 
+/* Only phones fold the list of groups (see the media query below). */
+.cordales-list-toggle {
+    display: none;
+}
+
 /* Detail */
 .cordal-detail {
     overflow-y: auto;
@@ -417,11 +422,45 @@
         overflow-y: auto;
     }
 
+    /* No scroll of its own: a swipe on the list scrolls the page. The
+       groups fold behind .cordales-list-toggle. */
     .cordales-list {
-        max-height: 38vh;
+        overflow: visible;
         border-right: none;
         border-bottom: 1px solid var(--border-color);
         flex-shrink: 0;
+    }
+
+    .cordales-list-toggle {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 10px;
+        font: inherit;
+        font-size: 14px;
+        color: var(--text-primary);
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .cordales-list-toggle-current {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 600;
+    }
+
+    .cordales-groups:not(.open) {
+        display: none;
+    }
+
+    .cordales-groups.open {
+        margin-top: 10px;
     }
 
     .cordal-detail {
