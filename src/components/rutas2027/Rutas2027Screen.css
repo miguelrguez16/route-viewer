@@ -90,15 +90,9 @@
     margin-right: 0;
 }
 
-/* Phones: the months become a short wrap of chips instead of a scrolling
-   list, so the top of the screen is not a scroll trap (list + map) and a
-   swipe there scrolls the page. */
+/* Phones: the months become a short wrap of chips, so the list (which has
+   no scroll of its own there) stays short above the map. */
 @media (max-width: 768px) {
-    .cordales-list:has(.rutas-months) {
-        max-height: none;
-        overflow: visible;
-    }
-
     .rutas-months h2 {
         display: none;
     }
