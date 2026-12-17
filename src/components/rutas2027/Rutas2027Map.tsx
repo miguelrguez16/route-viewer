@@ -20,6 +20,10 @@ export interface SalidaEnMapa {
     punto: Punto;
 }
 
+const FIT_OPTIONS: L.FitBoundsOptions = { padding: [30, 30], maxZoom: 12 };
+
+// Frames the outings when they change (a new filter), and again when the map
+// changes size (the window or the layout) while it was still showing them all.
 const FitToSalidas = ({ items }: { items: SalidaEnMapa[] }) => {
     const map = useMap();
     useEffect(() => {
@@ -27,7 +31,21 @@ const FitToSalidas = ({ items }: { items: SalidaEnMapa[] }) => {
             .filter((i) => i.punto.lat >= FIT_MIN_LAT)
             .map((i): [number, number] => [i.punto.lat, i.punto.lng]);
         if (points.length === 0) return;
-        map.fitBounds(L.latLngBounds(points), { padding: [30, 30], maxZoom: 12 });
+        const bounds = L.latLngBounds(points);
+        map.fitBounds(bounds, FIT_OPTIONS);
+
+        const container = map.getContainer();
+        let size = { w: container.clientWidth, h: container.clientHeight };
+        const observer = new ResizeObserver(() => {
+            const next = { w: container.clientWidth, h: container.clientHeight };
+            if (next.w === size.w && next.h === size.h) return;
+            size = next;
+            const showingAll = map.getBounds().contains(bounds);
+            map.invalidateSize({ pan: false });
+            if (showingAll) map.fitBounds(bounds, FIT_OPTIONS);
+        });
+        observer.observe(container);
+        return () => observer.disconnect();
     }, [map, items]);
     return null;
 };

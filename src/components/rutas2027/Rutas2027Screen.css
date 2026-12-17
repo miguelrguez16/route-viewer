@@ -89,3 +89,42 @@
 .list-search-results .rutas-dot {
     margin-right: 0;
 }
+
+/* Phones: the months become a short wrap of chips instead of a scrolling
+   list, so the top of the screen is not a scroll trap (list + map) and a
+   swipe there scrolls the page. */
+@media (max-width: 768px) {
+    .cordales-list:has(.rutas-months) {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .rutas-months h2 {
+        display: none;
+    }
+
+    .rutas-months ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .rutas-months .rutas-month {
+        display: inline-flex;
+        gap: 6px;
+        width: auto;
+        padding: 4px 10px;
+        font-size: 13px;
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+    }
+
+    .rutas-months .rutas-month:disabled {
+        opacity: 0.5;
+    }
+
+    .rutas-months .cordal-item-name {
+        font-size: 13px;
+        text-transform: capitalize;
+    }
+}
