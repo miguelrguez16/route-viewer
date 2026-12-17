@@ -1287,27 +1287,27 @@
         ]
     },
     "montera-2027-05": {
-        "nota": "\"Cualnegro\" se lee como Pico Cuanegro.",
+        "nota": "El Pino / Pola del Pino (Aller), no Pinos (León). Por los pinganones de Castro y Txarín y la Collada Llinares (Eöl (corrección del 17-12-2026)).",
         "puntos": [
             {
                 "tipo": "salida",
-                "nombre": "Pinos",
-                "lat": 42.98228,
-                "lon": -5.97949,
-                "ele": 1254,
-                "osm": "node/349248165",
-                "fuente": "OpenStreetMap: Pinos, San Emiliano, León, Castilla y León, España",
-                "confianza": "baja",
-                "aviso": "a 41 km del resto de puntos"
+                "nombre": "El Pino (Pola del Pino)",
+                "lat": 43.10646,
+                "lon": -5.51944,
+                "osm": "node/4329769014",
+                "fuente": "OpenStreetMap: El Pino, Aller",
+                "confianza": "alta"
             },
             {
                 "tipo": "intermedio",
-                "nombre": "Cuanegro",
-                "lat": null,
-                "lon": null,
+                "nombre": "Pico Coalnegro (Cualnegro)",
+                "lat": 43.12048,
+                "lon": -5.51141,
+                "ele": 1217,
                 "cumbre": true,
-                "fuente": "No encontrado",
-                "confianza": "sin localizar"
+                "peakId": "pico-coalnegro",
+                "fuente": "Catálogo de cumbres: Pico Coalnegro (1217 m)",
+                "confianza": "alta"
             },
             {
                 "tipo": "llegada",
@@ -1316,8 +1316,7 @@
                 "lon": -5.50805,
                 "osm": "node/2741724990",
                 "fuente": "OpenStreetMap: Felechosa, El Pino, Aller, Asturias, 33688, España",
-                "confianza": "baja",
-                "aviso": "a 41 km del resto de puntos"
+                "confianza": "alta"
             }
         ]
     },
@@ -1380,6 +1379,7 @@
         ]
     },
     "montera-2027-08": {
+        "nota": "La laguna es la de las Verdes, al pie de la Peña del Congosto (Eöl (corrección del 17-12-2026)). OpenStreetMap tiene además una «Laguna de Congosto» 2,5 km al nordeste.",
         "puntos": [
             {
                 "tipo": "salida",
@@ -1393,11 +1393,23 @@
             },
             {
                 "tipo": "intermedio",
-                "nombre": "Laguna del Congosto",
-                "lat": null,
-                "lon": null,
-                "fuente": "No encontrado",
-                "confianza": "sin localizar"
+                "nombre": "Laguna de las Verdes",
+                "lat": 43.00329,
+                "lon": -6.13799,
+                "osm": "way/293933507",
+                "fuente": "OpenStreetMap: Laguna de Las Verdes, Cabrillanes",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Peña del Congosto",
+                "lat": 43.01911,
+                "lon": -6.10636,
+                "osm": "node/1250015645",
+                "fuente": "OpenStreetMap: Peña del Congosto, Cabrillanes",
+                "confianza": "alta",
+                "ele": 2068,
+                "cumbre": true
             },
             {
                 "tipo": "llegada",
@@ -1670,7 +1682,7 @@
         ]
     },
     "montera-2027-18": {
-        "nota": "\"Cornón de Busmori\": cumbre sin identificar con seguridad.",
+        "nota": "Alcornón de Busmori (Cornón de Busmor, Alto del Bigardón), techo de Degaña; por el Puerto de Valdeprado y las Lagunas de Fasgueo (Eöl (corrección del 17-12-2026)).",
         "puntos": [
             {
                 "tipo": "salida",
@@ -1683,15 +1695,32 @@
             },
             {
                 "tipo": "intermedio",
-                "nombre": "Cornón",
-                "lat": 43.02847,
-                "lon": -6.30648,
-                "ele": 2188,
+                "nombre": "Puerto de Valdeprado",
+                "lat": 42.92603,
+                "lon": -6.51939,
+                "osm": "node/584205903",
+                "fuente": "OpenStreetMap: Puerto de Valdeprado, Degaña",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Lagunas de Fasgueo",
+                "lat": 42.9163,
+                "lon": -6.53834,
+                "osm": "node/1117784848",
+                "fuente": "OpenStreetMap: Lagunas de Fasgueo, Páramo del Sil",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Alcornón de Busmori (Alto del Bigardón)",
+                "lat": 42.91309,
+                "lon": -6.54291,
+                "ele": 1939,
                 "cumbre": true,
-                "osm": "node/8096811487",
-                "fuente": "OpenStreetMap: Cornón, Somiedo, Asturias, España",
-                "confianza": "baja",
-                "aviso": "el programa dice «Cornón de Busmori»; se tomó el Cornón de Somiedo"
+                "peakId": "alto-del-bigardon",
+                "fuente": "Catálogo de cumbres: Alto del Bigardón (1939 m)",
+                "confianza": "alta"
             },
             {
                 "tipo": "llegada",
@@ -1700,7 +1729,8 @@
                 "lon": -6.55716,
                 "osm": "relation/343986",
                 "fuente": "OpenStreetMap: Páramo del Sil, El Bierzo, León, Castilla y León, 24470, España",
-                "confianza": "alta"
+                "confianza": "media",
+                "aviso": "el programa no dice el pueblo de llegada; es el centro del concejo"
             }
         ]
     },
@@ -1877,7 +1907,7 @@
         ]
     },
     "montera-2027-reserva-3": {
-        "nota": "\"(Ventana - Leitariegos)\": \"Ventana\" sin identificar.",
+        "nota": "Circular desde el Puerto de Leitariegos: Laguna y Cueto de Arbás a un lado del puerto, Picarín y Alto Ventana al otro (Eöl (corrección del 17-12-2026)).",
         "puntos": [
             {
                 "tipo": "salida",
@@ -1891,12 +1921,24 @@
             },
             {
                 "tipo": "intermedio",
-                "nombre": "Cuetu Arbás",
-                "lat": null,
-                "lon": null,
+                "nombre": "Laguna de Arbás",
+                "lat": 42.99262,
+                "lon": -6.42557,
+                "osm": "way/56205963",
+                "fuente": "OpenStreetMap: Lago El Puerto, Brañas / Leitariegos",
+                "confianza": "media",
+                "aviso": "OSM la llama Lago El Puerto"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Cuetu d'Arbás",
+                "lat": 42.99289,
+                "lon": -6.43694,
+                "ele": 2002,
                 "cumbre": true,
-                "fuente": "No encontrado",
-                "confianza": "sin localizar"
+                "peakId": "cuetu-d-arbas",
+                "fuente": "Catálogo de cumbres: Cuetu d'Arbás (2002 m)",
+                "confianza": "alta"
             },
             {
                 "tipo": "intermedio",
@@ -1907,6 +1949,27 @@
                 "cumbre": true,
                 "osm": "node/1260548497",
                 "fuente": "OpenStreetMap: El Picarín, Cangas del Narcea, Asturias, 33818, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Pico Alto Ventana",
+                "lat": 43.01929,
+                "lon": -6.44031,
+                "ele": 1663,
+                "cumbre": true,
+                "peakId": "pico-alto-ventana",
+                "fuente": "Catálogo de cumbres: Pico Alto Ventana (1663 m)",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Puerto de Leitariegos",
+                "lat": 42.99897,
+                "lon": -6.41854,
+                "ele": 1525,
+                "osm": "node/705312051",
+                "fuente": "OpenStreetMap: Puerto de Leitariegos, Leitariegos, Cangas del Narcea, Asturias, 33818, España",
                 "confianza": "alta"
             }
         ]
