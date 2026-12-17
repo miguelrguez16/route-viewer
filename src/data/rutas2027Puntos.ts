@@ -34,6 +34,8 @@ export interface PuntosSalida {
     // OpenStreetMap relation of that trail.
     senderoOsm?: number;
     nota?: string;
+    // A Wikiloc track of the route, when one was given.
+    wikiloc?: string;
     // Not a hike (a meal, a canoe trip, a trip of several days).
     noSenderista?: boolean;
     puntos: PuntoSalida[];

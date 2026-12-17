@@ -409,14 +409,15 @@
             },
             {
                 "tipo": "intermedio",
-                "nombre": "Pico Cucho",
-                "lat": 42.7749,
-                "lon": -7.08699,
+                "nombre": "Pico Cuchu",
+                "lat": 43.14789,
+                "lon": -5.51251,
+                "ele": 1646,
                 "cumbre": true,
-                "osm": "node/5451417523",
-                "fuente": "OpenStreetMap: Cha do Cucho, Doncos, As Nogais, Os Ancares, Lugo, Galicia, 27676, España (buscado como «Cucho»)",
-                "confianza": "baja",
-                "aviso": "a 129 km del resto de puntos"
+                "peakId": "pico-cuchu",
+                "fuente": "Catálogo de cumbres: Pico Cuchu (1646 m)",
+                "confianza": "media",
+                "aviso": "Pico Cuchu de Aller (1646 m), al este de Pelúgano y Collanzo; confirmar que es el del programa"
             },
             {
                 "tipo": "llegada",
@@ -427,7 +428,8 @@
                 "fuente": "OpenStreetMap: Collanzo, Carretera de Uxo al Puerto de San Isidro, Collanzo, Santibáñez de la Fuente, All",
                 "confianza": "alta"
             }
-        ]
+        ],
+        "nota": "Pico Cucho de Aller según Eöl (corrección del 17-12-2026)."
     },
     "alba-2027-14": {
         "puntos": [
@@ -512,7 +514,7 @@
         ]
     },
     "alba-2027-17": {
-        "nota": "\"Mesa y Tesa\" no está claro (¿Camín Real de la Mesa? ¿dos cumbres?).",
+        "nota": "Travesía Puerto de la Cubilla – La Almagrera – La Mesa – La Tesa – Los Pontones (P.N. Las Ubiñas-La Mesa), unos 13,5 km solo ida (Eöl (corrección del 17-12-2026)).",
         "puntos": [
             {
                 "tipo": "salida",
@@ -521,16 +523,40 @@
                 "lon": -5.91017,
                 "osm": "way/528991187",
                 "fuente": "OpenStreetMap: Puerto de la Cubilla, Telledo, San Emiliano, León, Castilla y León, España (buscado como «La Cubilla, Lena»)",
-                "confianza": "media"
+                "confianza": "alta"
             },
             {
                 "tipo": "intermedio",
-                "nombre": "Mesa y Tesa",
-                "lat": null,
-                "lon": null,
+                "nombre": "Pico La Almagrera",
+                "lat": 42.99408,
+                "lon": -5.88708,
+                "ele": 1933,
                 "cumbre": true,
-                "fuente": "No encontrado",
-                "confianza": "sin localizar"
+                "peakId": "pico-la-almagrera",
+                "fuente": "Catálogo de cumbres: Pico La Almagrera (1933 m)",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Pico La Mesa",
+                "lat": 43.00049,
+                "lon": -5.87646,
+                "ele": 1915,
+                "cumbre": true,
+                "peakId": "pico-la-mesa",
+                "fuente": "Catálogo de cumbres: Pico La Mesa (1915 m)",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Peña Tesa",
+                "lat": 43.00371,
+                "lon": -5.85693,
+                "ele": 1898,
+                "cumbre": true,
+                "peakId": "pena-tesa",
+                "fuente": "Catálogo de cumbres: Peña Tesa (1898 m)",
+                "confianza": "alta"
             },
             {
                 "tipo": "llegada",
@@ -694,13 +720,12 @@
         "puntos": [
             {
                 "tipo": "salida",
-                "nombre": "Iguanzo",
-                "lat": 43.30993,
-                "lon": -4.87732,
-                "osm": "way/534289149",
-                "fuente": "OpenStreetMap: Palacio de Díaz Iguanzo, Puente Inguanzo-Berodia, Inguanzo, Berodia, Cabrales, Asturias, 3 (buscado como «Iguanzo, Cabrales»)",
-                "confianza": "baja",
-                "aviso": "OSM solo da el Palacio de Díaz Iguanzo; el pueblo es Inguanzo (Cabrales)"
+                "nombre": "Inguanzo",
+                "lat": 43.30917,
+                "lon": -4.86649,
+                "osm": "node/1435188444",
+                "fuente": "OpenStreetMap: Inguanzo (aldea), Berodia, Cabrales",
+                "confianza": "alta"
             },
             {
                 "tipo": "intermedio",
@@ -722,7 +747,8 @@
                 "fuente": "OpenStreetMap: Poncebos, Bulnes, Cabrales, Asturias, 33554, España",
                 "confianza": "alta"
             }
-        ]
+        ],
+        "nota": "Inguanzo – Pico Cuetón – Poncebos por la Sierra de Dobros, 14-16 km (Eöl (corrección del 17-12-2026))."
     },
     "alba-2027-27": {
         "puntos": [
@@ -862,7 +888,7 @@
         ]
     },
     "alba-2027-32": {
-        "sendero": "Camín Real del Sellón",
+        "sendero": "GR 102 Camín Real del Sellón",
         "puntos": [
             {
                 "tipo": "salida",
@@ -876,14 +902,14 @@
             },
             {
                 "tipo": "intermedio",
-                "nombre": "Picu Faceu",
-                "lat": 42.98491,
-                "lon": -6.77562,
+                "nombre": "Picu Facéu",
+                "lat": 43.2605,
+                "lon": -5.37848,
+                "ele": 1228,
                 "cumbre": true,
-                "osm": "node/1242876262",
-                "fuente": "OpenStreetMap: Faceo, Alguerdo, San Clemente, Ibias, Asturias, España (buscado como «Faceo»)",
-                "confianza": "baja",
-                "aviso": "a 118 km del resto de puntos"
+                "peakId": "cerro-faceu",
+                "fuente": "Catálogo de cumbres: Cerro Facéu (1228 m)",
+                "confianza": "alta"
             },
             {
                 "tipo": "llegada",
@@ -894,28 +920,33 @@
                 "fuente": "OpenStreetMap: Infiesto, Piloña, Asturias, 33530, España",
                 "confianza": "alta"
             }
-        ]
+        ],
+        "nota": "Tramo del GR 102 de la Collada de Arnicio a Infiesto, 18-19 km (Eöl (corrección del 17-12-2026))."
     },
     "alba-2027-33": {
+        "wikiloc": "https://es.wikiloc.com/rutas-senderismo/alto-la-texera-y-pico-renorios-desde-coto-bello-34502017",
+        "nota": "Circular nocturna desde el aparcamiento de Coto Bello por pistas mineras, 12-14 km (Eöl (corrección del 17-12-2026)).",
         "puntos": [
             {
                 "tipo": "salida",
-                "nombre": "Cotobello",
-                "lat": null,
-                "lon": null,
-                "fuente": "No encontrado",
-                "confianza": "sin localizar"
+                "nombre": "Mirador de Coto Bello",
+                "lat": 43.135,
+                "lon": -5.63477,
+                "osm": "node/2254832861",
+                "fuente": "OpenStreetMap: Mirador Coto Bello, Aller",
+                "confianza": "alta",
+                "ele": 1198
             },
             {
                 "tipo": "intermedio",
-                "nombre": "Pico Texera",
+                "nombre": "Alto de la Texera",
                 "lat": 43.10193,
-                "lon": -5.6199,
+                "lon": -5.61981,
                 "ele": 1557,
                 "cumbre": true,
-                "osm": "node/2089423627",
-                "fuente": "OpenStreetMap: Cuitu La Texera, Aller, Asturias, 33681, España",
-                "confianza": "media"
+                "peakId": "alto-de-la-tejera",
+                "fuente": "Catálogo de cumbres: Alto de La Tejera (1557 m)",
+                "confianza": "alta"
             },
             {
                 "tipo": "intermedio",
@@ -925,15 +956,19 @@
                 "cumbre": true,
                 "osm": "node/1242947325",
                 "fuente": "OpenStreetMap: Cerro de Renorios, Villar de Murias, Murias, Aller, Asturias, 33676, España (buscado como «Renorios»)",
-                "confianza": "media"
+                "confianza": "media",
+                "ele": 1334,
+                "aviso": "OSM solo da el paraje Cerro de Renorios; el pico queda justo encima del mirador"
             },
             {
                 "tipo": "llegada",
-                "nombre": "Cotobello",
-                "lat": null,
-                "lon": null,
-                "fuente": "Vuelta a la salida (supuesta)",
-                "confianza": "sin localizar"
+                "nombre": "Mirador de Coto Bello",
+                "lat": 43.135,
+                "lon": -5.63477,
+                "osm": "node/2254832861",
+                "fuente": "OpenStreetMap: Mirador Coto Bello, Aller",
+                "confianza": "alta",
+                "ele": 1198
             }
         ]
     },
