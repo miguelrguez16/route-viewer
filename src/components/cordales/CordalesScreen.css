@@ -528,3 +528,154 @@
 .dot.other {
     background: #8a8f98;
 }
+
+/* Summits a 2027 outing will add: lighter bar after the green one, "+N" in
+   the list, the projection under the score, the outing in the table. */
+.cordal-progress {
+    display: flex;
+}
+
+.cordal-progress-bar.planned {
+    background: var(--success-color);
+    opacity: 0.35;
+}
+
+.cordal-item-planned {
+    margin-right: 6px;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.cordal-detail-score .cordal-detail-planned {
+    display: block;
+    color: var(--primary-color);
+}
+
+.peak-planned {
+    display: block;
+    font-size: 12px;
+}
+
+/* Map / Progreso / Próxima cumbre on the screen of all the summits */
+.stats-tabs {
+    max-width: 420px;
+}
+
+.stats-panel {
+    padding: 4px 2px 12px;
+}
+
+@media (min-width: 1200px) {
+    .cordal-overview .stats-panel {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+    }
+}
+
+.stats-subtitle {
+    margin: 16px 0 6px;
+    font-size: 15px;
+}
+
+.stats-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.stats-legend i {
+    display: inline-block;
+    width: 12px;
+    height: 3px;
+    margin-right: 4px;
+    vertical-align: middle;
+    border-radius: 2px;
+}
+
+.stats-chart {
+    height: clamp(220px, 42vh, 380px);
+    padding: 8px 0;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.stats-tooltip {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 280px;
+    padding: 6px 10px;
+    font-size: 12px;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-shadow: var(--shadow-lg);
+}
+
+.stats-tooltip-new {
+    color: var(--text-secondary);
+}
+
+.stats-hitos,
+.stats-suggest-list,
+.stats-cerrar {
+    list-style: none;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.stats-hitos li,
+.stats-suggest-list li,
+.stats-cerrar li {
+    padding: 7px 10px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stats-hitos li:last-child,
+.stats-suggest-list li:last-child,
+.stats-cerrar li:last-child {
+    border-bottom: none;
+}
+
+.stats-hito-date {
+    display: inline-block;
+    min-width: 110px;
+    margin-right: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.stats-suggest-name {
+    font-weight: 600;
+    color: #dc2626;
+}
+
+.stats-suggest-alt {
+    margin-left: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.stats-reasons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 3px;
+}
+
+.stats-reasons span {
+    padding: 1px 7px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
