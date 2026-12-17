@@ -24,6 +24,25 @@ const GENERIC =
 
 const MATCH_KM = 25;
 
+// The names a summit goes by: "Pico del Abedular (o Felispardi)" is
+// "pico del abedular" and "felispardi", each also without its leading generic
+// word ("abedular"), so "Pico El Abedular" in a programme finds it.
+const namesOf = (peak: Peak): string[] => {
+    const alternatives = [...peak.name.matchAll(/\(o ([^)]+)\)/g)].map((m) => m[1]);
+    const names = [peak.name.replace(/\([^)]*\)/g, ' '), ...alternatives].map((n) =>
+        words(n).trim(),
+    );
+    return [...new Set(names.flatMap((n) => [n, n.replace(GENERIC, '')]))].filter(
+        (n) => n.length >= 5,
+    );
+};
+
+// The text names it, and not as part of a longer "<name> de …" place.
+const mentions = (text: string, name: string) => {
+    const at = text.indexOf(` ${name} `);
+    return at >= 0 && !text.slice(at + name.length + 1).startsWith(' de ');
+};
+
 // Summits an outing reaches: the one its map point is placed on, plus those
 // its route names, read from the programme text. Village names are easy to
 // mistake for summits, so the text in brackets and the first stop of the
@@ -53,13 +72,7 @@ const summitsOf = (salida: Salida): Peak[] => {
     const text = (stops.length > 1 ? stops.slice(1) : stops).join(' ');
     for (const peak of PEAKS) {
         if (peak.lat === null || peak.lng === null || found.has(peak.id)) continue;
-        const name = words(peak.name).trim();
-        const core = name.replace(GENERIC, '');
-        if (core.length < 5) continue;
-        const at = [name, core].map((n) => text.indexOf(` ${n} `)).find((i) => i >= 0);
-        if (at === undefined) continue;
-        const matched = text.indexOf(` ${name} `) === at ? name : core;
-        if (text.slice(at + matched.length + 1).startsWith(' de ')) continue;
+        if (!namesOf(peak).some((name) => mentions(text, name))) continue;
         if (kmBetween(lat, lng, peak.lat, peak.lng) > MATCH_KM) continue;
         found.set(peak.id, peak);
     }
