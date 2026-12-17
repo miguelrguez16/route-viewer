@@ -161,7 +161,7 @@ export const Rutas2027Screen = () => {
                         ))}
                     </div>
                     {query.trim() === '' && (
-                        <section className="cordales-zone">
+                        <section className="cordales-zone rutas-months">
                             <h2>Meses</h2>
                             <ul>
                                 {months.map(({ month, name, salidas: inMonth }) => (
@@ -184,60 +184,72 @@ export const Rutas2027Screen = () => {
                 </aside>
 
                 <main className="cordal-detail">
-                    <div className="cordal-map-wrap" ref={mapWrapRef}>
-                        <Rutas2027Map
-                            items={enMapa}
-                            selectedId={selectedId}
-                            onSelect={selectSalida}
-                            focus={focus}
-                        />
-                        <div className="cordal-map-legend">
-                            {GRUPOS.map((g) => (
-                                <span key={g}>
-                                    <i className={`rutas-dot ${grupoClass(g)}`} /> {g}
-                                </span>
+                    <div className="cordal-detail-body">
+                        <div className="cordal-map-wrap" ref={mapWrapRef}>
+                            <Rutas2027Map
+                                items={enMapa}
+                                selectedId={selectedId}
+                                onSelect={selectSalida}
+                                focus={focus}
+                            />
+                            <div className="cordal-map-legend">
+                                {GRUPOS.map((g) => (
+                                    <span key={g}>
+                                        <i className={`rutas-dot ${grupoClass(g)}`} /> {g}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                        <div className="cordal-detail-list">
+                            {months.map(({ month, name, salidas: inMonth }) =>
+                                inMonth.length ? (
+                                    <section
+                                        key={name}
+                                        id={sectionId(month)}
+                                        className="rutas-month-block"
+                                    >
+                                        <h2>{name}</h2>
+                                        <table className="cordal-table rutas-table">
+                                            <thead>
+                                                <tr>
+                                                    <th className="num">Día</th>
+                                                    <th>Ruta</th>
+                                                    <th className="hide-sm">Lugar</th>
+                                                    <th className="hide-sm hide-md">Tipo</th>
+                                                    <th className="num">Salida</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {inMonth.map((s) => (
+                                                    <SalidaRow
+                                                        key={s.id}
+                                                        salida={s}
+                                                        proxima={s.id === proxima?.id}
+                                                        selected={s.id === selectedId}
+                                                        onSelect={() => setSelectedId(s.id)}
+                                                        pasada={
+                                                            !!s.fecha &&
+                                                            (s.fecha_fin ?? s.fecha) < hoy
+                                                        }
+                                                    />
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </section>
+                                ) : null,
+                            )}
+                            <p className="cordal-note">
+                                Cada punto del mapa es la cumbre de la ruta cuando está en el
+                                catálogo de cumbres; si no, el pueblo o lugar de salida, colocado a
+                                mano (aproximado).
+                            </p>
+                            {FUENTES.map((f) => (
+                                <p key={f.grupo} className="cordal-note">
+                                    {f.grupo} ({f.documento}): {f.nota_general}
+                                </p>
                             ))}
                         </div>
                     </div>
-                    {months.map(({ month, name, salidas: inMonth }) =>
-                        inMonth.length ? (
-                            <section key={name} id={sectionId(month)} className="rutas-month-block">
-                                <h2>{name}</h2>
-                                <table className="cordal-table rutas-table">
-                                    <thead>
-                                        <tr>
-                                            <th className="num">Día</th>
-                                            <th>Ruta</th>
-                                            <th className="hide-sm">Lugar</th>
-                                            <th className="hide-sm">Tipo</th>
-                                            <th className="num">Salida</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {inMonth.map((s) => (
-                                            <SalidaRow
-                                                key={s.id}
-                                                salida={s}
-                                                proxima={s.id === proxima?.id}
-                                                selected={s.id === selectedId}
-                                                onSelect={() => setSelectedId(s.id)}
-                                                pasada={!!s.fecha && (s.fecha_fin ?? s.fecha) < hoy}
-                                            />
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </section>
-                        ) : null,
-                    )}
-                    <p className="cordal-note">
-                        Cada punto del mapa es la cumbre de la ruta cuando está en el catálogo de
-                        cumbres; si no, el pueblo o lugar de salida, colocado a mano (aproximado).
-                    </p>
-                    {FUENTES.map((f) => (
-                        <p key={f.grupo} className="cordal-note">
-                            {f.grupo} ({f.documento}): {f.nota_general}
-                        </p>
-                    ))}
                 </main>
             </div>
         </div>
@@ -304,7 +316,7 @@ const SalidaRow = ({ salida: s, proxima, selected, onSelect, pasada }: SalidaRow
                 {s.zona ?? punto?.lugar ?? '—'}
                 {punto && <span className="peak-shared">{punto.region}</span>}
             </td>
-            <td className="hide-sm">{s.tipo.length ? s.tipo.join(', ') : '—'}</td>
+            <td className="hide-sm hide-md">{s.tipo.length ? s.tipo.join(', ') : '—'}</td>
             <td className="num">{s.hora_salida ?? '—'}</td>
         </tr>
     );
