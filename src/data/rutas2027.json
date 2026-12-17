@@ -548,20 +548,6 @@
             "legible": true
         },
         {
-            "id": "alba-2027-42",
-            "grupo": "El Alba",
-            "fecha": "2027-12-19",
-            "fecha_fin": null,
-            "dia_semana": "domingo",
-            "zona": null,
-            "ruta": "Viaje grupo (Camino Primitivo - 3 etapas)",
-            "tipo": [],
-            "hora_salida": null,
-            "reserva": false,
-            "notas": [],
-            "legible": true
-        },
-        {
             "id": "montera-2027-01",
             "grupo": "La Montera",
             "fecha": "2027-01-10",
