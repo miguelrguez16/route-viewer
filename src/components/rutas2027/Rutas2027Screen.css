@@ -122,3 +122,63 @@
         text-transform: capitalize;
     }
 }
+
+/* Filters: type chips (several can be on), hide the outings already done. */
+.rutas-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 12px;
+}
+
+.rutas-tipos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+}
+
+.rutas-tipos button,
+.rutas-limpiar {
+    padding: 3px 10px;
+    font: inherit;
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.rutas-tipos button {
+    text-transform: capitalize;
+}
+
+.rutas-tipos button.active {
+    color: #ffffff;
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.rutas-ocultar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.rutas-ocultar input {
+    padding: 0;
+}
+
+.rutas-limpiar {
+    border-style: dashed;
+}
+
+.rutas-empty {
+    padding: 24px 0;
+    color: var(--text-secondary);
+}

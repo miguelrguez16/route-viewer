@@ -7,6 +7,7 @@ import {
     GRUPOS,
     MESES,
     SALIDAS,
+    TIPOS,
     dayOf,
     monthOf,
     puntoDe,
@@ -42,6 +43,9 @@ const formatFecha = (s: Salida) => {
     return `${start}–${dayOf(s.fecha_fin)}${sameMonth ? '' : ` ${MESES[monthOf(s.fecha_fin)].slice(0, 3)}`}`;
 };
 
+// Outing already over on the day hoy (yyyy-mm-dd).
+const isPasada = (s: Salida, hoy: string) => !!s.fecha && (s.fecha_fin ?? s.fecha) < hoy;
+
 const sectionId = (month: number | null) => `mes-${month === null ? 'reserva' : month}`;
 
 export const Rutas2027Screen = () => {
@@ -49,16 +53,29 @@ export const Rutas2027Screen = () => {
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const [query, setQuery] = useState('');
     const [focus, setFocus] = useState<SalidaFocus | null>(null);
+    // Types picked in the filter (none: every outing, typed or not).
+    const [tipos, setTipos] = useState<string[]>([]);
+    const [ocultarPasadas, setOcultarPasadas] = useState(false);
+    const [hoy] = useState(today);
     const mapWrapRef = useRef<HTMLDivElement>(null);
     const searchResults = useMemo(() => searchSalidas(query), [query]);
 
     const salidas = useMemo(
         () =>
-            SALIDAS.filter((s) => filtro === 'all' || s.grupo === filtro).sort((a, b) =>
-                (a.fecha ?? '9999').localeCompare(b.fecha ?? '9999'),
-            ),
-        [filtro],
+            SALIDAS.filter(
+                (s) =>
+                    (filtro === 'all' || s.grupo === filtro) &&
+                    (tipos.length === 0 || s.tipo.some((t) => tipos.includes(t))) &&
+                    !(ocultarPasadas && isPasada(s, hoy)),
+            ).sort((a, b) => (a.fecha ?? '9999').localeCompare(b.fecha ?? '9999')),
+        [filtro, tipos, ocultarPasadas, hoy],
     );
+    const pasadas = SALIDAS.filter((s) => isPasada(s, hoy)).length;
+
+    const toggleTipo = (tipo: string) =>
+        setTipos((prev) =>
+            prev.includes(tipo) ? prev.filter((t) => t !== tipo) : [...prev, tipo],
+        );
 
     const enMapa = useMemo(
         () =>
@@ -87,7 +104,6 @@ export const Rutas2027Screen = () => {
         salidas: salidas.filter((s) => !s.fecha),
     });
 
-    const hoy = today();
     const proxima = salidas.find((s) => s.fecha && (s.fecha_fin ?? s.fecha) >= hoy);
 
     const scrollTo = (month: number | null) =>
@@ -99,6 +115,8 @@ export const Rutas2027Screen = () => {
     // hides it), select it and centre the map on it; with no place, go to its row.
     const pickSalida = (salida: Salida) => {
         if (filtro !== 'all' && salida.grupo !== filtro) setFiltro('all');
+        if (tipos.length && !salida.tipo.some((t) => tipos.includes(t))) setTipos([]);
+        if (ocultarPasadas && isPasada(salida, hoy)) setOcultarPasadas(false);
         setQuery('');
         setSelectedId(salida.id);
         const punto = puntoDe(salida.id);
@@ -161,6 +179,43 @@ export const Rutas2027Screen = () => {
                         ))}
                     </div>
                     {query.trim() === '' && (
+                        <section className="rutas-filters" aria-label="Filtros">
+                            <div className="rutas-tipos" role="group" aria-label="Tipo de ruta">
+                                {TIPOS.map((t) => (
+                                    <button
+                                        key={t}
+                                        type="button"
+                                        aria-pressed={tipos.includes(t)}
+                                        className={tipos.includes(t) ? 'active' : ''}
+                                        onClick={() => toggleTipo(t)}
+                                    >
+                                        {t}
+                                    </button>
+                                ))}
+                            </div>
+                            <label className="rutas-ocultar">
+                                <input
+                                    type="checkbox"
+                                    checked={ocultarPasadas}
+                                    onChange={(e) => setOcultarPasadas(e.target.checked)}
+                                />
+                                Ocultar pasadas{pasadas > 0 && ` (${pasadas})`}
+                            </label>
+                            {(tipos.length > 0 || ocultarPasadas) && (
+                                <button
+                                    type="button"
+                                    className="rutas-limpiar"
+                                    onClick={() => {
+                                        setTipos([]);
+                                        setOcultarPasadas(false);
+                                    }}
+                                >
+                                    Quitar filtros
+                                </button>
+                            )}
+                        </section>
+                    )}
+                    {query.trim() === '' && (
                         <section className="cordales-zone rutas-months">
                             <h2>Meses</h2>
                             <ul>
@@ -201,6 +256,9 @@ export const Rutas2027Screen = () => {
                             </div>
                         </div>
                         <div className="cordal-detail-list">
+                            {salidas.length === 0 && (
+                                <p className="rutas-empty">Ninguna salida con estos filtros.</p>
+                            )}
                             {months.map(({ month, name, salidas: inMonth }) =>
                                 inMonth.length ? (
                                     <section
@@ -227,10 +285,7 @@ export const Rutas2027Screen = () => {
                                                         proxima={s.id === proxima?.id}
                                                         selected={s.id === selectedId}
                                                         onSelect={() => setSelectedId(s.id)}
-                                                        pasada={
-                                                            !!s.fecha &&
-                                                            (s.fecha_fin ?? s.fecha) < hoy
-                                                        }
+                                                        pasada={isPasada(s, hoy)}
                                                     />
                                                 ))}
                                             </tbody>

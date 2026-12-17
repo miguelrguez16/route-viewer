@@ -100,3 +100,5 @@ const salidaSearch = createSearch(SALIDAS, (s) =>
 // in date order with the backup ones last.
 export const searchSalidas = (query: string, limit = 12): Salida[] =>
     salidaSearch(query, (a, b) => (a.fecha ?? '9999').localeCompare(b.fecha ?? '9999'), limit);
+
+export const TIPOS = ['circular', 'travesía', 'ascensión', 'costera'] as const;
