@@ -14,7 +14,18 @@ import './leaflet.css';
 import { AppLink } from './hook/useAppPath';
 import './Viewer.css';
 import { MapContainer, useMapEvents } from 'react-leaflet';
-import { ASTURIAS_CENTER } from './data/points';
+import L from 'leaflet';
+import { ROUTES } from './data/routes';
+import { routesBounds } from './components/map/routeBounds';
+
+// The map opens framing the routes (leaving out the far away trips). Extra
+// room at the bottom for the timeline and at the top for the buttons and the
+// search box.
+const ALL_ROUTES_BOUNDS = routesBounds(ROUTES)!;
+const OPEN_BOUNDS_OPTIONS: L.FitBoundsOptions = {
+    paddingTopLeft: [30, 80],
+    paddingBottomRight: [30, 150],
+};
 
 // Component to handle map events
 const MapEventHandler = ({ onZoom }: { onZoom: (zoom: number) => void }) => {
@@ -34,8 +45,8 @@ export const Viewer = () => {
     return (
         <div className="viewer-container">
             <MapContainer
-                center={ASTURIAS_CENTER}
-                zoom={13}
+                bounds={ALL_ROUTES_BOUNDS}
+                boundsOptions={OPEN_BOUNDS_OPTIONS}
                 scrollWheelZoom={true}
                 style={{ height: '100vh', width: '100%' }}
                 className="route-map"
