@@ -1,8 +1,8 @@
 import data from './rutas2027.json';
-import { PEAKS, isVisited } from './peaks';
+import { PEAKS, isVisited, type Peak } from './peaks';
 import { createSearch } from './search';
 import { UBICACIONES, type Region } from './rutas2027Ubicaciones';
-import { ROUTES, getRouteById, type Route } from './routes';
+import { getRouteById, type Route } from './routes';
 
 // 2027 outings of two hiking groups, taken from their printed programmes
 // (see data/rutas2027.json "fuentes").
@@ -104,43 +104,28 @@ export const searchSalidas = (query: string, limit = 12): Salida[] =>
 
 export const TIPOS = ['circular', 'travesía', 'ascensión', 'costera'] as const;
 
-// One of my routes that already covers an outing: it reaches the outing's
-// summit, or (for outings placed on a village) passes within CERCA_KM of it.
-export interface RutaHecha {
-    route: Route;
-    motivo: 'cumbre' | 'cerca';
+// The outing's summit, when I have already reached it, with my routes that
+// reach it (oldest first). That says the summit is done, not the outing: the
+// 2027 route may go up another way (Pico Pienzu from the Fitu down to
+// Carrandi). Only outings placed on a summit have one: for those placed on
+// their starting village, a route passing nearby says nothing about the
+// outing (a route from Tarna is not the climb to the Abedular).
+export interface CumbrePisada {
+    peak: Peak;
+    routes: Route[];
 }
 
-const CERCA_KM = 1;
+const pisadaCache = new Map<string, CumbrePisada | null>();
 
-// Distance in km, flat-earth approximation (fine at a few km).
-const kmBetween = (lat1: number, lng1: number, lat2: number, lng2: number) => {
-    const x = (lng2 - lng1) * Math.cos(((lat1 + lat2) / 2) * (Math.PI / 180));
-    const y = lat2 - lat1;
-    return Math.sqrt(x * x + y * y) * 111.32;
-};
-
-const hechasCache = new Map<string, RutaHecha[]>();
-
-// My routes for an outing, oldest first; empty when I have none.
-export const rutasHechas = (id: string): RutaHecha[] => {
-    const cached = hechasCache.get(id);
-    if (cached) return cached;
-    let result: RutaHecha[] = [];
+export const cumbrePisada = (id: string): CumbrePisada | null => {
+    if (pisadaCache.has(id)) return pisadaCache.get(id)!;
     const u = UBICACIONES[id];
-    if (u && 'peakId' in u) {
-        const peak = PEAKS.find((p) => p.id === u.peakId);
-        result = (peak?.visits ?? []).flatMap((v) => {
-            const route = getRouteById(v.routeId);
-            return route ? [{ route, motivo: 'cumbre' as const }] : [];
-        });
-    } else if (u) {
-        result = ROUTES.filter((r) =>
-            r.coords.some(([lat, lng]) => kmBetween(lat, lng, u.lat, u.lng) <= CERCA_KM),
-        )
-            .sort((a, b) => (a.date ?? '').localeCompare(b.date ?? ''))
-            .map((route) => ({ route, motivo: 'cerca' as const }));
-    }
-    hechasCache.set(id, result);
+    const peak = u && 'peakId' in u ? PEAKS.find((p) => p.id === u.peakId) : undefined;
+    const routes = (peak?.visits ?? []).flatMap((v) => {
+        const route = getRouteById(v.routeId);
+        return route ? [route] : [];
+    });
+    const result = peak && routes.length ? { peak, routes } : null;
+    pisadaCache.set(id, result);
     return result;
 };

@@ -23,7 +23,11 @@ export const UBICACIONES: Record<string, Ubicacion> = {
     'alba-2027-06': { region: 'Asturias', lugar: 'Peña Arpín', peakId: 'pena-arpin' },
     'alba-2027-07': { region: 'León', lugar: 'Reyero', lat: 42.958, lng: -5.215 },
     'alba-2027-08': { region: 'Asturias', lugar: 'Gijón', lat: 43.545, lng: -5.662 },
-    'alba-2027-09': { region: 'Asturias', lugar: 'Tarna', lat: 43.11, lng: -5.225 },
+    'alba-2027-09': {
+        region: 'Asturias',
+        lugar: 'Pico del Abedular',
+        peakId: 'pico-del-abedular-o-felispardi',
+    },
     'alba-2027-10': { region: 'Asturias', lugar: 'Turón', lat: 43.203, lng: -5.73 },
     'alba-2027-11': { region: 'Lugo', lugar: 'Paradavella', lat: 43.098, lng: -7.15 },
     'alba-2027-12': { region: 'Asturias', lugar: 'La Peral', lat: 43.04, lng: -6.205 },

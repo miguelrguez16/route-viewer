@@ -11,7 +11,7 @@ import {
     dayOf,
     monthOf,
     puntoDe,
-    rutasHechas,
+    cumbrePisada,
     searchSalidas,
     type Grupo,
     type Salida,
@@ -526,21 +526,17 @@ const MonthGrid = ({ month, salidas, hoy, proximaId, selectedId, onSelect }: Mon
     );
 };
 
-// "Ya la hice": one of my routes already reaches the outing's summit (or,
-// for outings placed on a village, passes within 1 km of it). Opens that
-// route on the map; the newest one when there are several.
+// The outing's summit is already reached by one of my routes (not the
+// outing itself, which may take another way up). Opens that route on the
+// map; the newest one when there are several.
 const YaHecha = ({ salidaId }: { salidaId: string }) => {
     const { setSelectedRouteId, setSelectedYear, setRouteNameFilter } = useFilter();
-    const hechas = rutasHechas(salidaId);
-    if (hechas.length === 0) return null;
-    const { route, motivo } = hechas[hechas.length - 1];
-    const label = motivo === 'cumbre' ? '✓ Ya la hice' : '✓ Ya estuve';
-    const lista = hechas.map((h) => `${h.route.name} (${formatDate(h.route.date)})`).join('\n');
+    const pisada = cumbrePisada(salidaId);
+    if (!pisada) return null;
+    const route = pisada.routes[pisada.routes.length - 1];
     const title =
-        (motivo === 'cumbre'
-            ? 'Tus rutas que llegan a esta cumbre:\n'
-            : 'Tus rutas que pasan a menos de 1 km:\n') +
-        lista +
+        `Ya pisaste ${pisada.peak.name} con:\n` +
+        pisada.routes.map((r) => `${r.name} (${formatDate(r.date)})`).join('\n') +
         '\nPulsa para ver la más reciente en el mapa.';
     return (
         <button
@@ -555,8 +551,8 @@ const YaHecha = ({ salidaId }: { salidaId: string }) => {
                 navigate('/');
             }}
         >
-            {label}
-            {hechas.length > 1 && ` ×${hechas.length}`}
+            ✓ cumbre pisada
+            {pisada.routes.length > 1 && ` ×${pisada.routes.length}`}
         </button>
     );
 };
