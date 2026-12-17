@@ -11,7 +11,6 @@ import {
     dayOf,
     monthOf,
     puntoDe,
-    cumbrePisada,
     searchSalidas,
     type Grupo,
     type Salida,
@@ -20,6 +19,7 @@ import { AppLink, navigate } from '../../hook/useAppPath';
 import { useFilter } from '../../context/FilterContext';
 import { formatDate } from '../../data/routes';
 import { downloadIcs, googleCalendarUrl } from '../../data/calendarExport';
+import { CERCA_M, estadoDe, puntosDe } from '../../data/rutas2027Puntos';
 import '../cordales/CordalesScreen.css';
 import './Rutas2027Screen.css';
 
@@ -261,6 +261,7 @@ export const Rutas2027Screen = () => {
                                 selectedId={selectedId}
                                 onSelect={selectSalida}
                                 focus={focus}
+                                puntos={selectedId ? puntosDe(selectedId) : null}
                             />
                             <div className="cordal-map-legend">
                                 {GRUPOS.map((g) => (
@@ -414,6 +415,7 @@ const SalidaRow = ({ salida: s, proxima, selected, onSelect, pasada }: SalidaRow
             <td className="hide-sm">
                 {s.zona ?? punto?.lugar ?? '—'}
                 {punto && <span className="peak-shared">{punto.region}</span>}
+                <Itinerario id={s.id} />
             </td>
             <td className="hide-sm hide-md">{s.tipo.length ? s.tipo.join(', ') : '—'}</td>
             <td className="num">{s.hora_salida ?? '—'}</td>
@@ -514,6 +516,7 @@ const MonthGrid = ({ month, salidas, hoy, proximaId, selectedId, onSelect }: Mon
                     <i className={`rutas-dot ${grupoClass(selected.grupo)}`} />
                     <strong>{formatFecha(selected)}</strong> · {selected.ruta}
                     <YaHecha salida={selected} />
+                    <Itinerario id={selected.id} />
                     <span className="peak-shared">
                         {selected.grupo}
                         {(selected.zona ?? puntoDe(selected.id)?.lugar) &&
@@ -527,42 +530,87 @@ const MonthGrid = ({ month, salidas, hoy, proximaId, selectedId, onSelect }: Mon
     );
 };
 
-// "Ya la hice" when the outing is marked as done in the data; otherwise
-// "cumbre pisada" when its summit is already reached by one of my routes
-// (not the outing itself, which may take another way up). Opens that route on the
-// map; the newest one when there are several.
+// Whether I have done the outing, from my tracks against its start,
+// intermediate and end points (see estadoDe), or marked by hand. Done and
+// partly done open the route that covers most points on the map.
+const ESTADO_LABEL = {
+    hecha: '✓ Ya la hice',
+    parcial: '◐ Parcial',
+    nueva: 'Nueva',
+    'sin datos': '',
+} as const;
+
 const YaHecha = ({ salida }: { salida: Salida }) => {
     const { setSelectedRouteId, setSelectedYear, setRouteNameFilter } = useFilter();
-    const pisada = cumbrePisada(salida.id);
-    // Marked by hand in rutas2027.json ("hecha": true): the whole route is done.
-    if (salida.hecha) {
+    const e = estadoDe(salida);
+    if (e.estado === 'sin datos') return null;
+    if (e.manual) {
         return (
-            <span className="peak-badge rutas-done hecha" title="Ya hiciste esta ruta">
-                ✓ Ya la hice
+            <span className="peak-badge rutas-done hecha" title="Marcada a mano como hecha">
+                {ESTADO_LABEL.hecha}
             </span>
         );
     }
-    if (!pisada) return null;
-    const route = pisada.routes[pisada.routes.length - 1];
+    if (e.estado === 'nueva' || !e.mejor) {
+        return (
+            <span
+                className="peak-badge rutas-estado nueva"
+                title={`Ninguna de tus rutas pasa a menos de ${CERCA_M} m de sus puntos`}
+            >
+                {ESTADO_LABEL.nueva}
+            </span>
+        );
+    }
+    const { route, puntos } = e.mejor;
     const title =
-        `Ya pisaste ${pisada.peak.name} con:\n` +
-        pisada.routes.map((r) => `${r.name} (${formatDate(r.date)})`).join('\n') +
-        '\nPulsa para ver la más reciente en el mapa.';
+        (e.estado === 'hecha'
+            ? `Tu ruta pasa por todos sus puntos (a menos de ${CERCA_M} m):\n`
+            : `Tus rutas pasan por ${e.pasados} de sus ${e.total} puntos. La que más:\n`) +
+        `${route.name} (${formatDate(route.date)}): ${puntos.join(', ')}` +
+        '\nPulsa para verla en el mapa.';
     return (
         <button
             type="button"
-            className="peak-badge rutas-done"
+            className={`peak-badge rutas-done ${e.estado}`}
             title={title}
-            onClick={(e) => {
-                e.stopPropagation();
+            onClick={(ev) => {
+                ev.stopPropagation();
                 setRouteNameFilter('');
                 setSelectedYear(null);
                 setSelectedRouteId(route.id);
                 navigate('/');
             }}
         >
-            ✓ cumbre pisada
-            {pisada.routes.length > 1 && ` ×${pisada.routes.length}`}
+            {ESTADO_LABEL[e.estado]}
+            {e.estado === 'parcial' && ` ${e.pasados}/${e.total}`}
         </button>
+    );
+};
+
+// "Tarna → Pico del Abedular → Pendones", the trail if any, and a mark on
+// the points not found or found with doubts.
+const Itinerario = ({ id }: { id: string }) => {
+    const info = puntosDe(id);
+    if (!info || info.puntos.length === 0) return null;
+    const dudosos = info.puntos.filter(
+        (p) => p.confianza === 'baja' || p.confianza === 'sin localizar',
+    );
+    return (
+        <span
+            className="peak-shared rutas-itinerario"
+            title={info.puntos
+                .map(
+                    (p) =>
+                        `${p.tipo}: ${p.nombre} · ${p.confianza}${p.aviso ? ` (${p.aviso})` : ''}\n  ${p.fuente}`,
+                )
+                .join('\n')
+                .concat(info.nota ? `\nNota: ${info.nota}` : '')}
+        >
+            {info.puntos.map((p) => p.nombre).join(' → ')}
+            {info.sendero && <span className="rutas-sendero"> · {info.sendero}</span>}
+            {dudosos.length > 0 && (
+                <span className="rutas-dudoso"> · ⚠ {dudosos.length} por revisar</span>
+            )}
+        </span>
     );
 };

@@ -376,3 +376,30 @@
     background: var(--success-color);
     cursor: default;
 }
+
+/* Done / partly done / new, from my tracks against the outing's points. */
+.rutas-done.parcial {
+    color: var(--warning-color);
+    border-color: var(--warning-color);
+}
+
+.rutas-done.parcial:hover {
+    color: #1a1a1a;
+    background: var(--warning-color);
+}
+
+.rutas-estado.nueva {
+    color: var(--text-secondary);
+}
+
+.rutas-itinerario {
+    margin-top: 2px;
+}
+
+.rutas-sendero {
+    color: var(--primary-color);
+}
+
+.rutas-dudoso {
+    color: var(--warning-color);
+}

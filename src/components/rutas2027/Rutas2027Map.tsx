@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
-import { CircleMarker, MapContainer, Tooltip, useMap } from 'react-leaflet';
+import { CircleMarker, MapContainer, Polyline, Tooltip, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { LayerSelector } from '../map/LayerSelector';
 import { ASTURIAS_CENTER } from '../../data/points';
 import { type Grupo, type Punto, type Salida } from '../../data/rutas2027';
+import { type PuntosSalida } from '../../data/rutas2027Puntos';
 
 // Also used by the legend in Rutas2027Screen.css (.rutas-dot).
 const GRUPO_COLORS: Record<Grupo, string> = {
@@ -71,9 +72,52 @@ interface Rutas2027MapProps {
     selectedId: string | null;
     onSelect: (id: string) => void;
     focus: SalidaFocus | null;
+    // Start, intermediate and end points of the selected outing.
+    puntos: PuntosSalida | null;
 }
 
-export const Rutas2027Map = ({ items, selectedId, onSelect, focus }: Rutas2027MapProps) => (
+const PUNTO_COLORS = { salida: '#16a34a', intermedio: '#7c3aed', llegada: '#dc2626' } as const;
+const PUNTO_LETTER = { salida: 'S', intermedio: 'I', llegada: 'L' } as const;
+
+// The selected outing's itinerary: its points joined by a dashed line (the
+// order of the programme, not the real path), each with name, source and
+// how sure its place is.
+const Itinerario = ({ puntos }: { puntos: PuntosSalida }) => {
+    const located = puntos.puntos.filter((p) => p.lat !== null && p.lon !== null);
+    const line = located.map((p): [number, number] => [p.lat!, p.lon!]);
+    return (
+        <>
+            {line.length > 1 && (
+                <Polyline
+                    positions={line}
+                    pathOptions={{ color: '#7c3aed', weight: 2, dashArray: '6 6', opacity: 0.8 }}
+                />
+            )}
+            {located.map((p, i) => (
+                <CircleMarker
+                    key={`${p.tipo}-${i}`}
+                    center={[p.lat!, p.lon!]}
+                    radius={6}
+                    pathOptions={{
+                        color: '#ffffff',
+                        weight: 2,
+                        fillColor: PUNTO_COLORS[p.tipo],
+                        fillOpacity: p.confianza === 'baja' ? 0.5 : 1,
+                        dashArray: p.confianza === 'baja' ? '2 3' : undefined,
+                    }}
+                >
+                    <Tooltip direction="right" offset={[6, 0]} permanent={located.length <= 4}>
+                        {PUNTO_LETTER[p.tipo]} · {p.nombre}
+                        {p.ele ? ` (${p.ele} m)` : ''}
+                        {p.confianza !== 'alta' && ` · confianza ${p.confianza}`}
+                    </Tooltip>
+                </CircleMarker>
+            ))}
+        </>
+    );
+};
+
+export const Rutas2027Map = ({ items, selectedId, onSelect, focus, puntos }: Rutas2027MapProps) => (
     <MapContainer center={ASTURIAS_CENTER} zoom={8} scrollWheelZoom={true} className="cordal-map">
         <LayerSelector />
         <FitToSalidas items={items} />
@@ -100,5 +144,6 @@ export const Rutas2027Map = ({ items, selectedId, onSelect, focus }: Rutas2027Ma
                 </CircleMarker>
             );
         })}
+        {puntos && <Itinerario puntos={puntos} />}
     </MapContainer>
 );

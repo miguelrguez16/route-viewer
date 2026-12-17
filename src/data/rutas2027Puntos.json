@@ -1,0 +1,1825 @@
+{
+    "alba-2027-01": {
+        "sendero": "PR-AS 17 Ruta del Agua",
+        "senderoOsm": 7926623,
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Taramundi",
+                "lat": 43.36319,
+                "lon": -7.07778,
+                "osm": "relation/341871",
+                "fuente": "OpenStreetMap: Taramundi, Asturias, 33775, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Os Teixois",
+                "lat": 43.34122,
+                "lon": -7.07951,
+                "osm": "node/1667981817",
+                "fuente": "OpenStreetMap: Os Teixóis, Veigas, Taramundi, Asturias, 33775, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Taramundi",
+                "lat": 43.36319,
+                "lon": -7.07778,
+                "fuente": "Vuelta a la salida (supuesta)",
+                "confianza": "media"
+            }
+        ]
+    },
+    "alba-2027-02": {
+        "sendero": "Ruta de los Molinos (Cuatrocaminos - Playa de Merón)",
+        "senderoOsm": 17925857,
+        "nota": "Se toma la \"Ruta de los Molinos\" de OSM que acaba en Merón (Villaviciosa); el programa no da los extremos.",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Cuatrocaminos",
+                "lat": 43.51931,
+                "lon": -5.46001,
+                "osm": "node/7788551041",
+                "fuente": "OpenStreetMap: Cuatrocaminos, Argüero, Villaviciosa, Asturias, 33300, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Playa de Merón",
+                "lat": 43.544,
+                "lon": -5.49404,
+                "osm": "relation/1957382",
+                "fuente": "OpenStreetMap: Playa de Merón, Argüero, Villaviciosa, Asturias, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-03": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Coaña",
+                "lat": 43.50165,
+                "lon": -6.77596,
+                "osm": "relation/19645150",
+                "fuente": "OpenStreetMap: Coaña, Asturias, 33795, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Pico Xugos",
+                "lat": 43.45345,
+                "lon": -6.79189,
+                "cumbre": true,
+                "osm": "node/1242841082",
+                "fuente": "OpenStreetMap: Xugos, Boal, Asturias, 33798, España (buscado como «Xugos»)",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Boal",
+                "lat": 43.42563,
+                "lon": -6.81379,
+                "osm": "relation/19645125",
+                "fuente": "OpenStreetMap: Boal, Asturias, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-04": {
+        "sendero": "Asturias por la Costa, etapa 10",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Playa de La Ñora",
+                "lat": 43.54699,
+                "lon": -5.58983,
+                "osm": "way/38292539",
+                "fuente": "OpenStreetMap: Playa de La Ñora, La Ñora, Quintueles, Villaviciosa, Asturias, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Gijón",
+                "lat": 43.54494,
+                "lon": -5.66275,
+                "ele": 7,
+                "osm": "relation/345576",
+                "fuente": "OpenStreetMap: Gijón, Asturias, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-05": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Santa Eulalia de Oscos",
+                "lat": 43.25868,
+                "lon": -7.02787,
+                "osm": "relation/343619",
+                "fuente": "OpenStreetMap: Santa Eulalia de Oscos, Asturias, 33799, España",
+                "confianza": "baja",
+                "aviso": "a 53 km del resto de puntos"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Forcón de los Ríos",
+                "lat": 43.52664,
+                "lon": -6.48647,
+                "osm": "node/1242834104",
+                "fuente": "OpenStreetMap: Forcón, Barcia, Valdés, Asturias, 33787, España (buscado como «Forcón»)",
+                "confianza": "baja",
+                "aviso": "a 53 km del resto de puntos"
+            }
+        ]
+    },
+    "alba-2027-06": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Tuiza de Arriba",
+                "lat": 43.02752,
+                "lon": -5.91904,
+                "osm": "node/1103864170",
+                "fuente": "OpenStreetMap: Tuiza de Arriba, Tuiza, Lena, Asturias, 33628, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Peña Arpín",
+                "lat": 43.06073,
+                "lon": -5.91656,
+                "ele": 1678,
+                "cumbre": true,
+                "peakId": "pena-arpin",
+                "fuente": "Catálogo de cumbres: Peña Arpín",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Lindes",
+                "lat": 43.07108,
+                "lon": -5.91863,
+                "osm": "relation/19628511",
+                "fuente": "OpenStreetMap: Lindes, Quirós, Asturias, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-07": {
+        "nota": "El programa solo da Reyero y la cumbre; se supone ida y vuelta.",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Reyero",
+                "lat": 42.94848,
+                "lon": -5.19788,
+                "ele": 1150,
+                "osm": "relation/340672",
+                "fuente": "OpenStreetMap: Reyero, León, Castilla y León, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Pico La Olla",
+                "lat": 42.92688,
+                "lon": -5.11292,
+                "cumbre": true,
+                "osm": "node/6809015020",
+                "fuente": "OpenStreetMap: La Olla, Las Salas, Crémenes, León, Castilla y León, 24990, España (buscado como «La Olla»)",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Reyero",
+                "lat": 42.94848,
+                "lon": -5.19788,
+                "fuente": "Vuelta a la salida (supuesta)",
+                "confianza": "media"
+            }
+        ]
+    },
+    "alba-2027-08": {
+        "sendero": "Asturias por la Costa, etapa 11",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Gijón",
+                "lat": 43.54494,
+                "lon": -5.66275,
+                "ele": 7,
+                "osm": "relation/345576",
+                "fuente": "OpenStreetMap: Gijón, Asturias, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Bañugues",
+                "lat": 43.63632,
+                "lon": -5.81847,
+                "osm": "node/116209979",
+                "fuente": "OpenStreetMap: Bañugues, Gozón, Asturias, 33448, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-09": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Tarna",
+                "lat": 43.11009,
+                "lon": -5.22743,
+                "ele": 1000,
+                "osm": "node/84582113",
+                "fuente": "OpenStreetMap: Tarna, Caso, Asturias, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Pico del Abedular",
+                "lat": 43.09274,
+                "lon": -5.20655,
+                "ele": 1819,
+                "cumbre": true,
+                "peakId": "pico-del-abedular-o-felispardi",
+                "fuente": "Catálogo de cumbres: Pico del Abedular (o Felispardi)",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Pendones",
+                "lat": 43.14939,
+                "lon": -5.2546,
+                "osm": "node/2125162274",
+                "fuente": "OpenStreetMap: Pendones, Sobrecastiello, Caso, Asturias, 33996, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-10": {
+        "sendero": "Senda Verde del Valle de Turón",
+        "nota": "Extremos habituales de la senda verde de Turón; el programa no los da.",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Figaredo",
+                "lat": 43.21112,
+                "lon": -5.76955,
+                "osm": "relation/19611971",
+                "fuente": "OpenStreetMap: Figaredo, Mieres, Asturias, 33683, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Urbiés",
+                "lat": 43.21671,
+                "lon": -5.66925,
+                "osm": "node/4345245487",
+                "fuente": "OpenStreetMap: Urbiés, Mieres, Asturias, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-11": {
+        "sendero": "Camino Primitivo",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Barbeitos",
+                "lat": 43.14988,
+                "lon": -7.03333,
+                "osm": "node/1241777957",
+                "fuente": "OpenStreetMap: Barbeitos, Silvela, San Martín de Suarna, A Fonsagrada, Lugo, Galicia, 27118, España",
+                "confianza": "baja",
+                "aviso": "hay varios Barbeitos en Lugo; se tomó el más cercano a Paradavella"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Paradavella",
+                "lat": 43.07561,
+                "lon": -7.1586,
+                "osm": "relation/12572968",
+                "fuente": "OpenStreetMap: Paradavella, A Fonsagrada, Lugo, Galicia, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-12": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "La Peral",
+                "lat": 43.04383,
+                "lon": -6.24948,
+                "ele": 1357,
+                "osm": "node/1018490447",
+                "fuente": "OpenStreetMap: La Peral, Gúa, Somiedo, Asturias, 33840, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Peña Canseco",
+                "lat": 43.04626,
+                "lon": -6.29536,
+                "ele": 1951,
+                "cumbre": true,
+                "osm": "node/1260550582",
+                "fuente": "OpenStreetMap: Peña Canseco, Somiedo, Asturias, 33840, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Villar de Vildas",
+                "lat": 43.0677,
+                "lon": -6.32891,
+                "osm": "relation/19629034",
+                "fuente": "OpenStreetMap: Villar de Vildas, Somiedo, Asturias, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-13": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Pelúgano",
+                "lat": 43.15136,
+                "lon": -5.5834,
+                "osm": "node/2372792784",
+                "fuente": "OpenStreetMap: Pelúgano, Aller, Asturias, 33686, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Pico Cucho",
+                "lat": 42.7749,
+                "lon": -7.08699,
+                "cumbre": true,
+                "osm": "node/5451417523",
+                "fuente": "OpenStreetMap: Cha do Cucho, Doncos, As Nogais, Os Ancares, Lugo, Galicia, 27676, España (buscado como «Cucho»)",
+                "confianza": "baja",
+                "aviso": "a 129 km del resto de puntos"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Collanzo",
+                "lat": 43.12408,
+                "lon": -5.56632,
+                "osm": "node/30550675",
+                "fuente": "OpenStreetMap: Collanzo, Carretera de Uxo al Puerto de San Isidro, Collanzo, Santibáñez de la Fuente, All",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-14": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Mirador del Fitu",
+                "lat": 43.43906,
+                "lon": -5.19327,
+                "osm": "way/321551123",
+                "fuente": "OpenStreetMap: Mirador del Fito, Carretera Arriondas - Colunga, Duyos, Caravia la Alta, Caravia, Asturias (buscado como «Mirador del Fito»)",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Pico Pienzu",
+                "lat": 43.4318,
+                "lon": -5.24211,
+                "ele": 1149,
+                "cumbre": true,
+                "peakId": "pico-pienzu",
+                "fuente": "Catálogo de cumbres: Pico Pienzu",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Carrandi",
+                "lat": 43.44923,
+                "lon": -5.28014,
+                "osm": "relation/19590203",
+                "fuente": "OpenStreetMap: Carrandi, Colunga, Asturias, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-15": {
+        "sendero": "Camino Primitivo",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Paradavella",
+                "lat": 43.07777,
+                "lon": -7.17508,
+                "ele": 689,
+                "osm": "node/828414408",
+                "fuente": "OpenStreetMap: Paradavella, A Fonsagrada, Lugo, Galicia, 27135, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Castroverde",
+                "lat": 43.0267,
+                "lon": -7.34285,
+                "osm": "relation/344555",
+                "fuente": "OpenStreetMap: Castroverde, Lugo, Galicia, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-16": {
+        "sendero": "PR-PNPE 3 Ruta del Cares",
+        "nota": "Sentido habitual Poncebos - Caín; puede ser al revés.",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Poncebos",
+                "lat": 43.2577,
+                "lon": -4.83032,
+                "osm": "node/58157942",
+                "fuente": "OpenStreetMap: Poncebos, Carretera de Arenas de Cabrales al límite con Cantabria, por Sotres, Tielve, Cab",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Caín",
+                "lat": 43.21337,
+                "lon": -4.90524,
+                "ele": 458,
+                "osm": "node/348333012",
+                "fuente": "OpenStreetMap: Caín de Valdeón, Posada de Valdeón, León, Castilla y León, España",
+                "confianza": "media"
+            }
+        ]
+    },
+    "alba-2027-17": {
+        "nota": "\"Mesa y Tesa\" no está claro (¿Camín Real de la Mesa? ¿dos cumbres?).",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "La Cubilla",
+                "lat": 42.98645,
+                "lon": -5.91017,
+                "osm": "way/528991187",
+                "fuente": "OpenStreetMap: Puerto de la Cubilla, Telledo, San Emiliano, León, Castilla y León, España (buscado como «La Cubilla, Lena»)",
+                "confianza": "media"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Mesa y Tesa",
+                "lat": null,
+                "lon": null,
+                "cumbre": true,
+                "fuente": "No encontrado",
+                "confianza": "sin localizar"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Los Pontones",
+                "lat": 43.02555,
+                "lon": -5.8377,
+                "ele": 592,
+                "osm": "node/548870507",
+                "fuente": "OpenStreetMap: Los Pontones, Telledo, Lena, Asturias, 33628, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-18": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Carande",
+                "lat": 42.94764,
+                "lon": -5.01759,
+                "ele": 1128,
+                "osm": "way/282792508",
+                "fuente": "OpenStreetMap: Carande, Riaño, León, Castilla y León, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Pico Gilbo",
+                "lat": 42.95803,
+                "lon": -5.0461,
+                "ele": 1679,
+                "cumbre": true,
+                "osm": "node/59706911",
+                "fuente": "OpenStreetMap: Pico Gilbo, Riaño, León, Castilla y León, 24918, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Horcadas",
+                "lat": 42.94143,
+                "lon": -5.04495,
+                "ele": 1130,
+                "osm": "way/282792512",
+                "fuente": "OpenStreetMap: Horcadas, Riaño, León, Castilla y León, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-19": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Pendones",
+                "lat": 43.14939,
+                "lon": -5.2546,
+                "osm": "node/2125162274",
+                "fuente": "OpenStreetMap: Pendones, Sobrecastiello, Caso, Asturias, 33996, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Maciédome",
+                "lat": 43.13751,
+                "lon": -5.20929,
+                "ele": 1903,
+                "cumbre": true,
+                "peakId": "maciedome",
+                "fuente": "Catálogo de cumbres: Maciédome",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-20": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Jitu de Escarandi",
+                "lat": 43.23699,
+                "lon": -4.72478,
+                "osm": "node/2702469140",
+                "fuente": "OpenStreetMap: Jitu de Escarandi, Cillorigo de Liébana, Cantabria, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Pico Valdominguero",
+                "lat": 43.20172,
+                "lon": -4.7356,
+                "ele": 2265,
+                "cumbre": true,
+                "peakId": "pico-valdominguero",
+                "fuente": "Catálogo de cumbres: Pico Valdominguero",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-22": {
+        "nota": "\"Porracolí\" se lee como Porracolina; \"Asón\" como el nacimiento del río.",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Portillo de Lunada",
+                "lat": 43.17098,
+                "lon": -3.65455,
+                "ele": 1350,
+                "osm": "node/860960998",
+                "fuente": "OpenStreetMap: Portillo de Lunada, Espinosa de los Monteros, Burgos, Castilla y León, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Porracolina",
+                "lat": 43.23835,
+                "lon": -3.66092,
+                "ele": 1414,
+                "cumbre": true,
+                "osm": "node/551266244",
+                "fuente": "OpenStreetMap: Porracolina, Arredondo, Cantabria, 39728, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Nacimiento del Asón",
+                "lat": 43.20701,
+                "lon": -3.58482,
+                "osm": "node/470016399",
+                "fuente": "OpenStreetMap: Mirador Nacimiento del Asón, Carretera de Arredondo al Portillo de la Sía, Soba, Cantabria",
+                "confianza": "media"
+            }
+        ]
+    },
+    "alba-2027-23": {
+        "nota": "\"Ruta Naviega\": sin extremos en el programa.",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Navia",
+                "lat": 43.5275,
+                "lon": -6.67552,
+                "osm": "relation/346400",
+                "fuente": "OpenStreetMap: Navia, Asturias, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-24": {
+        "nota": "Solo se conoce el destino.",
+        "puntos": [
+            {
+                "tipo": "llegada",
+                "nombre": "Monasterio de Hermo",
+                "lat": 42.97912,
+                "lon": -6.52696,
+                "osm": "relation/19632875",
+                "fuente": "OpenStreetMap: Monasterio de Hermo, Cangas del Narcea, Asturias, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-25": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Iguanzo",
+                "lat": 43.30993,
+                "lon": -4.87732,
+                "osm": "way/534289149",
+                "fuente": "OpenStreetMap: Palacio de Díaz Iguanzo, Puente Inguanzo-Berodia, Inguanzo, Berodia, Cabrales, Asturias, 3 (buscado como «Iguanzo, Cabrales»)",
+                "confianza": "baja",
+                "aviso": "OSM solo da el Palacio de Díaz Iguanzo; el pueblo es Inguanzo (Cabrales)"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "El Cuetón",
+                "lat": 43.2695,
+                "lon": -4.86057,
+                "ele": 1651,
+                "cumbre": true,
+                "osm": "node/1260540293",
+                "fuente": "OpenStreetMap: El Cuetón, Cabrales, Asturias, 33555, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Poncebos",
+                "lat": 43.26178,
+                "lon": -4.8314,
+                "osm": "node/58157668",
+                "fuente": "OpenStreetMap: Poncebos, Bulnes, Cabrales, Asturias, 33554, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-27": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Lago Enol",
+                "lat": 43.27196,
+                "lon": -4.99162,
+                "osm": "way/325753188",
+                "fuente": "OpenStreetMap: Lago Enol, La Riera, Cangas de Onís, Asturias, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "El Requexón",
+                "lat": 43.21753,
+                "lon": -4.99341,
+                "ele": 2174,
+                "cumbre": true,
+                "peakId": "el-requexon",
+                "fuente": "Catálogo de cumbres: El Requexón",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-28": {
+        "nota": "\"San Justo\" sin aclarar (¿pico o ermita?).",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Isoba",
+                "lat": 43.05596,
+                "lon": -5.3253,
+                "ele": 1360,
+                "osm": "node/109491291",
+                "fuente": "OpenStreetMap: Isoba, Puebla de Lillo, León, Castilla y León, 24855, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "San Justo",
+                "lat": 43.0584,
+                "lon": -5.30017,
+                "ele": 1955,
+                "cumbre": true,
+                "osm": "node/1250033794",
+                "fuente": "OpenStreetMap: Pico de San Justo, Puebla de Lillo, León, Castilla y León, 24857, España (buscado como «Pico San Justo»)",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Puebla de Lillo",
+                "lat": 43.03122,
+                "lon": -5.30116,
+                "osm": "relation/345969",
+                "fuente": "OpenStreetMap: Puebla de Lillo, León, Castilla y León, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-30": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Felechosa",
+                "lat": 43.10341,
+                "lon": -5.50805,
+                "osm": "node/2741724990",
+                "fuente": "OpenStreetMap: Felechosa, El Pino, Aller, Asturias, 33688, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Pico Retriñón",
+                "lat": 43.13428,
+                "lon": -5.46368,
+                "ele": 1862,
+                "cumbre": true,
+                "peakId": "pico-retrinon",
+                "fuente": "Catálogo de cumbres: Pico Retriñón",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Soto de Agues",
+                "lat": 43.202,
+                "lon": -5.46739,
+                "ele": 430,
+                "osm": "node/2666394583",
+                "fuente": "OpenStreetMap: Soto de Agues, San Andrés de Agues, Sobrescobio, Asturias, 33993, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-31": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "El Mazucu",
+                "lat": 43.38183,
+                "lon": -4.85139,
+                "ele": 359,
+                "osm": "node/411731484",
+                "fuente": "OpenStreetMap: El Mazuco, Caldueño, Llanes, Asturias, 33507, España (buscado como «El Mazuco, Llanes»)",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Cabeza Ubena",
+                "lat": 43.35943,
+                "lon": -4.85735,
+                "ele": 1188,
+                "cumbre": true,
+                "osm": "node/1260545436",
+                "fuente": "OpenStreetMap: Cabeza Ubena, Cabrales, Asturias, 33555, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Asiego",
+                "lat": 43.32535,
+                "lon": -4.86325,
+                "osm": "node/635932730",
+                "fuente": "OpenStreetMap: Asiego, Carreña, Cabrales, Asturias, 33555, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Carreña",
+                "lat": 43.31601,
+                "lon": -4.84686,
+                "ele": 178,
+                "osm": "relation/19587584",
+                "fuente": "OpenStreetMap: Carreña, Cabrales, Asturias, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-32": {
+        "sendero": "Camín Real del Sellón",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Collada de Arnicio",
+                "lat": 43.23084,
+                "lon": -5.36805,
+                "ele": 915,
+                "osm": "node/89308052",
+                "fuente": "OpenStreetMap: Collada de Arnicio, Bueres, Caso, Asturias, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Picu Faceu",
+                "lat": 42.98491,
+                "lon": -6.77562,
+                "cumbre": true,
+                "osm": "node/1242876262",
+                "fuente": "OpenStreetMap: Faceo, Alguerdo, San Clemente, Ibias, Asturias, España (buscado como «Faceo»)",
+                "confianza": "baja",
+                "aviso": "a 118 km del resto de puntos"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Infiesto",
+                "lat": 43.34687,
+                "lon": -5.36093,
+                "osm": "relation/19590844",
+                "fuente": "OpenStreetMap: Infiesto, Piloña, Asturias, 33530, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-33": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Cotobello",
+                "lat": null,
+                "lon": null,
+                "fuente": "No encontrado",
+                "confianza": "sin localizar"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Pico Texera",
+                "lat": 43.10193,
+                "lon": -5.6199,
+                "ele": 1557,
+                "cumbre": true,
+                "osm": "node/2089423627",
+                "fuente": "OpenStreetMap: Cuitu La Texera, Aller, Asturias, 33681, España",
+                "confianza": "media"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Pico Renorios",
+                "lat": 43.12924,
+                "lon": -5.65592,
+                "cumbre": true,
+                "osm": "node/1242947325",
+                "fuente": "OpenStreetMap: Cerro de Renorios, Villar de Murias, Murias, Aller, Asturias, 33676, España (buscado como «Renorios»)",
+                "confianza": "media"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Cotobello",
+                "lat": null,
+                "lon": null,
+                "fuente": "Vuelta a la salida (supuesta)",
+                "confianza": "sin localizar"
+            }
+        ]
+    },
+    "alba-2027-34": {
+        "nota": "Comida del grupo: no es una ruta.",
+        "puntos": [],
+        "noSenderista": true
+    },
+    "alba-2027-35": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Puerto de San Glorio",
+                "lat": 43.06684,
+                "lon": -4.76653,
+                "ele": 1599,
+                "osm": "node/672177422",
+                "fuente": "OpenStreetMap: Puerto de San Glorio, Vega de Liébana, Cantabria, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Coriscao",
+                "lat": 42.94294,
+                "lon": -4.74946,
+                "ele": 1819,
+                "cumbre": true,
+                "osm": "node/9540160614",
+                "fuente": "OpenStreetMap: Peña del Coriscao, Velilla del Río Carrión, Palencia, Castilla y León, 34888, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Llánaves de la Reina",
+                "lat": 43.05407,
+                "lon": -4.80005,
+                "ele": 1384,
+                "osm": "node/348358182",
+                "fuente": "OpenStreetMap: Llánaves de la Reina, Boca de Huérgano, León, Castilla y León, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-36": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "El Fielato",
+                "lat": 43.06824,
+                "lon": -5.43193,
+                "ele": 1298,
+                "osm": "node/10692871178",
+                "fuente": "OpenStreetMap: Picu Fielato, Aller, Asturias, 33687, España (buscado como «Fielato, Aller»)",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Pico Nogales",
+                "lat": 43.0553,
+                "lon": -5.47552,
+                "ele": 2074,
+                "cumbre": true,
+                "peakId": "pico-nogales",
+                "fuente": "Catálogo de cumbres: Pico Nogales",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Cuevas",
+                "lat": 43.08908,
+                "lon": -5.47024,
+                "osm": "node/4416677322",
+                "fuente": "OpenStreetMap: Cuevas, El Pino, Aller, Asturias, 33687, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-37": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "La Collaona",
+                "lat": 43.23515,
+                "lon": -5.55619,
+                "osm": "way/10070183",
+                "fuente": "OpenStreetMap: Carretera de la Collaona (Laviana - Cabañaquinta), Entralgo, Laviana, Asturias, 33980, Esp (buscado como «La Collaona, Laviana»)",
+                "confianza": "media"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Soto de Agues",
+                "lat": 43.202,
+                "lon": -5.46739,
+                "ele": 430,
+                "osm": "node/2666394583",
+                "fuente": "OpenStreetMap: Soto de Agues, San Andrés de Agues, Sobrescobio, Asturias, 33993, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-38": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Oseja de Sajambre",
+                "lat": 43.13697,
+                "lon": -5.03887,
+                "ele": 754,
+                "osm": "relation/344870",
+                "fuente": "OpenStreetMap: Oseja de Sajambre, León, Castilla y León, 24916, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Pica Ten",
+                "lat": 43.12319,
+                "lon": -5.03085,
+                "ele": 1223,
+                "cumbre": true,
+                "osm": "node/1250021401",
+                "fuente": "OpenStreetMap: Pica de Ten, Oseja de Sajambre, León, Castilla y León, 24916, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Oseja de Sajambre",
+                "lat": 43.13697,
+                "lon": -5.03887,
+                "fuente": "Vuelta a la salida (supuesta)",
+                "confianza": "media"
+            }
+        ]
+    },
+    "alba-2027-39": {
+        "sendero": "Asturias por la Costa, etapa 12",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Bañugues",
+                "lat": 43.63391,
+                "lon": -5.82377,
+                "osm": "relation/19623074",
+                "fuente": "OpenStreetMap: Bañugues, Gozón, Asturias, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Playa de Xagó",
+                "lat": 43.60455,
+                "lon": -5.91933,
+                "osm": "way/36867824",
+                "fuente": "OpenStreetMap: Playa de Xagó, Nieva, Laviana, Gozón, Asturias, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-40": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Puerto Ventana",
+                "lat": 43.05802,
+                "lon": -6.0043,
+                "ele": 1587,
+                "osm": "node/3767704912",
+                "fuente": "OpenStreetMap: Puerto de Ventana, San Emiliano, León, Castilla y León, 24144, España (buscado como «Puerto de Ventana»)",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Peña del Ranchón",
+                "lat": 43.05872,
+                "lon": -5.9668,
+                "ele": 2152,
+                "cumbre": true,
+                "peakId": "pena-del-ranchon",
+                "fuente": "Catálogo de cumbres: Peña del Ranchón",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Ricabo",
+                "lat": 43.09025,
+                "lon": -5.98257,
+                "osm": "relation/19628512",
+                "fuente": "OpenStreetMap: Ricabo, Quirós, Asturias, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "alba-2027-41": {
+        "nota": "Solo la cumbre (Sierra de las Palancas).",
+        "puntos": [
+            {
+                "tipo": "intermedio",
+                "nombre": "Picu Paradiella",
+                "lat": 43.52122,
+                "lon": -6.34939,
+                "ele": 715,
+                "cumbre": true,
+                "osm": "node/1260543606",
+                "fuente": "OpenStreetMap: Paradiella, Cudillero, Asturias, 33784, España (buscado como «Paradiella»)",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-01": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Viavélez",
+                "lat": 43.5627,
+                "lon": -6.8411,
+                "ele": 4,
+                "osm": "node/650691471",
+                "fuente": "OpenStreetMap: Viavélez, Valdepares, El Franco, Asturias, 33746, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Tapia de Casariego",
+                "lat": 43.51864,
+                "lon": -6.9094,
+                "osm": "relation/341870",
+                "fuente": "OpenStreetMap: Tapia de Casariego, Asturias, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-02": {
+        "sendero": "GR 109 Asturias Interior",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Campomanes",
+                "lat": 43.11012,
+                "lon": -5.8164,
+                "osm": "way/176265484",
+                "fuente": "OpenStreetMap: Campomanes, Calle de La Estación, Corneyana, Campomanes, Lena, Asturias, 33620, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Alto de la Cobertoria",
+                "lat": 43.14349,
+                "lon": -5.90588,
+                "ele": 1173,
+                "osm": "node/1062831539",
+                "fuente": "OpenStreetMap: Alto de la Cobertoria, Cienfuegos, Quirós, Asturias, 33116, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-03": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "San Martín de Luiña",
+                "lat": 43.53842,
+                "lon": -6.23156,
+                "osm": "relation/19632341",
+                "fuente": "OpenStreetMap: San Martín de Luiña, Cudillero, Asturias, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Pico Llan de Cubel",
+                "lat": 43.51471,
+                "lon": -6.21808,
+                "ele": 678,
+                "cumbre": true,
+                "peakId": "pico-llan-de-cubel",
+                "fuente": "Catálogo de cumbres: Pico Llan de Cubel",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "San Martín de Luiña",
+                "lat": 43.53842,
+                "lon": -6.23156,
+                "fuente": "Vuelta a la salida (supuesta)",
+                "confianza": "media"
+            }
+        ]
+    },
+    "montera-2027-04": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Posada de Llanes",
+                "lat": 43.42413,
+                "lon": -4.86305,
+                "ele": 34,
+                "osm": "node/35971024",
+                "fuente": "OpenStreetMap: Posada de Llanes, Llanes, Asturias, 33594, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Cello Llabres",
+                "lat": 43.39981,
+                "lon": -4.86314,
+                "cumbre": true,
+                "osm": "node/1242826945",
+                "fuente": "OpenStreetMap: Cerro Llabres, Vibaño, Llanes, Asturias, 33507, España (buscado como «Llabres»)",
+                "confianza": "media"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Posada de Llanes",
+                "lat": 43.42413,
+                "lon": -4.86305,
+                "fuente": "Vuelta a la salida (supuesta)",
+                "confianza": "media"
+            }
+        ]
+    },
+    "montera-2027-05": {
+        "nota": "\"Cualnegro\" se lee como Pico Cuanegro.",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Pinos",
+                "lat": 42.98228,
+                "lon": -5.97949,
+                "ele": 1254,
+                "osm": "node/349248165",
+                "fuente": "OpenStreetMap: Pinos, San Emiliano, León, Castilla y León, España",
+                "confianza": "baja",
+                "aviso": "a 41 km del resto de puntos"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Cuanegro",
+                "lat": null,
+                "lon": null,
+                "cumbre": true,
+                "fuente": "No encontrado",
+                "confianza": "sin localizar"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Felechosa",
+                "lat": 43.10341,
+                "lon": -5.50805,
+                "osm": "node/2741724990",
+                "fuente": "OpenStreetMap: Felechosa, El Pino, Aller, Asturias, 33688, España",
+                "confianza": "baja",
+                "aviso": "a 41 km del resto de puntos"
+            }
+        ]
+    },
+    "montera-2027-06": {
+        "sendero": "Costa Quebrada",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Sancibrián",
+                "lat": 43.4611,
+                "lon": -3.8866,
+                "ele": 20,
+                "osm": "node/288260835",
+                "fuente": "OpenStreetMap: Sancibrián, Santa Cruz de Bezana, Cantabria, 39110, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Santander",
+                "lat": 43.46189,
+                "lon": -3.81003,
+                "ele": 8,
+                "osm": "relation/340797",
+                "fuente": "OpenStreetMap: Santander, Cantabria, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-07": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Pelúgano",
+                "lat": 43.15311,
+                "lon": -5.55512,
+                "osm": "relation/19605972",
+                "fuente": "OpenStreetMap: Pelúgano, Aller, Asturias, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Peña Mea",
+                "lat": 43.17501,
+                "lon": -5.56101,
+                "ele": 1560,
+                "cumbre": true,
+                "peakId": "pena-mea",
+                "fuente": "Catálogo de cumbres: Peña Mea",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Tolivia",
+                "lat": 43.19914,
+                "lon": -5.59121,
+                "osm": "relation/19594219",
+                "fuente": "OpenStreetMap: Tolivia, Laviana, Asturias, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-08": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Torre de Babia",
+                "lat": 42.97918,
+                "lon": -6.10648,
+                "ele": 1307,
+                "osm": "node/349247596",
+                "fuente": "OpenStreetMap: Torre de Babia, Cabrillanes, León, Castilla y León, 24143, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Laguna del Congosto",
+                "lat": null,
+                "lon": null,
+                "fuente": "No encontrado",
+                "confianza": "sin localizar"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Huergas de Babia",
+                "lat": 42.95703,
+                "lon": -6.09313,
+                "ele": 1221,
+                "osm": "node/349248181",
+                "fuente": "OpenStreetMap: Huergas de Babia, Cabrillanes, León, Castilla y León, 24143, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-09": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Redipollos",
+                "lat": 43.00203,
+                "lon": -5.25661,
+                "ele": 1145,
+                "osm": "node/348627814",
+                "fuente": "OpenStreetMap: Redipollos, Puebla de Lillo, León, Castilla y León, 24857, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Peña Brava",
+                "lat": 43.01853,
+                "lon": -5.17587,
+                "ele": 2095,
+                "cumbre": true,
+                "osm": "node/1250027347",
+                "fuente": "OpenStreetMap: Peña Brava, Acebedo, León, Castilla y León, 24996, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Acebedo",
+                "lat": 43.03919,
+                "lon": -5.11597,
+                "ele": 1148,
+                "osm": "relation/347404",
+                "fuente": "OpenStreetMap: Acebedo, León, Castilla y León, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-10": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Villablino",
+                "lat": 42.93887,
+                "lon": -6.31834,
+                "ele": 1015,
+                "osm": "relation/345868",
+                "fuente": "OpenStreetMap: Villablino, León, Castilla y León, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Nevadín",
+                "lat": 42.8781,
+                "lon": -6.30065,
+                "ele": 2077,
+                "cumbre": true,
+                "osm": "node/2131015534",
+                "fuente": "OpenStreetMap: Pico Nevadín, Palacios del Sil, León, Castilla y León, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-11": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "La Cubilla",
+                "lat": 42.98645,
+                "lon": -5.91017,
+                "osm": "way/528991187",
+                "fuente": "OpenStreetMap: Puerto de la Cubilla, Telledo, San Emiliano, León, Castilla y León, España (buscado como «La Cubilla, Lena»)",
+                "confianza": "media"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Cirbanal",
+                "lat": 42.95755,
+                "lon": -5.87594,
+                "ele": 2077,
+                "cumbre": true,
+                "osm": "node/948549345",
+                "fuente": "OpenStreetMap: Cirbanal, Sena de Luna, León, Castilla y León, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Caldas de Luna",
+                "lat": 42.92974,
+                "lon": -5.86351,
+                "ele": 1161,
+                "osm": "node/349248222",
+                "fuente": "OpenStreetMap: Caldas de Luna, Sena de Luna, León, Castilla y León, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-12": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Alto de la Campa",
+                "lat": 43.42321,
+                "lon": -5.51416,
+                "ele": 393,
+                "osm": "node/803714452",
+                "fuente": "OpenStreetMap: La Campa, Puelles, Villaviciosa, Asturias, 33518, España (buscado como «La Campa, Villaviciosa»)",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Valdediós",
+                "lat": 43.43298,
+                "lon": -5.52092,
+                "osm": "node/1242821547",
+                "fuente": "OpenStreetMap: Valdediós, Luaria, Puelles, Villaviciosa, Asturias, 33518, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Villaviciosa",
+                "lat": 43.48206,
+                "lon": -5.43661,
+                "osm": "relation/19601041",
+                "fuente": "OpenStreetMap: Villaviciosa, Asturias, 33300, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-13": {
+        "nota": "Descenso en canoa: no es senderismo.",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "San Román de Candamo",
+                "lat": 43.45714,
+                "lon": -6.07258,
+                "osm": "relation/19626859",
+                "fuente": "OpenStreetMap: San Román, Candamo, Asturias, España",
+                "confianza": "media"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Pravia",
+                "lat": 43.49114,
+                "lon": -6.11062,
+                "osm": "node/7741995380",
+                "fuente": "OpenStreetMap: Pravia, Calle Ramón Suárez Pazos, Pravia, Prahúa, Pravia, Asturias, 33120, España",
+                "confianza": "alta"
+            }
+        ],
+        "noSenderista": true
+    },
+    "montera-2027-14": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Sotres",
+                "lat": 43.23308,
+                "lon": -4.74922,
+                "ele": 1023,
+                "osm": "relation/19587588",
+                "fuente": "OpenStreetMap: Sotres, Cabrales, Asturias, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "El Escamelláu",
+                "lat": 43.1919,
+                "lon": -4.77829,
+                "ele": 2068,
+                "cumbre": true,
+                "peakId": "el-escamellau-o-escamellao",
+                "fuente": "Catálogo de cumbres: El Escamelláu (o Escamellao)",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Lago de las Moñetas",
+                "lat": 43.19177,
+                "lon": -4.78937,
+                "osm": "way/124803539",
+                "fuente": "OpenStreetMap: Lago de Las Moñetas, Sotres, Cabrales, Asturias, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Sotres",
+                "lat": 43.23308,
+                "lon": -4.74922,
+                "fuente": "Vuelta a la salida (supuesta)",
+                "confianza": "media"
+            }
+        ]
+    },
+    "montera-2027-15": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Alto de la Farrapona",
+                "lat": 43.05686,
+                "lon": -6.08972,
+                "ele": 1708,
+                "osm": "node/2727461409",
+                "fuente": "OpenStreetMap: Alto de la Farrapona, Éndriga, Somiedo, Asturias, 24144, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Valle del Lago",
+                "lat": 43.05193,
+                "lon": -6.17097,
+                "osm": "relation/19629039",
+                "fuente": "OpenStreetMap: Valle de Lago, Somiedo, Asturias, España (buscado como «Valle de Lago, Somiedo»)",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-16": {
+        "nota": "Tres días en la Sierra de Gata, sin rutas concretas.",
+        "puntos": [],
+        "noSenderista": true
+    },
+    "montera-2027-17": {
+        "nota": "Salida supuesta en el valle (Valdelugueros); el programa no la da.",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Valdeteja",
+                "lat": 42.92918,
+                "lon": -5.42631,
+                "ele": 1228,
+                "osm": "node/348624971",
+                "fuente": "OpenStreetMap: Valdeteja, Valdelugueros, León, Castilla y León, 24843, España",
+                "confianza": "baja",
+                "aviso": "salida supuesta, el programa no la da"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Cueto Cabañas",
+                "lat": 42.95383,
+                "lon": -5.45368,
+                "ele": 1909,
+                "cumbre": true,
+                "osm": "node/1250024425",
+                "fuente": "OpenStreetMap: Cueto Cabanas, Valdelugueros, León, Castilla y León, 24837, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Bodón",
+                "lat": 42.95487,
+                "lon": -5.41993,
+                "ele": 1957,
+                "cumbre": true,
+                "osm": "node/6697579931",
+                "fuente": "OpenStreetMap: Bodón, Valdelugueros, León, Castilla y León, 24843, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-18": {
+        "nota": "\"Cornón de Busmori\": cumbre sin identificar con seguridad.",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Degaña",
+                "lat": 42.94418,
+                "lon": -6.57551,
+                "osm": "relation/19632956",
+                "fuente": "OpenStreetMap: Degaña, Asturias, 33812, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Cornón",
+                "lat": 43.02847,
+                "lon": -6.30648,
+                "ele": 2188,
+                "cumbre": true,
+                "osm": "node/8096811487",
+                "fuente": "OpenStreetMap: Cornón, Somiedo, Asturias, España",
+                "confianza": "baja",
+                "aviso": "el programa dice «Cornón de Busmori»; se tomó el Cornón de Somiedo"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Páramo del Sil",
+                "lat": 42.84084,
+                "lon": -6.55716,
+                "osm": "relation/343986",
+                "fuente": "OpenStreetMap: Páramo del Sil, El Bierzo, León, Castilla y León, 24470, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-19": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Ardisana",
+                "lat": 43.3834,
+                "lon": -4.96737,
+                "osm": "relation/19587179",
+                "fuente": "OpenStreetMap: Ardisana, Llanes, Asturias, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Hibeo",
+                "lat": 43.36605,
+                "lon": -4.95653,
+                "ele": 873,
+                "cumbre": true,
+                "osm": "node/6428754431",
+                "fuente": "OpenStreetMap: Hibeo, Llanes, Asturias, 33508, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "La Jaya",
+                "lat": 43.38182,
+                "lon": -4.97071,
+                "cumbre": true,
+                "osm": "node/1242835444",
+                "fuente": "OpenStreetMap: La Jaya, Telléu, Ardisana, Llanes, Asturias, 33508, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Posada de Llanes",
+                "lat": 43.42413,
+                "lon": -4.86305,
+                "ele": 34,
+                "osm": "node/35971024",
+                "fuente": "OpenStreetMap: Posada de Llanes, Llanes, Asturias, 33594, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-20": {
+        "sendero": "PR-AS 289 Ruta del Picu Vízcares",
+        "senderoOsm": 7357155,
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Espinaredo",
+                "lat": 43.29988,
+                "lon": -5.36283,
+                "osm": "relation/19590831",
+                "fuente": "OpenStreetMap: Espinaredo, Piloña, Asturias, 33537, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Pico Vizcares",
+                "lat": 43.26611,
+                "lon": -5.29919,
+                "ele": 1423,
+                "cumbre": true,
+                "peakId": "pico-vizcares",
+                "fuente": "Catálogo de cumbres: Pico Vizcares",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Espinaredo",
+                "lat": 43.29988,
+                "lon": -5.36283,
+                "fuente": "Vuelta a la salida (supuesta)",
+                "confianza": "media"
+            }
+        ]
+    },
+    "montera-2027-21": {
+        "sendero": "GR 109 Asturias Interior",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Alto de la Cobertoria",
+                "lat": 43.14349,
+                "lon": -5.90588,
+                "ele": 1173,
+                "osm": "node/1062831539",
+                "fuente": "OpenStreetMap: Alto de la Cobertoria, Cienfuegos, Quirós, Asturias, 33116, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Bárzana",
+                "lat": 43.15837,
+                "lon": -5.97311,
+                "ele": 469,
+                "osm": "node/797661994",
+                "fuente": "OpenStreetMap: Bárzana, Quirós, Asturias, 33117, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-22": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Tapia de Casariego",
+                "lat": 43.55437,
+                "lon": -6.93298,
+                "osm": "relation/19650604",
+                "fuente": "OpenStreetMap: Tapia de Casariego, Asturias, 33740, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Figueras",
+                "lat": 43.53871,
+                "lon": -7.02195,
+                "ele": 19,
+                "osm": "node/59170529",
+                "fuente": "OpenStreetMap: Figueras, Castropol, Asturias, 33760, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-reserva-1": {
+        "sendero": "GR 109 Asturias Interior",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Bárzana",
+                "lat": 43.14053,
+                "lon": -6.00903,
+                "osm": "relation/19628515",
+                "fuente": "OpenStreetMap: Bárzana, Quirós, Asturias, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Villanueva",
+                "lat": 43.13638,
+                "lon": -6.15825,
+                "osm": "relation/19628583",
+                "fuente": "OpenStreetMap: Villanueva, Teverga, Asturias, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-reserva-2": {
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Figueras",
+                "lat": 43.53871,
+                "lon": -7.02195,
+                "ele": 19,
+                "osm": "node/59170529",
+                "fuente": "OpenStreetMap: Figueras, Castropol, Asturias, 33760, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "llegada",
+                "nombre": "Vegadeo",
+                "lat": 43.44528,
+                "lon": -7.05444,
+                "osm": "relation/19650454",
+                "fuente": "OpenStreetMap: Vegadeo, Asturias, 33770, España",
+                "confianza": "alta"
+            }
+        ]
+    },
+    "montera-2027-reserva-3": {
+        "nota": "\"(Ventana - Leitariegos)\": \"Ventana\" sin identificar.",
+        "puntos": [
+            {
+                "tipo": "salida",
+                "nombre": "Puerto de Leitariegos",
+                "lat": 42.99897,
+                "lon": -6.41854,
+                "ele": 1525,
+                "osm": "node/705312051",
+                "fuente": "OpenStreetMap: Puerto de Leitariegos, Leitariegos, Cangas del Narcea, Asturias, 33818, España",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Cuetu Arbás",
+                "lat": null,
+                "lon": null,
+                "cumbre": true,
+                "fuente": "No encontrado",
+                "confianza": "sin localizar"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Picarín",
+                "lat": 43.01339,
+                "lon": -6.42273,
+                "ele": 1803,
+                "cumbre": true,
+                "osm": "node/1260548497",
+                "fuente": "OpenStreetMap: El Picarín, Cangas del Narcea, Asturias, 33818, España",
+                "confianza": "alta"
+            }
+        ]
+    }
+}
