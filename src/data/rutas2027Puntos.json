@@ -397,14 +397,25 @@
         ]
     },
     "alba-2027-13": {
+        "nota": "Travesía por los picos La Forcada y Cuchu según el track de Wikiloc «Picos La Forcada y Cuchu, travesía desde Pelúgano a Collanzo» (18,2 km), pasado por Eöl.",
         "puntos": [
             {
                 "tipo": "salida",
                 "nombre": "Pelúgano",
-                "lat": 43.15136,
-                "lon": -5.5834,
-                "osm": "node/2372792784",
-                "fuente": "OpenStreetMap: Pelúgano, Aller, Asturias, 33686, España",
+                "lat": 43.150704,
+                "lon": -5.584625,
+                "ele": 579,
+                "fuente": "track de Wikiloc «Picos La Forcada y Cuchu, travesía desde Pelúgano a Collanzo» (18,2 km), pasado por Eöl",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Pico La Forcada",
+                "lat": 43.161136,
+                "lon": -5.519667,
+                "ele": 1521,
+                "cumbre": true,
+                "fuente": "track de Wikiloc «Picos La Forcada y Cuchu, travesía desde Pelúgano a Collanzo» (18,2 km), pasado por Eöl",
                 "confianza": "alta"
             },
             {
@@ -415,21 +426,45 @@
                 "ele": 1646,
                 "cumbre": true,
                 "peakId": "pico-cuchu",
-                "fuente": "Catálogo de cumbres: Pico Cuchu (1646 m)",
-                "confianza": "media",
-                "aviso": "Pico Cuchu de Aller (1646 m), al este de Pelúgano y Collanzo; confirmar que es el del programa"
+                "fuente": "Catálogo de cumbres: Pico Cuchu (1646 m) · confirmado por el track de Wikiloc «Picos La Forcada y Cuchu, travesía desde Pelúgano a Collanzo» (18,2 km), pasado por Eöl (cota 1630 m a 20 m)",
+                "confianza": "alta"
             },
             {
                 "tipo": "llegada",
                 "nombre": "Collanzo",
-                "lat": 43.12408,
-                "lon": -5.56632,
-                "osm": "node/30550675",
-                "fuente": "OpenStreetMap: Collanzo, Carretera de Uxo al Puerto de San Isidro, Collanzo, Santibáñez de la Fuente, All",
+                "lat": 43.123944,
+                "lon": -5.564344,
+                "ele": 528,
+                "fuente": "track de Wikiloc «Picos La Forcada y Cuchu, travesía desde Pelúgano a Collanzo» (18,2 km), pasado por Eöl",
                 "confianza": "alta"
             }
         ],
-        "nota": "Pico Cucho de Aller según Eöl (corrección del 17-12-2026)."
+        "trazado": [
+            [43.1507, -5.58462],
+            [43.15295, -5.58085],
+            [43.15475, -5.57417],
+            [43.16005, -5.57017],
+            [43.16007, -5.56121],
+            [43.15849, -5.55187],
+            [43.16042, -5.54667],
+            [43.16296, -5.54176],
+            [43.16312, -5.53532],
+            [43.16342, -5.52363],
+            [43.16005, -5.51949],
+            [43.1563, -5.51944],
+            [43.15313, -5.51807],
+            [43.14792, -5.51331],
+            [43.14582, -5.51031],
+            [43.14329, -5.51167],
+            [43.14683, -5.52209],
+            [43.14363, -5.53329],
+            [43.13901, -5.54176],
+            [43.13322, -5.54499],
+            [43.12895, -5.54788],
+            [43.13228, -5.55035],
+            [43.12512, -5.55931],
+            [43.123944, -5.564344]
+        ]
     },
     "alba-2027-14": {
         "puntos": [
@@ -1653,9 +1688,8 @@
                 "lon": -5.42631,
                 "ele": 1228,
                 "osm": "node/348624971",
-                "fuente": "OpenStreetMap: Valdeteja, Valdelugueros, León, Castilla y León, 24843, España",
-                "confianza": "baja",
-                "aviso": "salida supuesta, el programa no la da"
+                "fuente": "OpenStreetMap: Valdeteja, Valdelugueros, León, Castilla y León, 24843, España · salida confirmada por Eöl",
+                "confianza": "alta"
             },
             {
                 "tipo": "intermedio",

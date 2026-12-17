@@ -36,12 +36,15 @@ export interface PuntosSalida {
     nota?: string;
     // A Wikiloc track of the route, when one was given.
     wikiloc?: string;
+    // The route itself, simplified [lat, lon], when a track of it was given.
+    trazado?: [number, number][];
     // Not a hike (a meal, a canoe trip, a trip of several days).
     noSenderista?: boolean;
     puntos: PuntoSalida[];
 }
 
-const PUNTOS = data as Record<string, PuntosSalida>;
+// JSON arrays type as number[][], not as [lat, lon] pairs.
+const PUNTOS = data as unknown as Record<string, PuntosSalida>;
 
 export const puntosDe = (id: string): PuntosSalida | null => PUNTOS[id] ?? null;
 

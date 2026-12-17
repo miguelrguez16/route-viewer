@@ -79,19 +79,31 @@ interface Rutas2027MapProps {
 const PUNTO_COLORS = { salida: '#16a34a', intermedio: '#7c3aed', llegada: '#dc2626' } as const;
 const PUNTO_LETTER = { salida: 'S', intermedio: 'I', llegada: 'L' } as const;
 
-// The selected outing's itinerary: its points joined by a dashed line (the
-// order of the programme, not the real path), each with name, source and
-// how sure its place is.
+// The selected outing's itinerary: its track when there is one, else its
+// points joined by a dashed line (the order of the programme, not the real
+// path), each point with its name and how sure its place is.
 const Itinerario = ({ puntos }: { puntos: PuntosSalida }) => {
     const located = puntos.puntos.filter((p) => p.lat !== null && p.lon !== null);
     const line = located.map((p): [number, number] => [p.lat!, p.lon!]);
     return (
         <>
-            {line.length > 1 && (
+            {puntos.trazado ? (
                 <Polyline
-                    positions={line}
-                    pathOptions={{ color: '#7c3aed', weight: 2, dashArray: '6 6', opacity: 0.8 }}
+                    positions={puntos.trazado}
+                    pathOptions={{ color: '#7c3aed', weight: 3, opacity: 0.85 }}
                 />
+            ) : (
+                line.length > 1 && (
+                    <Polyline
+                        positions={line}
+                        pathOptions={{
+                            color: '#7c3aed',
+                            weight: 2,
+                            dashArray: '6 6',
+                            opacity: 0.8,
+                        }}
+                    />
+                )
             )}
             {located.map((p, i) => (
                 <CircleMarker
