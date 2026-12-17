@@ -11,11 +11,14 @@ import {
     dayOf,
     monthOf,
     puntoDe,
+    rutasHechas,
     searchSalidas,
     type Grupo,
     type Salida,
 } from '../../data/rutas2027';
-import { AppLink } from '../../hook/useAppPath';
+import { AppLink, navigate } from '../../hook/useAppPath';
+import { useFilter } from '../../context/FilterContext';
+import { formatDate } from '../../data/routes';
 import { downloadIcs, googleCalendarUrl } from '../../data/calendarExport';
 import '../cordales/CordalesScreen.css';
 import './Rutas2027Screen.css';
@@ -400,14 +403,7 @@ const SalidaRow = ({ salida: s, proxima, selected, onSelect, pasada }: SalidaRow
                 <span className={`rutas-dot ${grupoClass(s.grupo)}`} title={s.grupo} />
                 <span className="peak-name">{s.ruta}</span>
                 {proxima && <span className="peak-badge">próxima</span>}
-                {punto?.pisada && (
-                    <span
-                        className="peak-badge"
-                        title="Ya tienes una ruta que pasa por esta cumbre"
-                    >
-                        cumbre pisada
-                    </span>
-                )}
+                <YaHecha salidaId={s.id} />
                 <span className="peak-shared">
                     {s.grupo}
                     {s.notas.length > 0 && ` · ${s.notas.join(' · ')}`}
@@ -516,6 +512,7 @@ const MonthGrid = ({ month, salidas, hoy, proximaId, selectedId, onSelect }: Mon
                 <div className="rutas-grid-detail">
                     <i className={`rutas-dot ${grupoClass(selected.grupo)}`} />
                     <strong>{formatFecha(selected)}</strong> · {selected.ruta}
+                    <YaHecha salidaId={selected.id} />
                     <span className="peak-shared">
                         {selected.grupo}
                         {(selected.zona ?? puntoDe(selected.id)?.lugar) &&
@@ -526,5 +523,40 @@ const MonthGrid = ({ month, salidas, hoy, proximaId, selectedId, onSelect }: Mon
                 </div>
             )}
         </>
+    );
+};
+
+// "Ya la hice": one of my routes already reaches the outing's summit (or,
+// for outings placed on a village, passes within 1 km of it). Opens that
+// route on the map; the newest one when there are several.
+const YaHecha = ({ salidaId }: { salidaId: string }) => {
+    const { setSelectedRouteId, setSelectedYear, setRouteNameFilter } = useFilter();
+    const hechas = rutasHechas(salidaId);
+    if (hechas.length === 0) return null;
+    const { route, motivo } = hechas[hechas.length - 1];
+    const label = motivo === 'cumbre' ? '✓ Ya la hice' : '✓ Ya estuve';
+    const lista = hechas.map((h) => `${h.route.name} (${formatDate(h.route.date)})`).join('\n');
+    const title =
+        (motivo === 'cumbre'
+            ? 'Tus rutas que llegan a esta cumbre:\n'
+            : 'Tus rutas que pasan a menos de 1 km:\n') +
+        lista +
+        '\nPulsa para ver la más reciente en el mapa.';
+    return (
+        <button
+            type="button"
+            className="peak-badge rutas-done"
+            title={title}
+            onClick={(e) => {
+                e.stopPropagation();
+                setRouteNameFilter('');
+                setSelectedYear(null);
+                setSelectedRouteId(route.id);
+                navigate('/');
+            }}
+        >
+            {label}
+            {hechas.length > 1 && ` ×${hechas.length}`}
+        </button>
     );
 };

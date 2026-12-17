@@ -355,3 +355,18 @@
     border: 1px solid var(--border-color);
     border-radius: 8px;
 }
+
+/* Outing already done with one of my routes; opens it on the map. */
+.rutas-done {
+    font: inherit;
+    font-size: 11px;
+    color: var(--success-color);
+    background: none;
+    border-color: var(--success-color);
+    cursor: pointer;
+}
+
+.rutas-done:hover {
+    color: #ffffff;
+    background: var(--success-color);
+}

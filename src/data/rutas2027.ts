@@ -2,6 +2,7 @@ import data from './rutas2027.json';
 import { PEAKS, isVisited } from './peaks';
 import { createSearch } from './search';
 import { UBICACIONES, type Region } from './rutas2027Ubicaciones';
+import { ROUTES, getRouteById, type Route } from './routes';
 
 // 2027 outings of two hiking groups, taken from their printed programmes
 // (see data/rutas2027.json "fuentes").
@@ -102,3 +103,44 @@ export const searchSalidas = (query: string, limit = 12): Salida[] =>
     salidaSearch(query, (a, b) => (a.fecha ?? '9999').localeCompare(b.fecha ?? '9999'), limit);
 
 export const TIPOS = ['circular', 'travesía', 'ascensión', 'costera'] as const;
+
+// One of my routes that already covers an outing: it reaches the outing's
+// summit, or (for outings placed on a village) passes within CERCA_KM of it.
+export interface RutaHecha {
+    route: Route;
+    motivo: 'cumbre' | 'cerca';
+}
+
+const CERCA_KM = 1;
+
+// Distance in km, flat-earth approximation (fine at a few km).
+const kmBetween = (lat1: number, lng1: number, lat2: number, lng2: number) => {
+    const x = (lng2 - lng1) * Math.cos(((lat1 + lat2) / 2) * (Math.PI / 180));
+    const y = lat2 - lat1;
+    return Math.sqrt(x * x + y * y) * 111.32;
+};
+
+const hechasCache = new Map<string, RutaHecha[]>();
+
+// My routes for an outing, oldest first; empty when I have none.
+export const rutasHechas = (id: string): RutaHecha[] => {
+    const cached = hechasCache.get(id);
+    if (cached) return cached;
+    let result: RutaHecha[] = [];
+    const u = UBICACIONES[id];
+    if (u && 'peakId' in u) {
+        const peak = PEAKS.find((p) => p.id === u.peakId);
+        result = (peak?.visits ?? []).flatMap((v) => {
+            const route = getRouteById(v.routeId);
+            return route ? [{ route, motivo: 'cumbre' as const }] : [];
+        });
+    } else if (u) {
+        result = ROUTES.filter((r) =>
+            r.coords.some(([lat, lng]) => kmBetween(lat, lng, u.lat, u.lng) <= CERCA_KM),
+        )
+            .sort((a, b) => (a.date ?? '').localeCompare(b.date ?? ''))
+            .map((route) => ({ route, motivo: 'cerca' as const }));
+    }
+    hechasCache.set(id, result);
+    return result;
+};
