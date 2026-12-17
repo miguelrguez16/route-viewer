@@ -122,3 +122,284 @@
         text-transform: capitalize;
     }
 }
+
+/* Filters: type chips (several can be on), hide the outings already done. */
+.rutas-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 12px;
+}
+
+.rutas-tipos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+}
+
+.rutas-tipos button,
+.rutas-limpiar {
+    padding: 3px 10px;
+    font: inherit;
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.rutas-tipos button {
+    text-transform: capitalize;
+}
+
+.rutas-tipos button.active {
+    color: #ffffff;
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.rutas-ocultar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.rutas-ocultar input {
+    padding: 0;
+}
+
+.rutas-limpiar {
+    border-style: dashed;
+}
+
+.rutas-empty {
+    padding: 24px 0;
+    color: var(--text-secondary);
+}
+
+/* Export to a calendar: the whole list, and each outing. */
+.rutas-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.rutas-export {
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.rutas-export:hover:not(:disabled) {
+    border-color: var(--primary-color);
+}
+
+.rutas-export:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.rutas-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 2px;
+    font-size: 12px;
+}
+
+.rutas-actions button {
+    padding: 0;
+    font: inherit;
+    color: var(--primary-color);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.rutas-actions a:hover,
+.rutas-actions button:hover {
+    text-decoration: underline;
+}
+
+/* List / month grid switch */
+.rutas-vista {
+    margin-bottom: 0;
+    min-width: 160px;
+}
+
+/* Month grid: Monday first, weekends shaded, both groups on a day outlined. */
+.rutas-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.rutas-grid-head {
+    padding: 4px 0;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.rutas-grid-day {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 64px;
+    min-width: 0;
+    padding: 3px;
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.rutas-grid-day:nth-child(7n) {
+    border-right: none;
+}
+
+.rutas-grid-day.weekend {
+    background: var(--bg-secondary);
+}
+
+.rutas-grid-day.empty {
+    background: transparent;
+}
+
+.rutas-grid-day.today .rutas-grid-num {
+    color: #ffffff;
+    background: var(--primary-color);
+    border-radius: 8px;
+}
+
+.rutas-grid-day.choque {
+    box-shadow: inset 0 0 0 2px var(--warning-color);
+}
+
+.rutas-grid-num {
+    align-self: flex-start;
+    padding: 0 4px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.rutas-grid-salida {
+    display: block;
+    width: 100%;
+    padding: 2px 4px;
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.25;
+    text-align: left;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rutas-grid-salida.montera {
+    background: #2563eb;
+}
+
+.rutas-grid-salida.alba {
+    background: #ea580c;
+}
+
+.rutas-grid-salida.selected {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 1px;
+}
+
+.rutas-grid-salida.next {
+    font-weight: 700;
+}
+
+/* Phones: the outings shrink to coloured bars, their name in the title. */
+@media (max-width: 768px) {
+    .rutas-grid-day {
+        min-height: 48px;
+    }
+
+    .rutas-grid-salida {
+        height: 8px;
+        padding: 0;
+        font-size: 0;
+    }
+}
+
+.rutas-grid-detail {
+    margin-top: 8px;
+    padding: 8px 10px;
+    font-size: 14px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+/* Outing already done with one of my routes; opens it on the map. */
+.rutas-done {
+    font: inherit;
+    font-size: 11px;
+    color: var(--success-color);
+    background: none;
+    border-color: var(--success-color);
+    cursor: pointer;
+}
+
+.rutas-done:hover {
+    color: #ffffff;
+    background: var(--success-color);
+}
+
+.rutas-done.hecha {
+    color: #ffffff;
+    background: var(--success-color);
+    cursor: default;
+}
+
+/* Done / partly done / new, from my tracks against the outing's points. */
+.rutas-done.parcial {
+    color: var(--warning-color);
+    border-color: var(--warning-color);
+}
+
+.rutas-done.parcial:hover {
+    color: #1a1a1a;
+    background: var(--warning-color);
+}
+
+.rutas-estado.nueva {
+    color: var(--text-secondary);
+}
+
+.rutas-itinerario {
+    margin-top: 2px;
+}
+
+.rutas-sendero {
+    color: var(--primary-color);
+}
+
+.rutas-dudoso {
+    color: var(--warning-color);
+}

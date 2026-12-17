@@ -1,7 +1,8 @@
 import data from './rutas2027.json';
-import { PEAKS, isVisited } from './peaks';
+import { PEAKS, isVisited, type Peak } from './peaks';
 import { createSearch } from './search';
 import { UBICACIONES, type Region } from './rutas2027Ubicaciones';
+import { getRouteById, type Route } from './routes';
 
 // 2027 outings of two hiking groups, taken from their printed programmes
 // (see data/rutas2027.json "fuentes").
@@ -24,6 +25,8 @@ export interface Salida {
     notas: string[];
     // False when the programme was hard to read and the text is a best guess.
     legible: boolean;
+    // Marked by hand: I have already done this route.
+    hecha?: boolean;
 }
 
 export interface Fuente {
@@ -100,3 +103,31 @@ const salidaSearch = createSearch(SALIDAS, (s) =>
 // in date order with the backup ones last.
 export const searchSalidas = (query: string, limit = 12): Salida[] =>
     salidaSearch(query, (a, b) => (a.fecha ?? '9999').localeCompare(b.fecha ?? '9999'), limit);
+
+export const TIPOS = ['circular', 'travesía', 'ascensión', 'costera'] as const;
+
+// The outing's summit, when I have already reached it, with my routes that
+// reach it (oldest first). That says the summit is done, not the outing: the
+// 2027 route may go up another way (Pico Pienzu from the Fitu down to
+// Carrandi). Only outings placed on a summit have one: for those placed on
+// their starting village, a route passing nearby says nothing about the
+// outing (a route from Tarna is not the climb to the Abedular).
+export interface CumbrePisada {
+    peak: Peak;
+    routes: Route[];
+}
+
+const pisadaCache = new Map<string, CumbrePisada | null>();
+
+export const cumbrePisada = (id: string): CumbrePisada | null => {
+    if (pisadaCache.has(id)) return pisadaCache.get(id)!;
+    const u = UBICACIONES[id];
+    const peak = u && 'peakId' in u ? PEAKS.find((p) => p.id === u.peakId) : undefined;
+    const routes = (peak?.visits ?? []).flatMap((v) => {
+        const route = getRouteById(v.routeId);
+        return route ? [route] : [];
+    });
+    const result = peak && routes.length ? { peak, routes } : null;
+    pisadaCache.set(id, result);
+    return result;
+};
