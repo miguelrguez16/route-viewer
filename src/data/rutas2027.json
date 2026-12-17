@@ -295,20 +295,6 @@
             "legible": true
         },
         {
-            "id": "alba-2027-21",
-            "grupo": "El Alba",
-            "fecha": "2027-05-30",
-            "fecha_fin": null,
-            "dia_semana": "domingo",
-            "zona": null,
-            "ruta": "Viaje grupo (Camino Primitivo - 3 etapas)",
-            "tipo": [],
-            "hora_salida": null,
-            "reserva": false,
-            "notas": [],
-            "legible": true
-        },
-        {
             "id": "alba-2027-22",
             "grupo": "El Alba",
             "fecha": "2027-06-06",
@@ -365,20 +351,6 @@
             "legible": true
         },
         {
-            "id": "alba-2027-26",
-            "grupo": "El Alba",
-            "fecha": "2027-07-03",
-            "fecha_fin": null,
-            "dia_semana": "sábado",
-            "zona": null,
-            "ruta": "Arrozada",
-            "tipo": [],
-            "hora_salida": null,
-            "reserva": false,
-            "notas": ["sábado"],
-            "legible": true
-        },
-        {
             "id": "alba-2027-27",
             "grupo": "El Alba",
             "fecha": "2027-09-05",
@@ -400,20 +372,6 @@
             "dia_semana": "domingo",
             "zona": "León",
             "ruta": "Isoba - San Justo - Lillo",
-            "tipo": [],
-            "hora_salida": null,
-            "reserva": false,
-            "notas": [],
-            "legible": true
-        },
-        {
-            "id": "alba-2027-29",
-            "grupo": "El Alba",
-            "fecha": "2027-09-19",
-            "fecha_fin": null,
-            "dia_semana": "domingo",
-            "zona": null,
-            "ruta": "Viaje grupo",
             "tipo": [],
             "hora_salida": null,
             "reserva": false,
@@ -516,7 +474,8 @@
             "hora_salida": null,
             "reserva": false,
             "notas": [],
-            "legible": true
+            "legible": true,
+            "hecha": true
         },
         {
             "id": "alba-2027-37",

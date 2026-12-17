@@ -403,7 +403,7 @@ const SalidaRow = ({ salida: s, proxima, selected, onSelect, pasada }: SalidaRow
                 <span className={`rutas-dot ${grupoClass(s.grupo)}`} title={s.grupo} />
                 <span className="peak-name">{s.ruta}</span>
                 {proxima && <span className="peak-badge">próxima</span>}
-                <YaHecha salidaId={s.id} />
+                <YaHecha salida={s} />
                 <span className="peak-shared">
                     {s.grupo}
                     {s.notas.length > 0 && ` · ${s.notas.join(' · ')}`}
@@ -501,6 +501,7 @@ const MonthGrid = ({ month, salidas, hoy, proximaId, selectedId, onSelect }: Mon
                                     onClick={() => onSelect(s)}
                                     title={`${s.ruta} · ${s.grupo}${s.hora_salida ? ` · ${s.hora_salida}` : ''}`}
                                 >
+                                    {s.hecha && '✓ '}
                                     {s.ruta}
                                 </button>
                             ))}
@@ -512,7 +513,7 @@ const MonthGrid = ({ month, salidas, hoy, proximaId, selectedId, onSelect }: Mon
                 <div className="rutas-grid-detail">
                     <i className={`rutas-dot ${grupoClass(selected.grupo)}`} />
                     <strong>{formatFecha(selected)}</strong> · {selected.ruta}
-                    <YaHecha salidaId={selected.id} />
+                    <YaHecha salida={selected} />
                     <span className="peak-shared">
                         {selected.grupo}
                         {(selected.zona ?? puntoDe(selected.id)?.lugar) &&
@@ -526,12 +527,21 @@ const MonthGrid = ({ month, salidas, hoy, proximaId, selectedId, onSelect }: Mon
     );
 };
 
-// The outing's summit is already reached by one of my routes (not the
-// outing itself, which may take another way up). Opens that route on the
+// "Ya la hice" when the outing is marked as done in the data; otherwise
+// "cumbre pisada" when its summit is already reached by one of my routes
+// (not the outing itself, which may take another way up). Opens that route on the
 // map; the newest one when there are several.
-const YaHecha = ({ salidaId }: { salidaId: string }) => {
+const YaHecha = ({ salida }: { salida: Salida }) => {
     const { setSelectedRouteId, setSelectedYear, setRouteNameFilter } = useFilter();
-    const pisada = cumbrePisada(salidaId);
+    const pisada = cumbrePisada(salida.id);
+    // Marked by hand in rutas2027.json ("hecha": true): the whole route is done.
+    if (salida.hecha) {
+        return (
+            <span className="peak-badge rutas-done hecha" title="Ya hiciste esta ruta">
+                ✓ Ya la hice
+            </span>
+        );
+    }
     if (!pisada) return null;
     const route = pisada.routes[pisada.routes.length - 1];
     const title =

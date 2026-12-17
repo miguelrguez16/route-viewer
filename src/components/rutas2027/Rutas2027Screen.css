@@ -370,3 +370,9 @@
     color: #ffffff;
     background: var(--success-color);
 }
+
+.rutas-done.hecha {
+    color: #ffffff;
+    background: var(--success-color);
+    cursor: default;
+}

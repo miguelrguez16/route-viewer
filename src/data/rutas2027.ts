@@ -25,6 +25,8 @@ export interface Salida {
     notas: string[];
     // False when the programme was hard to read and the text is a best guess.
     legible: boolean;
+    // Marked by hand: I have already done this route.
+    hecha?: boolean;
 }
 
 export interface Fuente {
