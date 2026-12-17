@@ -19,6 +19,9 @@ import {
     type Peak,
 } from '../../data/peaks';
 import { getRouteById } from '../../data/routes';
+import { SALIDAS_POR_CUMBRE, isPrevista } from '../../data/cumbres';
+import { MESES, dayOf, monthOf } from '../../data/rutas2027';
+import { ProgressChart, Suggestions } from './CumbresStats';
 import { AppLink, navigate } from '../../hook/useAppPath';
 import './CordalesScreen.css';
 
@@ -33,11 +36,39 @@ const formatDate = (iso: string | null) =>
 
 const percent = (done: number, total: number) => (total ? Math.round((done / total) * 100) : 0);
 
-const Progress = ({ done, total }: { done: number; total: number }) => (
-    <span className="cordal-progress" aria-label={`${done} de ${total}`}>
+// Summits reached, and after them (lighter) the ones a 2027 outing will add.
+const Progress = ({
+    done,
+    total,
+    planned = 0,
+}: {
+    done: number;
+    total: number;
+    planned?: number;
+}) => (
+    <span
+        className="cordal-progress"
+        aria-label={`${done} de ${total}${planned ? `, ${planned} más previstas en 2027` : ''}`}
+    >
         <span className="cordal-progress-bar" style={{ width: `${percent(done, total)}%` }} />
+        {planned > 0 && (
+            <span
+                className="cordal-progress-bar planned"
+                style={{ width: `${percent(planned, total)}%` }}
+            />
+        )}
     </span>
 );
+
+const countPrevistas = (peaks: Peak[]) => peaks.filter(isPrevista).length;
+
+type VistaGeneral = 'mapa' | 'progreso' | 'sugerencias';
+
+const VISTAS: { id: VistaGeneral; label: string }[] = [
+    { id: 'mapa', label: 'Mapa' },
+    { id: 'progreso', label: 'Progreso' },
+    { id: 'sugerencias', label: 'Próxima cumbre' },
+];
 
 // The same screen lists the summits by cordal (/cordales) or by park (/parques).
 const GROUPINGS: { id: GroupBy; label: string; path: string; title: string; noun: string }[] = [
@@ -74,6 +105,7 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
     // Phones: the list of groups folds behind a button, so the top of the
     // screen is not a scrolling list stacked on the map.
     const [listOpen, setListOpen] = useState(false);
+    const [vistaGeneral, setVistaGeneral] = useState<VistaGeneral>('mapa');
     const closeList = () => setListOpen(false);
     const mapWrapRef = useRef<HTMLDivElement>(null);
     const searchResults = useMemo(() => searchPeaks(query), [query]);
@@ -279,11 +311,20 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
                                                                 {c.name}
                                                             </span>
                                                             <span className="cordal-item-count">
+                                                                {countPrevistas(c.peaks) > 0 && (
+                                                                    <span
+                                                                        className="cordal-item-planned"
+                                                                        title="Cumbres pendientes con salida programada en 2027"
+                                                                    >
+                                                                        +{countPrevistas(c.peaks)}
+                                                                    </span>
+                                                                )}
                                                                 {c.visited}/{c.peaks.length}
                                                             </span>
                                                             <Progress
                                                                 done={c.visited}
                                                                 total={c.peaks.length}
+                                                                planned={countPrevistas(c.peaks)}
                                                             />
                                                         </AppLink>
                                                     </li>
@@ -312,6 +353,12 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
                                     {cordal.visited}/{cordal.peaks.length}
                                 </strong>
                                 <span>{percent(cordal.visited, cordal.peaks.length)} %</span>
+                                {countPrevistas(cordal.peaks) > 0 && (
+                                    <span className="cordal-detail-planned">
+                                        {cordal.visited + countPrevistas(cordal.peaks)}/
+                                        {cordal.peaks.length} con las salidas de 2027
+                                    </span>
+                                )}
                             </div>
                         </div>
 
@@ -381,23 +428,63 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
                                     {visitedCount}/{peaks.length}
                                 </strong>
                                 <span>{percent(visitedCount, peaks.length)} %</span>
+                                {countPrevistas(peaks) > 0 && (
+                                    <span className="cordal-detail-planned">
+                                        +{countPrevistas(peaks)} previstas en 2027
+                                    </span>
+                                )}
                             </div>
                         </div>
-                        <div className="cordal-map-wrap" ref={mapWrapRef}>
-                            <OverviewMap peaks={peaks} groupOf={groupOf} onSelectPeak={openPeak} />
-                            <div className="cordal-map-legend">
-                                <span>
-                                    <i className="dot big" /> Pisada
-                                </span>
-                                <span>
-                                    <i className="dot small" /> Pendiente
-                                </span>
-                                <span>
-                                    <i className="dot small other" /> Sin{' '}
-                                    {groupBy === 'cordal' ? 'cordal' : 'parque'}
-                                </span>
-                            </div>
+                        <div className="cordales-challenges stats-tabs" role="tablist">
+                            {VISTAS.map((v) => (
+                                <button
+                                    key={v.id}
+                                    role="tab"
+                                    aria-selected={vistaGeneral === v.id}
+                                    className={vistaGeneral === v.id ? 'active' : ''}
+                                    onClick={() => setVistaGeneral(v.id)}
+                                >
+                                    {v.label}
+                                </button>
+                            ))}
                         </div>
+                        {vistaGeneral === 'progreso' && (
+                            <div className="stats-panel">
+                                <ProgressChart peaks={peaks} />
+                            </div>
+                        )}
+                        {vistaGeneral === 'sugerencias' && (
+                            <div className="stats-panel">
+                                <Suggestions
+                                    peaks={peaks}
+                                    hrefOf={(peak) =>
+                                        `${grouping.path}/${peakGroupId(peak, groupBy)}`
+                                    }
+                                    onPick={(peak) => setSelectedPeakId(peak.id)}
+                                />
+                            </div>
+                        )}
+                        {vistaGeneral === 'mapa' && (
+                            <div className="cordal-map-wrap" ref={mapWrapRef}>
+                                <OverviewMap
+                                    peaks={peaks}
+                                    groupOf={groupOf}
+                                    onSelectPeak={openPeak}
+                                />
+                                <div className="cordal-map-legend">
+                                    <span>
+                                        <i className="dot big" /> Pisada
+                                    </span>
+                                    <span>
+                                        <i className="dot small" /> Pendiente
+                                    </span>
+                                    <span>
+                                        <i className="dot small other" /> Sin{' '}
+                                        {groupBy === 'cordal' ? 'cordal' : 'parque'}
+                                    </span>
+                                </div>
+                            </div>
+                        )}
                     </main>
                 ) : (
                     <main className="cordal-detail empty">No hay cumbres en este reto.</main>
@@ -451,6 +538,18 @@ const PeakRow = ({ peak, selected, onSelect, onOpenRoute }: PeakRowProps) => {
                 ) : (
                     <span className="peak-pending">
                         Pendiente{peak.lat === null ? ' · sin ubicar' : ''}
+                        {SALIDAS_POR_CUMBRE.get(peak.id)?.map((s) => (
+                            <AppLink
+                                key={s.id}
+                                to="/rutas-2027"
+                                className="peak-planned"
+                                onClick={(e) => e.stopPropagation()}
+                                title={`Salida de 2027: ${s.ruta} · ${s.grupo}`}
+                            >
+                                📅 {dayOf(s.fecha!)} {MESES[monthOf(s.fecha!)].slice(0, 3)} 2027 ·{' '}
+                                {s.grupo}
+                            </AppLink>
+                        ))}
                     </span>
                 )}
             </td>
