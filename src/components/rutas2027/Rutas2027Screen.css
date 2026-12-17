@@ -233,3 +233,125 @@
 .rutas-actions button:hover {
     text-decoration: underline;
 }
+
+/* List / month grid switch */
+.rutas-vista {
+    margin-bottom: 0;
+    min-width: 160px;
+}
+
+/* Month grid: Monday first, weekends shaded, both groups on a day outlined. */
+.rutas-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.rutas-grid-head {
+    padding: 4px 0;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.rutas-grid-day {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 64px;
+    min-width: 0;
+    padding: 3px;
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.rutas-grid-day:nth-child(7n) {
+    border-right: none;
+}
+
+.rutas-grid-day.weekend {
+    background: var(--bg-secondary);
+}
+
+.rutas-grid-day.empty {
+    background: transparent;
+}
+
+.rutas-grid-day.today .rutas-grid-num {
+    color: #ffffff;
+    background: var(--primary-color);
+    border-radius: 8px;
+}
+
+.rutas-grid-day.choque {
+    box-shadow: inset 0 0 0 2px var(--warning-color);
+}
+
+.rutas-grid-num {
+    align-self: flex-start;
+    padding: 0 4px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.rutas-grid-salida {
+    display: block;
+    width: 100%;
+    padding: 2px 4px;
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.25;
+    text-align: left;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rutas-grid-salida.montera {
+    background: #2563eb;
+}
+
+.rutas-grid-salida.alba {
+    background: #ea580c;
+}
+
+.rutas-grid-salida.selected {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 1px;
+}
+
+.rutas-grid-salida.next {
+    font-weight: 700;
+}
+
+/* Phones: the outings shrink to coloured bars, their name in the title. */
+@media (max-width: 768px) {
+    .rutas-grid-day {
+        min-height: 48px;
+    }
+
+    .rutas-grid-salida {
+        height: 8px;
+        padding: 0;
+        font-size: 0;
+    }
+}
+
+.rutas-grid-detail {
+    margin-top: 8px;
+    padding: 8px 10px;
+    font-size: 14px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}

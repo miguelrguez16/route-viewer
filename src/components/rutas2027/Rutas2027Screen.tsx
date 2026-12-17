@@ -58,6 +58,7 @@ export const Rutas2027Screen = () => {
     const [tipos, setTipos] = useState<string[]>([]);
     const [ocultarPasadas, setOcultarPasadas] = useState(false);
     const [hoy] = useState(today);
+    const [vista, setVista] = useState<'lista' | 'mes'>('lista');
     const mapWrapRef = useRef<HTMLDivElement>(null);
     const searchResults = useMemo(() => searchSalidas(query), [query]);
 
@@ -109,6 +110,13 @@ export const Rutas2027Screen = () => {
     });
 
     const proxima = salidas.find((s) => s.fecha && (s.fecha_fin ?? s.fecha) >= hoy);
+
+    // An outing clicked in the month grid: select it and show it on the map.
+    const selectEnRejilla = (salida: Salida) => {
+        setSelectedId(salida.id);
+        const punto = puntoDe(salida.id);
+        if (punto) setFocus({ punto });
+    };
 
     const scrollTo = (month: number | null) =>
         document
@@ -261,6 +269,19 @@ export const Rutas2027Screen = () => {
                         </div>
                         <div className="cordal-detail-list">
                             <div className="rutas-toolbar">
+                                <div className="cordales-challenges rutas-vista" role="tablist">
+                                    {(['lista', 'mes'] as const).map((v) => (
+                                        <button
+                                            key={v}
+                                            role="tab"
+                                            aria-selected={vista === v}
+                                            className={vista === v ? 'active' : ''}
+                                            onClick={() => setVista(v)}
+                                        >
+                                            {v === 'lista' ? 'Lista' : 'Mes'}
+                                        </button>
+                                    ))}
+                                </div>
                                 <button
                                     type="button"
                                     className="rutas-export"
@@ -282,29 +303,40 @@ export const Rutas2027Screen = () => {
                                         className="rutas-month-block"
                                     >
                                         <h2>{name}</h2>
-                                        <table className="cordal-table rutas-table">
-                                            <thead>
-                                                <tr>
-                                                    <th className="num">Día</th>
-                                                    <th>Ruta</th>
-                                                    <th className="hide-sm">Lugar</th>
-                                                    <th className="hide-sm hide-md">Tipo</th>
-                                                    <th className="num">Salida</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                {inMonth.map((s) => (
-                                                    <SalidaRow
-                                                        key={s.id}
-                                                        salida={s}
-                                                        proxima={s.id === proxima?.id}
-                                                        selected={s.id === selectedId}
-                                                        onSelect={() => setSelectedId(s.id)}
-                                                        pasada={isPasada(s, hoy)}
-                                                    />
-                                                ))}
-                                            </tbody>
-                                        </table>
+                                        {vista === 'mes' && month !== null ? (
+                                            <MonthGrid
+                                                month={month}
+                                                salidas={inMonth}
+                                                hoy={hoy}
+                                                proximaId={proxima?.id ?? null}
+                                                selectedId={selectedId}
+                                                onSelect={selectEnRejilla}
+                                            />
+                                        ) : (
+                                            <table className="cordal-table rutas-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th className="num">Día</th>
+                                                        <th>Ruta</th>
+                                                        <th className="hide-sm">Lugar</th>
+                                                        <th className="hide-sm hide-md">Tipo</th>
+                                                        <th className="num">Salida</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {inMonth.map((s) => (
+                                                        <SalidaRow
+                                                            key={s.id}
+                                                            salida={s}
+                                                            proxima={s.id === proxima?.id}
+                                                            selected={s.id === selectedId}
+                                                            onSelect={() => setSelectedId(s.id)}
+                                                            pasada={isPasada(s, hoy)}
+                                                        />
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        )}
                                     </section>
                                 ) : null,
                             )}
@@ -413,3 +445,86 @@ const CalendarActions = ({ salida }: { salida: Salida }) => (
         </button>
     </span>
 );
+
+const WEEKDAYS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+
+interface MonthGridProps {
+    month: number;
+    salidas: Salida[];
+    hoy: string;
+    proximaId: string | null;
+    selectedId: string | null;
+    onSelect: (salida: Salida) => void;
+}
+
+// A month of 2027 as a Monday-first grid, with each outing on its days
+// (every day of a multi-day one). Both groups on the same day stand out.
+const MonthGrid = ({ month, salidas, hoy, proximaId, selectedId, onSelect }: MonthGridProps) => {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const year = Number((salidas[0]?.fecha ?? '2027').slice(0, 4));
+    const days = new Date(year, month + 1, 0).getDate();
+    // getDay: 0 is Sunday; the grid starts on Monday.
+    const offset = (new Date(year, month, 1).getDay() + 6) % 7;
+    const cells: (number | null)[] = [
+        ...Array.from({ length: offset }, () => null),
+        ...Array.from({ length: days }, (_, i) => i + 1),
+    ];
+    while (cells.length % 7) cells.push(null);
+
+    const selected = salidas.find((s) => s.id === selectedId);
+
+    return (
+        <>
+            <div className="rutas-grid" role="grid" aria-label={MESES[month]}>
+                {WEEKDAYS.map((d) => (
+                    <div key={d} className="rutas-grid-head" role="columnheader">
+                        {d}
+                    </div>
+                ))}
+                {cells.map((day, i) => {
+                    if (day === null) return <div key={`e${i}`} className="rutas-grid-day empty" />;
+                    const iso = `${year}-${pad(month + 1)}-${pad(day)}`;
+                    const enDia = salidas.filter(
+                        (s) => s.fecha && s.fecha <= iso && (s.fecha_fin ?? s.fecha) >= iso,
+                    );
+                    const choque = new Set(enDia.map((s) => s.grupo)).size > 1;
+                    const weekend = i % 7 >= 5;
+                    return (
+                        <div
+                            key={iso}
+                            role="gridcell"
+                            className={`rutas-grid-day${weekend ? ' weekend' : ''}${iso === hoy ? ' today' : ''}${iso < hoy ? ' rutas-past' : ''}${choque ? ' choque' : ''}`}
+                            title={choque ? 'Salen los dos grupos este día' : undefined}
+                        >
+                            <span className="rutas-grid-num">{day}</span>
+                            {enDia.map((s) => (
+                                <button
+                                    key={s.id}
+                                    type="button"
+                                    className={`rutas-grid-salida ${grupoClass(s.grupo)}${s.id === selectedId ? ' selected' : ''}${s.id === proximaId ? ' next' : ''}`}
+                                    onClick={() => onSelect(s)}
+                                    title={`${s.ruta} · ${s.grupo}${s.hora_salida ? ` · ${s.hora_salida}` : ''}`}
+                                >
+                                    {s.ruta}
+                                </button>
+                            ))}
+                        </div>
+                    );
+                })}
+            </div>
+            {selected && (
+                <div className="rutas-grid-detail">
+                    <i className={`rutas-dot ${grupoClass(selected.grupo)}`} />
+                    <strong>{formatFecha(selected)}</strong> · {selected.ruta}
+                    <span className="peak-shared">
+                        {selected.grupo}
+                        {(selected.zona ?? puntoDe(selected.id)?.lugar) &&
+                            ` · ${selected.zona ?? puntoDe(selected.id)?.lugar}`}
+                        {selected.hora_salida && ` · salida ${selected.hora_salida}`}
+                    </span>
+                    <CalendarActions salida={selected} />
+                </div>
+            )}
+        </>
+    );
+};
