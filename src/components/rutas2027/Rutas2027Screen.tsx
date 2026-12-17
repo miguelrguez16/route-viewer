@@ -16,6 +16,7 @@ import {
     type Salida,
 } from '../../data/rutas2027';
 import { AppLink } from '../../hook/useAppPath';
+import { downloadIcs, googleCalendarUrl } from '../../data/calendarExport';
 import '../cordales/CordalesScreen.css';
 import './Rutas2027Screen.css';
 
@@ -71,6 +72,9 @@ export const Rutas2027Screen = () => {
         [filtro, tipos, ocultarPasadas, hoy],
     );
     const pasadas = SALIDAS.filter((s) => isPasada(s, hoy)).length;
+
+    // The outings shown that have a date: the ones a calendar can take.
+    const conFecha = salidas.filter((s) => s.fecha);
 
     const toggleTipo = (tipo: string) =>
         setTipos((prev) =>
@@ -256,6 +260,17 @@ export const Rutas2027Screen = () => {
                             </div>
                         </div>
                         <div className="cordal-detail-list">
+                            <div className="rutas-toolbar">
+                                <button
+                                    type="button"
+                                    className="rutas-export"
+                                    disabled={conFecha.length === 0}
+                                    onClick={() => downloadIcs(conFecha, 'salidas-2027.ics')}
+                                    title="Descarga un archivo .ics con las salidas que ves, para importarlo en Google Calendar, Outlook o el calendario del móvil"
+                                >
+                                    ⬇ Exportar {conFecha.length} al calendario (.ics)
+                                </button>
+                            </div>
                             {salidas.length === 0 && (
                                 <p className="rutas-empty">Ninguna salida con estos filtros.</p>
                             )}
@@ -366,6 +381,7 @@ const SalidaRow = ({ salida: s, proxima, selected, onSelect, pasada }: SalidaRow
                     {s.notas.length > 0 && ` · ${s.notas.join(' · ')}`}
                     {!s.legible && ' · lectura dudosa'}
                 </span>
+                {s.fecha && <CalendarActions salida={s} />}
             </td>
             <td className="hide-sm">
                 {s.zona ?? punto?.lugar ?? '—'}
@@ -376,3 +392,24 @@ const SalidaRow = ({ salida: s, proxima, selected, onSelect, pasada }: SalidaRow
         </tr>
     );
 };
+
+// "Add to calendar" links of one outing. Clicks do not select the row.
+const CalendarActions = ({ salida }: { salida: Salida }) => (
+    <span className="rutas-actions" onClick={(e) => e.stopPropagation()}>
+        <a
+            href={googleCalendarUrl(salida) ?? undefined}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Abrir en Google Calendar con la salida rellena"
+        >
+            + Google Calendar
+        </a>
+        <button
+            type="button"
+            title="Descargar esta salida como .ics"
+            onClick={() => downloadIcs([salida], `${salida.id}.ics`)}
+        >
+            .ics
+        </button>
+    </span>
+);

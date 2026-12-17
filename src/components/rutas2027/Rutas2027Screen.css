@@ -182,3 +182,54 @@
     padding: 24px 0;
     color: var(--text-secondary);
 }
+
+/* Export to a calendar: the whole list, and each outing. */
+.rutas-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.rutas-export {
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.rutas-export:hover:not(:disabled) {
+    border-color: var(--primary-color);
+}
+
+.rutas-export:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.rutas-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 2px;
+    font-size: 12px;
+}
+
+.rutas-actions button {
+    padding: 0;
+    font: inherit;
+    color: var(--primary-color);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.rutas-actions a:hover,
+.rutas-actions button:hover {
+    text-decoration: underline;
+}
