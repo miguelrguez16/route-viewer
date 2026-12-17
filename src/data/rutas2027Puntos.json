@@ -113,26 +113,53 @@
         ]
     },
     "alba-2027-05": {
+        "sendero": "PR-AS 119 Ruta del Forcón de los Ríos",
+        "nota": "Circular de 11,8 km desde la Casa de la Cultura de Santa Eulalia de Oscos (Turismo Asturias). Coincide en parte con el GR 109.",
         "puntos": [
             {
                 "tipo": "salida",
                 "nombre": "Santa Eulalia de Oscos",
-                "lat": 43.25868,
-                "lon": -7.02787,
-                "osm": "relation/343619",
-                "fuente": "OpenStreetMap: Santa Eulalia de Oscos, Asturias, 33799, España",
-                "confianza": "baja",
-                "aviso": "a 53 km del resto de puntos"
+                "lat": 43.25815,
+                "lon": -7.01769,
+                "osm": "way/452136474",
+                "fuente": "Turismo Asturias (PR-AS 119): sale junto a la Casa de la Cultura; OpenStreetMap: Casa de la Cultura, Santa Eulalia de Oscos · https://www.turismoasturias.es/es/senderismo/rutas/senderistas/ruta-del-forcon-de-los-rios",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Millarado",
+                "lat": 43.27363,
+                "lon": -7.0312,
+                "osm": "node/1138208572",
+                "fuente": "Turismo Asturias (PR-AS 119); OpenStreetMap: Millarado, Santa Eulalia de Oscos · https://www.turismoasturias.es/es/senderismo/rutas/senderistas/ruta-del-forcon-de-los-rios",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Forcón de los Ríos",
+                "lat": 43.27194,
+                "lon": -7.00861,
+                "osm": "way/99199757",
+                "fuente": "Turismo Asturias (PR-AS 119): confluencia de los ríos Villanueva y Barcia; OpenStreetMap: desembocadura del Arroyo de Villanueva en el Río Barcia · https://www.turismoasturias.es/es/senderismo/rutas/senderistas/ruta-del-forcon-de-los-rios",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Ferreirela de Riba",
+                "lat": 43.24854,
+                "lon": -7.01046,
+                "osm": "node/1134557518",
+                "fuente": "Turismo Asturias (PR-AS 119); OpenStreetMap: Ferreirela de Riba, Santa Eulalia de Oscos · https://www.turismoasturias.es/es/senderismo/rutas/senderistas/ruta-del-forcon-de-los-rios",
+                "confianza": "alta"
             },
             {
                 "tipo": "llegada",
-                "nombre": "Forcón de los Ríos",
-                "lat": 43.52664,
-                "lon": -6.48647,
-                "osm": "node/1242834104",
-                "fuente": "OpenStreetMap: Forcón, Barcia, Valdés, Asturias, 33787, España (buscado como «Forcón»)",
-                "confianza": "baja",
-                "aviso": "a 53 km del resto de puntos"
+                "nombre": "Santa Eulalia de Oscos",
+                "lat": 43.25815,
+                "lon": -7.01769,
+                "osm": "way/452136474",
+                "fuente": "Turismo Asturias (PR-AS 119): ruta circular · https://www.turismoasturias.es/es/senderismo/rutas/senderistas/ruta-del-forcon-de-los-rios",
+                "confianza": "alta"
             }
         ]
     },
@@ -286,24 +313,51 @@
     },
     "alba-2027-11": {
         "sendero": "Camino Primitivo",
+        "nota": "La 8.ª etapa oficial es A Fonsagrada – O Cádavo Baleira; el grupo la hace desde Barbeitos (final de la 7.ª, antes de A Fonsagrada) hasta Paradavella, por O Padrón y el Hospital de Montouto.",
         "puntos": [
             {
                 "tipo": "salida",
                 "nombre": "Barbeitos",
-                "lat": 43.14988,
-                "lon": -7.03333,
-                "osm": "node/1241777957",
-                "fuente": "OpenStreetMap: Barbeitos, Silvela, San Martín de Suarna, A Fonsagrada, Lugo, Galicia, 27118, España",
-                "confianza": "baja",
-                "aviso": "hay varios Barbeitos en Lugo; se tomó el más cercano a Paradavella"
+                "lat": 43.15361,
+                "lon": -7.01956,
+                "osm": "node/1585255034",
+                "fuente": "OpenStreetMap: Barbeitos, Fonfría, A Fonsagrada; en el trazado del Primitivo entre Fonfría y A Fonsagrada (Senditur, etapa 7)",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "A Fonsagrada",
+                "lat": 43.12831,
+                "lon": -7.04285,
+                "osm": "relation/10570386",
+                "fuente": "OpenStreetMap: A Fonsagrada (villa); https://vivecamino.com/etapas/a-fonsagrada-o-cadavo/",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "O Padrón",
+                "lat": 43.117,
+                "lon": -7.078,
+                "osm": "node/828411420",
+                "fuente": "OpenStreetMap: O Padrón, A Fonsagrada; https://vivecamino.com/etapas/a-fonsagrada-o-cadavo/",
+                "confianza": "alta"
+            },
+            {
+                "tipo": "intermedio",
+                "nombre": "Hospital de Montouto",
+                "lat": 43.09833,
+                "lon": -7.13205,
+                "osm": "node/828580154",
+                "fuente": "OpenStreetMap: Montouto, O Padrón, A Fonsagrada; https://vivecamino.com/etapas/a-fonsagrada-o-cadavo/",
+                "confianza": "alta"
             },
             {
                 "tipo": "llegada",
                 "nombre": "Paradavella",
-                "lat": 43.07561,
-                "lon": -7.1586,
-                "osm": "relation/12572968",
-                "fuente": "OpenStreetMap: Paradavella, A Fonsagrada, Lugo, Galicia, España",
+                "lat": 43.07777,
+                "lon": -7.17508,
+                "osm": "node/828414408",
+                "fuente": "OpenStreetMap: Paradavella (aldea), A Fonsagrada; https://vivecamino.com/etapas/a-fonsagrada-o-cadavo/",
                 "confianza": "alta"
             }
         ]
