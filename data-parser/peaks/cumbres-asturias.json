@@ -5820,8 +5820,8 @@
   "prom": 90,
   "cien": null,
   "shared": "León",
-  "lat": 43.09229,
-  "lng": -5.19788
+  "lat": 43.09981,
+  "lng": -5.18322
  },
  {
   "id": "pico-armada",
@@ -7906,8 +7906,8 @@
   "prom": 76,
   "cien": null,
   "shared": null,
-  "lat": 43.3053,
-  "lng": -4.93481
+  "lat": 43.26128,
+  "lng": -4.92988
  },
  {
   "id": "altos-de-la-bliella",
@@ -10286,8 +10286,8 @@
   "prom": 492,
   "cien": null,
   "shared": null,
-  "lat": 43.35651,
-  "lng": -4.9599
+  "lat": 43.36605,
+  "lng": -4.95653
  },
  {
   "id": "pico-canto-cobil",
@@ -10888,8 +10888,8 @@
   "prom": 127,
   "cien": null,
   "shared": null,
-  "lat": 43.37592,
-  "lng": -6.99689
+  "lat": 43.39006,
+  "lng": -7.11363
  },
  {
   "id": "pico-viesca-redonda",
