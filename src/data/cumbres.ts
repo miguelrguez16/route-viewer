@@ -127,19 +127,20 @@ export const progressSeries = (peaks: Peak[]): ProgressPoint[] => {
         else byDay.set(day, [peak]);
     }
     let total = 0;
-    let cien = 0;
+    // Book numbers reached: two summits share 29 and two share 88.
+    const cien = new Set<number>();
     let dosmiles = 0;
     return [...byDay]
         .sort((a, b) => a[0].localeCompare(b[0]))
         .map(([date, list]) => {
             total += list.length;
-            cien += list.filter((p) => p.cien !== null).length;
+            for (const p of list) if (p.cien !== null) cien.add(p.cien);
             dosmiles += list.filter((p) => p.alt >= 2000).length;
             return {
                 t: Date.parse(date),
                 date,
                 total,
-                cien,
+                cien: cien.size,
                 dosmiles,
                 nuevas: list.map((p) => p.name),
             };

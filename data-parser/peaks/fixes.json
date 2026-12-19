@@ -1,0 +1,51 @@
+{
+    "cien": [
+        {
+            "peak": "alto-prefustes-o-alto-mando",
+            "cien": null,
+            "why": "Wikipedia le pone el 39, que en el libro es la Morra de Lechugales."
+        },
+        {
+            "peak": "pena-de-caspiellu-o-alto-de-la-mirandiella",
+            "cien": null,
+            "why": "Wikipedia le pone el 71, que en el libro es solo la Peña Michu."
+        },
+        {
+            "peak": "pico-la-verde",
+            "cien": null,
+            "why": "Wikipedia le pone el 71, que en el libro es solo la Peña Michu."
+        },
+        {
+            "peak": "pena-crespa-o-los-tornos-de-pandemules",
+            "cien": 82,
+            "why": "El 82 del libro, «Los Tornos» (de Pandemules), que Wikipedia no numera."
+        },
+        {
+            "peak": "pico-cogollo-o-cogollu",
+            "cien": 97,
+            "why": "El 97 del libro, «Cogollu» (1224 m, Laviana y Sobrescobio), que Wikipedia no numera."
+        },
+        {
+            "peak": "la-llambria-o-alto-los-foyos",
+            "cien": 99,
+            "why": "El 99 del libro, «La Llambria» (sobre Taranes, Ponga), que Wikipedia no numera."
+        }
+    ],
+    "extra": [
+        {
+            "id": "alcornon-de-busmori",
+            "name": "Alcornón de Busmori",
+            "cordal": "Divisoria cantábrica (con León)",
+            "sector": "Divisoria cordillera Cantábrica",
+            "zone": "Occidente",
+            "concejo": "Degaña",
+            "alt": 1939,
+            "prom": null,
+            "cien": 80,
+            "shared": "León",
+            "lat": 42.90703,
+            "lng": -6.53713,
+            "why": "El 80 del libro. Wikipedia no la lista porque, según el IGN, la cima queda en León (Páramo del Sil). Punto: OpenStreetMap node/1250039904 «Cornón de Busmori»; altitud de rutasmontanaasturias.com."
+        }
+    ]
+}

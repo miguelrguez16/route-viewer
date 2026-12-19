@@ -43,14 +43,47 @@ The route id is the GPX file name, so keep file names stable.
 
 ## Summits and cordales
 
-`peaks/cumbres-asturias.json` lists 831 Asturian summits with their cordal, zone,
+`peaks/cumbres-asturias.json` lists 832 Asturian summits with their cordal, zone,
 concejo, altitude, prominence and number in _Las 100 montañas más guapas de Asturias_,
 from the Wikipedia [Anexo:Montañas de Asturias](https://es.wikipedia.org/wiki/Anexo:Monta%C3%B1as_de_Asturias)
 (CC BY-SA). Coordinates come from the IGN Nomenclátor Geográfico Básico (CC BY 4.0),
 which places the name label, sometimes a few hundred metres from the top. For 132
 summits the IGN had none, so they come from OpenStreetMap `natural=peak` nodes
 (© OpenStreetMap contributors, ODbL), matched by name, concejo and altitude;
-145 summits have none yet.
+145 summits have none yet. The cordal of each summit was assigned by hand.
+
+`peaks/fixes.json` holds what the Anexo gets wrong for this app: book numbers that the
+Anexo repeats or leaves out, and summits it does not list (Alcornón de Busmori, number
+80, whose top the IGN places in León). Each entry says why.
+
+`peaks/parques-asturias.geojson` has the outlines of the natural parks, from the
+OpenStreetMap relations named in each feature.
+
+### Refresh the catalogue
+
+These scripts need internet access. The first two only print what would change until
+you add `--write`.
+
+```sh
+npm run catalogue:wikipedia               # compare with the current Anexo
+npm run catalogue:wikipedia -- --write    # update the catalogue, then apply fixes.json
+npm run catalogue:osm                     # find unlocated summits in OpenStreetMap
+npm run catalogue:osm -- --write          # fill those matched by name and altitude
+npm run catalogue:parks                   # download the park outlines again
+npm run rutas2027:check                   # check the 2027 outings (add -- --osm to
+                                          # look up each place again in OpenStreetMap)
+```
+
+`catalogue:wikipedia` keeps each summit's id, cordal and coordinates and takes the rest
+from the Anexo. New summits come in without cordal or coordinates; give them a cordal
+by hand and run `catalogue:osm` for the coordinates. It also lists any book number that
+is missing or shared by two summits (29 and 88 are shared on purpose: the book counts
+both tops of Picos Albos and of Huerto del Diablo). After any of them, run `npm run
+format` from the root and `npm run parse`.
+
+The 2027 outings (`src/data/rutas2027*.ts`) were typed from the printed programmes,
+so there is nothing to download: `rutas2027:check` checks that dates, places and
+summits agree with each other and with the catalogue, and changes nothing.
 
 A route reaches a summit when its full track passes within 150 m of it, or within
 500 m at an altitude no more than 40 m from the summit's. To fix a wrong result, add
