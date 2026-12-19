@@ -81,9 +81,10 @@ is missing or shared by two summits (29 and 88 are shared on purpose: the book c
 both tops of Picos Albos and of Huerto del Diablo). After any of them, run `npm run
 format` from the root and `npm run parse`.
 
-The 2027 outings (`src/data/rutas2027*.ts`) were typed from the printed programmes,
-so there is nothing to download: `rutas2027:check` checks that dates, places and
-summits agree with each other and with the catalogue, and changes nothing.
+The 2027 outings (`src/data/rutas2027.json`, `rutas2027Puntos.json` and
+`rutas2027Ubicaciones.ts`) were typed from the printed programmes, so there is nothing
+to download: `rutas2027:check` checks that dates, places and summits agree with each
+other and with the catalogue, and changes nothing.
 
 A route reaches a summit when its full track passes within 150 m of it, or within
 500 m at an altitude no more than 40 m from the summit's. To fix a wrong result, add

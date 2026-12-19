@@ -126,7 +126,7 @@
             "detail": "Build and deploy to GitHub Pages",
             "type": "shell",
             "command": "npm",
-            "args": ["run", "predeploy", "&&", "npm", "run", "deploy"],
+            "args": ["run", "deploy"],
             "group": "none",
             "problemMatcher": [],
             "presentation": {
