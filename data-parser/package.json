@@ -8,7 +8,11 @@
     "type": "module",
     "scripts": {
         "parse": "node main.ts",
-        "typecheck": "tsc --noEmit"
+        "typecheck": "tsc --noEmit",
+        "catalogue:wikipedia": "node catalogue/sync-wikipedia.ts",
+        "catalogue:osm": "node catalogue/locate-osm.ts",
+        "catalogue:parks": "node catalogue/parks.ts",
+        "rutas2027:check": "node catalogue/check-rutas2027.ts"
     },
     "dependencies": {
         "@tmcw/togeojson": "^7.1.4",

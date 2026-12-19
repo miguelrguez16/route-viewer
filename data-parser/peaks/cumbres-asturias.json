@@ -623,7 +623,7 @@
   "zone": "Centro",
   "concejo": "Lena",
   "alt": 2304,
-  "prom": 152530,
+  "prom": 15,
   "cien": null,
   "shared": "León",
   "lat": 43.02771,
@@ -2625,7 +2625,7 @@
   "zone": "Occidente",
   "concejo": "Cangas del Narcea",
   "alt": 1908,
-  "prom": 20734,
+  "prom": 207,
   "cien": null,
   "shared": null,
   "lat": null,
@@ -3536,7 +3536,7 @@
   "concejo": "Somiedo",
   "alt": 1853,
   "prom": 59,
-  "cien": 39,
+  "cien": null,
   "shared": "León",
   "lat": 43.02649,
   "lng": -6.26977
@@ -4866,7 +4866,7 @@
   "concejo": "Caso Ponga",
   "alt": 1753,
   "prom": 201,
-  "cien": null,
+  "cien": 99,
   "shared": null,
   "lat": 43.21277,
   "lng": -5.25062
@@ -6882,7 +6882,7 @@
   "concejo": "Somiedo Teverga",
   "alt": 1588,
   "prom": 196,
-  "cien": 71,
+  "cien": null,
   "shared": null,
   "lat": 43.1521,
   "lng": -6.20148
@@ -7190,7 +7190,7 @@
   "concejo": "Caso Ponga",
   "alt": 1558,
   "prom": 151,
-  "cien": null,
+  "cien": 82,
   "shared": null,
   "lat": 43.22639,
   "lng": -5.29015
@@ -7722,7 +7722,7 @@
   "concejo": "Somiedo Teverga",
   "alt": 1517,
   "prom": 59,
-  "cien": 71,
+  "cien": null,
   "shared": null,
   "lat": 43.1593,
   "lng": -6.20538
@@ -8968,7 +8968,7 @@
   "concejo": "Laviana Sobrescobio",
   "alt": 1225,
   "prom": 188,
-  "cien": null,
+  "cien": 97,
   "shared": null,
   "lat": 43.18707,
   "lng": -5.50348
@@ -9352,14 +9352,14 @@
   "lng": -5.24211
  },
  {
-  "id": "sierra-de-longalendo",
-  "name": "Sierra de Longalendo",
+  "id": "cuetu-ventosu",
+  "name": "Cuetu Ventosu",
   "cordal": null,
-  "sector": "Aller Mieres",
+  "sector": "Sierra de Longalendo",
   "zone": "Centro",
-  "concejo": "1148",
-  "alt": 131,
-  "prom": null,
+  "concejo": "Aller Mieres",
+  "alt": 1148,
+  "prom": 131,
   "cien": null,
   "shared": null,
   "lat": null,
@@ -11632,5 +11632,19 @@
   "shared": null,
   "lat": 42.96368,
   "lng": -6.80951
+ },
+ {
+  "id": "alcornon-de-busmori",
+  "name": "Alcornón de Busmori",
+  "cordal": "Divisoria cantábrica (con León)",
+  "sector": "Divisoria cordillera Cantábrica",
+  "zone": "Occidente",
+  "concejo": "Degaña",
+  "alt": 1939,
+  "prom": null,
+  "cien": 80,
+  "shared": "León",
+  "lat": 42.90703,
+  "lng": -6.53713
  }
 ]
