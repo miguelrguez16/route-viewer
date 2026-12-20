@@ -3,6 +3,7 @@ import './Legend.css';
 import { ALTITUDE_SCALE_MAX, altitudeGradientCss, getColorByYear } from '../routes/routeStyle';
 import { useFilter } from '../../context/FilterContext';
 import { ROUTE_YEARS } from '../../data/routes';
+import { Icon } from '../icons/Icon';
 
 interface LegendProps {
     maxAltitude?: number;
@@ -82,7 +83,9 @@ export const Legend: React.FC<LegendProps> = ({ maxAltitude = ALTITUDE_SCALE_MAX
                             <span>Ruta resaltada o seleccionada</span>
                         </div>
                         <div className="legend-item">
-                            <div className="marker-sample">📍</div>
+                            <div className="marker-sample">
+                                <Icon name="pin" />
+                            </div>
                             <span>Inicio / punto más alto</span>
                         </div>
                     </div>

@@ -14,7 +14,7 @@ interface ListSearchProps<T> {
     placeholder: string;
     label: string;
     // Shown when nothing matches.
-    empty: { icon: string; title: (query: string) => string; hint: string };
+    empty: { icon: ReactNode; title: (query: string) => string; hint: string };
 }
 
 // Search box with its results as a list right under it: arrows to move, Enter

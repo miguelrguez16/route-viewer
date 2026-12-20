@@ -4,6 +4,7 @@ import { useDebounce } from '../../hook/useDebounce';
 import { useVisibleRoutes } from '../../hook/useVisibleRoutes';
 import { ROUTES } from '../../data/routes';
 import './Filter.css';
+import { Icon } from '../icons/Icon';
 
 // Search box over the map: filters routes by name or description,
 // ignoring case and accents.
@@ -26,7 +27,7 @@ const Filter = () => {
     return (
         <div className="search-box" role="search">
             <span className="search-icon" aria-hidden="true">
-                🔍
+                <Icon name="search" />
             </span>
             <input
                 type="search"

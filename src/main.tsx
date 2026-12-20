@@ -6,7 +6,7 @@ import './index.css';
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
-        <div style={{ height: '100vh' }}>
+        <div style={{ height: '100dvh' }}>
             <FilterProvider>
                 <App />
             </FilterProvider>

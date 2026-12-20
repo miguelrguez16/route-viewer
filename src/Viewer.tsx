@@ -1,6 +1,5 @@
 import { Routes } from './components/routes/Routes';
 import { Legend } from './components/legend/Legend';
-import { ThemeToggle } from './components/theme/ThemeToggle';
 import { RouteInfo } from './components/routes/RouteInfo';
 import { LayerSelector } from './components/map/LayerSelector';
 import { LocationControl } from './components/map/LocationControl';
@@ -11,7 +10,6 @@ import Filter from './components/filter/Filter';
 import { useFilter } from './context/FilterContext';
 import { useVisibleRoutes } from './hook/useVisibleRoutes';
 import './leaflet.css';
-import { AppLink } from './hook/useAppPath';
 import './Viewer.css';
 import { MapContainer, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
@@ -48,7 +46,7 @@ export const Viewer = () => {
                 bounds={ALL_ROUTES_BOUNDS}
                 boundsOptions={OPEN_BOUNDS_OPTIONS}
                 scrollWheelZoom={true}
-                style={{ height: '100vh', width: '100%' }}
+                style={{ height: '100%', width: '100%' }}
                 className="route-map"
                 zoomControl={true}
             >
@@ -74,27 +72,6 @@ export const Viewer = () => {
             {/* Legend */}
             <div className="legend-container">
                 <Legend />
-            </div>
-
-            {/* Theme Toggle and links to the cordales and 2027 outings screens */}
-            <div className="theme-toggle-container">
-                <ThemeToggle />
-                <AppLink
-                    className="cordales-link"
-                    to="/cordales"
-                    title="Cumbres por cordales"
-                    aria-label="Ver cumbres por cordales"
-                >
-                    ⛰️
-                </AppLink>
-                <AppLink
-                    className="cordales-link"
-                    to="/rutas-2027"
-                    title="Salidas 2027"
-                    aria-label="Ver salidas de 2027"
-                >
-                    📅
-                </AppLink>
             </div>
 
             {/* Search box */}

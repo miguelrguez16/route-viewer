@@ -1,6 +1,7 @@
 import React from 'react';
 import { useFilter } from '../../context/FilterContext';
 import './ThemeToggle.css';
+import { Icon } from '../icons/Icon';
 
 export const ThemeToggle: React.FC = () => {
     const { theme, setTheme } = useFilter();
@@ -13,9 +14,9 @@ export const ThemeToggle: React.FC = () => {
             aria-label="Cambiar tema"
         >
             {theme === 'light' ? (
-                <span className="theme-icon">🌙</span>
+                <Icon name="moon" className="theme-icon" />
             ) : (
-                <span className="theme-icon">☀️</span>
+                <Icon name="sun" className="theme-icon" />
             )}
         </button>
     );

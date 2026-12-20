@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
 import { Rutas2027Map, type SalidaEnMapa, type SalidaFocus } from './Rutas2027Map';
-import { ThemeToggle } from '../theme/ThemeToggle';
 import { ListSearch } from '../search/ListSearch';
 import {
     FUENTES,
@@ -15,13 +14,14 @@ import {
     type Grupo,
     type Salida,
 } from '../../data/rutas2027';
-import { AppLink, navigate } from '../../hook/useAppPath';
+import { navigate } from '../../hook/useAppPath';
 import { useFilter } from '../../context/FilterContext';
 import { formatDate } from '../../data/routes';
 import { downloadIcs, googleCalendarUrl } from '../../data/calendarExport';
 import { CERCA_M, estadoDe, puntosDe } from '../../data/rutas2027Puntos';
 import '../cordales/CordalesScreen.css';
 import './Rutas2027Screen.css';
+import { Icon } from '../icons/Icon';
 
 type Filtro = 'all' | Grupo;
 
@@ -147,9 +147,6 @@ export const Rutas2027Screen = () => {
     return (
         <div className="cordales-screen">
             <header className="cordales-header">
-                <AppLink className="cordales-back" to="/">
-                    Mapa de rutas
-                </AppLink>
                 <div className="cordales-heading">
                     <h1>Salidas 2027</h1>
                     <p>
@@ -159,7 +156,6 @@ export const Rutas2027Screen = () => {
                             ` · próxima: ${dayOf(proxima.fecha)} de ${MESES[monthOf(proxima.fecha)]}`}
                     </p>
                 </div>
-                <ThemeToggle />
             </header>
 
             <div className="cordales-body">
@@ -175,7 +171,7 @@ export const Rutas2027Screen = () => {
                         placeholder="Buscar salida…"
                         label="Buscar salida por ruta o lugar"
                         empty={{
-                            icon: '🥾',
+                            icon: <Icon name="walk" />,
                             title: (q) => `Ninguna salida coincide con «${q}»`,
                             hint: 'Prueba con el nombre de un pico, un pueblo o una zona, como «cares» o «oscos».',
                         }}
@@ -293,7 +289,8 @@ export const Rutas2027Screen = () => {
                                     onClick={() => downloadIcs(conFecha, 'salidas-2027.ics')}
                                     title="Descarga un archivo .ics con las salidas que ves, para importarlo en Google Calendar, Outlook o el calendario del móvil"
                                 >
-                                    ⬇ Exportar {conFecha.length} al calendario (.ics)
+                                    <Icon name="download" /> Exportar {conFecha.length} al
+                                    calendario (.ics)
                                 </button>
                             </div>
                             {salidas.length === 0 && (
@@ -609,7 +606,10 @@ const Itinerario = ({ id }: { id: string }) => {
             {info.puntos.map((p) => p.nombre).join(' → ')}
             {info.sendero && <span className="rutas-sendero"> · {info.sendero}</span>}
             {dudosos.length > 0 && (
-                <span className="rutas-dudoso"> · ⚠ {dudosos.length} por revisar</span>
+                <span className="rutas-dudoso">
+                    {' · '}
+                    <Icon name="warning" /> {dudosos.length} por revisar
+                </span>
             )}
         </span>
     );

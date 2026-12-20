@@ -3,6 +3,7 @@ import { useFilter } from '../../context/FilterContext';
 import { ElevationProfile } from '../map/ElevationProfile';
 import { formatDate, formatDuration, gpxUrl, type Route } from '../../data/routes';
 import './RouteInfo.css';
+import { Icon, type IconName } from '../icons/Icon';
 
 interface RouteInfoProps {
     route: Route | null;
@@ -16,20 +17,22 @@ export const RouteInfo: React.FC<RouteInfoProps> = ({ route }) => {
         return (
             <div className="route-info empty">
                 <div className="route-info-placeholder">
-                    <p>📍 Haz clic en una ruta para ver sus datos</p>
+                    <p>
+                        <Icon name="pin" /> Haz clic en una ruta para ver sus datos
+                    </p>
                 </div>
             </div>
         );
     }
 
     const isFavorite = favorites.includes(route.id);
-    const items = [
-        { label: '📏 Distancia', value: `${route.distanceKm.toFixed(1)} km` },
-        { label: '⏱️ Duración', value: formatDuration(route.durationMin) },
-        { label: '↗️ Desnivel +', value: `${route.ascent} m` },
-        { label: '↘️ Desnivel −', value: `${route.descent} m` },
-        { label: '🏔️ Altitud máx.', value: `${route.maxAlt} m` },
-        { label: '📍 Altitud mín.', value: `${route.minAlt} m` },
+    const items: { icon: IconName; label: string; value: string }[] = [
+        { icon: 'ruler', label: 'Distancia', value: `${route.distanceKm.toFixed(1)} km` },
+        { icon: 'timer', label: 'Duración', value: formatDuration(route.durationMin) },
+        { icon: 'up', label: 'Desnivel +', value: `${route.ascent} m` },
+        { icon: 'down', label: 'Desnivel −', value: `${route.descent} m` },
+        { icon: 'mountain', label: 'Altitud máx.', value: `${route.maxAlt} m` },
+        { icon: 'pin', label: 'Altitud mín.', value: `${route.minAlt} m` },
     ];
 
     return (
@@ -37,7 +40,9 @@ export const RouteInfo: React.FC<RouteInfoProps> = ({ route }) => {
             <div className="route-info-header">
                 <div className="route-info-heading">
                     <h3 className="route-info-title">{route.name}</h3>
-                    <span className="route-info-date">📅 {formatDate(route.date)}</span>
+                    <span className="route-info-date">
+                        <Icon name="calendar" /> {formatDate(route.date)}
+                    </span>
                 </div>
                 <button
                     className="route-info-close"
@@ -54,13 +59,13 @@ export const RouteInfo: React.FC<RouteInfoProps> = ({ route }) => {
                         className={`route-info-tab ${!showElevation ? 'active' : ''}`}
                         onClick={() => setShowElevation(false)}
                     >
-                        📊 Datos
+                        <Icon name="bars" /> Datos
                     </button>
                     <button
                         className={`route-info-tab ${showElevation ? 'active' : ''}`}
                         onClick={() => setShowElevation(true)}
                     >
-                        📈 Elevación
+                        <Icon name="chart" /> Elevación
                     </button>
                 </div>
 
@@ -69,7 +74,9 @@ export const RouteInfo: React.FC<RouteInfoProps> = ({ route }) => {
                         <div className="route-info-grid">
                             {items.map((item) => (
                                 <div className="route-info-item" key={item.label}>
-                                    <span className="route-info-label">{item.label}</span>
+                                    <span className="route-info-label">
+                                        <Icon name={item.icon} /> {item.label}
+                                    </span>
                                     <span className="route-info-value">{item.value}</span>
                                 </div>
                             ))}
@@ -89,7 +96,7 @@ export const RouteInfo: React.FC<RouteInfoProps> = ({ route }) => {
                     href={gpxUrl(route)}
                     download={`${route.id}.gpx`}
                 >
-                    📥 GPX
+                    <Icon name="download" /> GPX
                 </a>
                 {route.url && (
                     <a
@@ -98,7 +105,7 @@ export const RouteInfo: React.FC<RouteInfoProps> = ({ route }) => {
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        🔗 Wikiloc
+                        <Icon name="link" /> Wikiloc
                     </a>
                 )}
                 <button
@@ -106,7 +113,7 @@ export const RouteInfo: React.FC<RouteInfoProps> = ({ route }) => {
                     onClick={() => toggleFavorite(route.id)}
                     aria-pressed={isFavorite}
                 >
-                    {isFavorite ? '❤️ Favorita' : '🤍 Favorita'}
+                    <Icon name={isFavorite ? 'heart' : 'heartOutline'} /> Favorita
                 </button>
             </div>
         </div>

@@ -6,7 +6,9 @@
     "ignorePatterns": [
         "src/data/routes.json",
         "src/data/peaks.json",
+        "src/data/concejos.json",
         "data-parser/peaks/cumbres-asturias.json",
+        "data-parser/peaks/concejos-asturias.geojson",
         "package-lock.json"
     ]
 }
