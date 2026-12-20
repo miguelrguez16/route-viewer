@@ -10,6 +10,7 @@ import {
 } from 'recharts';
 import type { Route } from '../../data/routes';
 import './ElevationProfile.css';
+import { Icon } from '../icons/Icon';
 
 interface ElevationProfileProps {
     route: Route;
@@ -45,11 +46,15 @@ export const ElevationProfile: React.FC<ElevationProfileProps> = ({ route }) => 
                 <h4 className="elevation-title">Perfil de Elevación</h4>
                 <div className="elevation-stats">
                     <div className="elevation-stat">
-                        <span className="stat-label">📏 Distancia</span>
+                        <span className="stat-label">
+                            <Icon name="ruler" /> Distancia
+                        </span>
                         <span className="stat-value">{stats.totalDistance.toFixed(1)} km</span>
                     </div>
                     <div className="elevation-stat">
-                        <span className="stat-label">↗️ Desnivel +</span>
+                        <span className="stat-label">
+                            <Icon name="up" /> Desnivel +
+                        </span>
                         <span className="stat-value">{stats.ascent} m</span>
                     </div>
                 </div>
@@ -109,15 +114,21 @@ export const ElevationProfile: React.FC<ElevationProfileProps> = ({ route }) => 
 
             <div className="elevation-details">
                 <div className="elevation-detail-item">
-                    <span className="detail-label">🏔️ Máximo</span>
+                    <span className="detail-label">
+                        <Icon name="mountain" /> Máximo
+                    </span>
                     <span className="detail-value">{stats.maxAlt} m</span>
                 </div>
                 <div className="elevation-detail-item">
-                    <span className="detail-label">📍 Mínimo</span>
+                    <span className="detail-label">
+                        <Icon name="pin" /> Mínimo
+                    </span>
                     <span className="detail-value">{stats.minAlt} m</span>
                 </div>
                 <div className="elevation-detail-item">
-                    <span className="detail-label">📏 Total</span>
+                    <span className="detail-label">
+                        <Icon name="ruler" /> Total
+                    </span>
                     <span className="detail-value">{stats.totalDistance.toFixed(1)} km</span>
                 </div>
             </div>

@@ -6,6 +6,7 @@ import React, { useMemo } from 'react';
 import { useFilter } from '../../context/FilterContext';
 import { ROUTE_YEARS, routeYear, type Route } from '../../data/routes';
 import './RouteSimple.css';
+import { Icon } from '../icons/Icon';
 
 interface Props {
     route: Route;
@@ -84,7 +85,13 @@ export const RouteSimple: React.FC<Props> = ({ route, hasSelection }) => {
                     <div className="tooltip-content">
                         <strong>{name}</strong>
                         <span>
-                            🏔️ {topAltitude} m{year !== null && ` · 📅 ${year}`}
+                            <Icon name="mountain" /> {topAltitude} m
+                            {year !== null && (
+                                <>
+                                    {' · '}
+                                    <Icon name="calendar" /> {year}
+                                </>
+                            )}
                         </span>
                     </div>
                 </Tooltip>
@@ -96,7 +103,7 @@ export const RouteSimple: React.FC<Props> = ({ route, hasSelection }) => {
                             <div>
                                 <strong>{name}</strong>
                                 <p style={{ margin: '4px 0 0 0', fontSize: '12px' }}>
-                                    📍 Inicio: {route.coords[0][2]} m
+                                    <Icon name="pin" /> Inicio: {route.coords[0][2]} m
                                 </p>
                             </div>
                         </Popup>
@@ -106,7 +113,7 @@ export const RouteSimple: React.FC<Props> = ({ route, hasSelection }) => {
                             <div>
                                 <strong>Pico Máximo</strong>
                                 <p style={{ margin: '4px 0 0 0', fontSize: '12px' }}>
-                                    🏔️ Altitud: {topAltitude} m
+                                    <Icon name="mountain" /> Altitud: {topAltitude} m
                                 </p>
                             </div>
                         </Popup>

@@ -4,6 +4,8 @@
 //   - ../public/gpx/<id>.gpx: a copy of each GPX for the "Descargar GPX" button
 //   - ../src/data/peaks.json: the Asturian summit catalogue in peaks/, with the
 //     routes that reach each summit and the natural park each one is in
+//   - ../src/data/concejos.json: the outline of each of the 78 concejos and
+//     its highest summit (its "techo")
 //
 // Run with `npm run parse` (Node 22.18+ runs this TypeScript file directly).
 import * as fs from 'node:fs';
@@ -20,6 +22,10 @@ const PEAKS_OVERRIDES = path.join(import.meta.dirname, 'peaks', 'overrides.json'
 // OpenStreetMap (ODbL) through Nominatim.
 const PARKS_FILE = path.join(import.meta.dirname, 'peaks', 'parques-asturias.geojson');
 const PEAKS_OUT_FILE = path.join(import.meta.dirname, '..', 'src', 'data', 'peaks.json');
+// Outlines of the 78 concejos, from OpenStreetMap (ODbL) through Overture Maps,
+// simplified, each with the highest point of a terrain model inside it.
+const CONCEJOS_FILE = path.join(import.meta.dirname, 'peaks', 'concejos-asturias.geojson');
+const CONCEJOS_OUT_FILE = path.join(import.meta.dirname, '..', 'src', 'data', 'concejos.json');
 
 // Douglas-Peucker tolerance for the track drawn on the map, in metres.
 const SIMPLIFY_TOLERANCE_M = 4;
@@ -260,7 +266,7 @@ const PEAK_NEAR_M = 150;
 const PEAK_FAR_M = 500;
 const PEAK_ALT_TOLERANCE_M = 40;
 
-const reachesPeak = (points: TrackPoint[], peak: Peak): boolean => {
+const reachesPeak = (points: TrackPoint[], peak: Pick<Peak, 'lat' | 'lng' | 'alt'>): boolean => {
     if (peak.lat === null || peak.lng === null) return false;
     const target: TrackPoint = { lat: peak.lat, lng: peak.lng, alt: peak.alt, time: null };
     // Cheap bounding box first: 0.006° of latitude is ~670 m.
@@ -400,6 +406,7 @@ const writePeaks = (tracks: { route: RouteData; points: TrackPoint[] }[]) => {
         return { ...peak, park: parkOf(peak, parks), visits };
     });
 
+    writeConcejos(peaks, tracks);
     fs.writeFileSync(
         PEAKS_OUT_FILE,
         JSON.stringify({ parks: parks.map(({ id, name }) => ({ id, name })), peaks }),
@@ -409,6 +416,159 @@ const writePeaks = (tracks: { route: RouteData; points: TrackPoint[] }[]) => {
     console.log(
         `${visited} de ${peaks.length} cumbres alcanzadas, ${inParks} en parques, en ${PEAKS_OUT_FILE}`,
     );
+};
+
+// ---- Techo of each concejo -------------------------------------------------
+
+interface ConcejoFeature {
+    properties: {
+        name: string;
+        // Highest cell of the terrain model inside the concejo (AWS Terrain
+        // Tiles, ~30 m). It reads a few tens of metres low on sharp summits.
+        highest: { alt: number; lat: number; lng: number };
+    };
+    geometry:
+        | { type: 'Polygon'; coordinates: [number, number][][] }
+        | { type: 'MultiPolygon'; coordinates: [number, number][][][] };
+}
+
+// The terrain model's top beats the catalogue's highest summit only when it is
+// clearly higher: it reads low on summits, so a few metres more mean a top
+// that the catalogue does not list.
+const TERRAIN_MARGIN_M = 15;
+// A summit drawn this far outside a concejo it is listed in is taken as
+// another summit of the same name: the catalogue point is right, the concejo
+// wrong (the Pico Tres Concejos of San Martín del Rey Aurelio, not Langreo's).
+// Much further, the point is the one that is wrong (the IGN found a summit of
+// the same name elsewhere) and the summit keeps the concejo.
+const OUTSIDE_SUSPECT_M = 2000;
+const OUTSIDE_WRONG_POINT_M = 20000;
+// The catalogue point is drawn as is when it is this near the concejo; if not,
+// or the summit has none, at the terrain model's top, when that is about as
+// high as the summit (so it is the same top).
+const NEAR_CONCEJO_M = 1000;
+const SAME_TOP_M = 60;
+
+// The catalogue writes the concejos of a summit one after the other, some
+// without accents or with older names.
+const CONCEJO_ALIASES: Record<string, string> = { 'muros del nalon': 'muros de nalon' };
+
+const concejosOf = (text: string, names: string[]): string[] => {
+    let rest = plain(text);
+    for (const [from, to] of Object.entries(CONCEJO_ALIASES)) rest = rest.replace(from, to);
+    const found: string[] = [];
+    // Longest first, so "Cangas de Onís" is not read as "Onís".
+    for (const name of [...names].sort((a, b) => b.length - a.length)) {
+        const key = plain(name);
+        if (rest.includes(key)) {
+            found.push(name);
+            rest = rest.replace(key, '|');
+        }
+    }
+    return found;
+};
+
+// Metres from a point to the nearest edge of a polygon; 0 inside it.
+const metresOutside = (lng: number, lat: number, polygons: [number, number][][][]) => {
+    if (polygons.some((rings) => insidePolygon(lng, lat, rings))) return 0;
+    const kx = Math.cos(toRad(lat)) * 111320;
+    const ky = 110540;
+    let best = Infinity;
+    for (const rings of polygons) {
+        for (const ring of rings) {
+            for (let i = 1; i < ring.length; i++) {
+                const ax = (ring[i - 1][0] - lng) * kx;
+                const ay = (ring[i - 1][1] - lat) * ky;
+                const bx = (ring[i][0] - lng) * kx;
+                const by = (ring[i][1] - lat) * ky;
+                const dx = bx - ax;
+                const dy = by - ay;
+                const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+                best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+            }
+        }
+    }
+    return best;
+};
+
+type PeakWithVisits = Peak & { visits: PeakVisit[] };
+
+const writeConcejos = (
+    peaks: PeakWithVisits[],
+    tracks: { route: RouteData; points: TrackPoint[] }[],
+) => {
+    if (!fs.existsSync(CONCEJOS_FILE)) return;
+    const features: ConcejoFeature[] = JSON.parse(fs.readFileSync(CONCEJOS_FILE, 'utf8')).features;
+    const names = features.map((f) => f.properties.name);
+    const listedIn = new Map(peaks.map((p) => [p.id, concejosOf(p.concejo, names)]));
+    const dates = new Map(tracks.map(({ route }) => [route.id, route.date]));
+    const notes: string[] = [];
+
+    const concejos = features.map((f) => {
+        const { name, highest } = f.properties;
+        const polygons =
+            f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+        const outside = (p: Peak) =>
+            p.lat === null || p.lng === null ? null : metresOutside(p.lng, p.lat, polygons);
+
+        // Summits the catalogue lists in the concejo, and those drawn inside it.
+        // Altitudes over 3000 m are typos of the catalogue.
+        const candidates = peaks.filter((p) => {
+            if (p.alt > 3000) return false;
+            const m = outside(p);
+            if (listedIn.get(p.id)!.includes(name)) {
+                return m === null || m <= OUTSIDE_SUSPECT_M || m > OUTSIDE_WRONG_POINT_M;
+            }
+            return m === 0;
+        });
+        const top = candidates.sort((a, b) => b.alt - a.alt)[0];
+
+        if (!top || highest.alt > top.alt + TERRAIN_MARGIN_M) {
+            // A top the catalogue does not list: the terrain model's.
+            const visits = tracks
+                .filter(({ points }) => reachesPeak(points, highest))
+                .map(({ route }) => ({ routeId: route.id, date: dates.get(route.id) ?? null }))
+                .sort((a, b) => (a.date ?? '').localeCompare(b.date ?? ''));
+            notes.push(
+                `${name}: zona más alta del terreno, ${highest.alt} m` +
+                    (top ? ` (el catálogo llega a ${top.name}, ${top.alt} m)` : ''),
+            );
+            return {
+                name,
+                peakId: null,
+                alt: highest.alt,
+                lat: highest.lat,
+                lng: highest.lng,
+                approx: true,
+                visits,
+                outline: polygons,
+            };
+        }
+
+        const m = outside(top);
+        const near = m !== null && m <= NEAR_CONCEJO_M;
+        const atTerrainTop = !near && highest.alt >= top.alt - SAME_TOP_M;
+        const point = near ? top : atTerrainTop ? highest : { lat: null, lng: null };
+        if (!near) {
+            const where = m === null ? 'sin coordenadas' : `a ${Math.round(m / 1000)} km`;
+            const drawn = atTerrainTop ? 'en la zona más alta del terreno' : 'sin dibujar';
+            notes.push(`${name}: ${top.name} ${where}, ${drawn}`);
+        }
+        return {
+            name,
+            peakId: top.id,
+            alt: top.alt,
+            lat: point.lat,
+            lng: point.lng,
+            approx: atTerrainTop,
+            visits: null,
+            outline: polygons,
+        };
+    });
+
+    fs.writeFileSync(CONCEJOS_OUT_FILE, JSON.stringify({ concejos }));
+    for (const note of notes) console.log(`  ${note}`);
+    console.log(`${concejos.length} concejos con su techo en ${CONCEJOS_OUT_FILE}`);
 };
 
 const main = () => {

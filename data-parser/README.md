@@ -96,3 +96,20 @@ A route reaches a summit when its full track passes within 150 m of it, or withi
 
 `npm run typecheck` checks the script with TypeScript. Lint and formatting run from the
 root of the repo (`npm run lint`, `npm run format`), which covers this folder too.
+
+## Techos de los concejos
+
+`peaks/concejos-asturias.geojson` has the outlines of the 78 concejos, from the
+OpenStreetMap administrative boundaries (© OpenStreetMap contributors, ODbL) as published
+by [Overture Maps](https://overturemaps.org/) (`divisions/division_area`), simplified to a
+few tens of metres. Each concejo carries in `highest` the highest cell inside it of the
+[AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) elevation model at zoom
+12 (about 30 m), which reads a few tens of metres low on sharp summits.
+
+`npm run parse` writes `../src/data/concejos.json` with the techo of each concejo: the
+highest catalogue summit listed in it (or drawn inside it). A summit drawn 2 to 20 km away
+from a concejo it is listed in is left out of that concejo, as another summit of the same
+name. When the terrain model is more than 15 m higher than that summit, the techo is the
+terrain model's top instead, a top the catalogue does not list. A summit with no point in
+the catalogue, or one far away, is drawn at the terrain model's top if that is about as
+high. The parse lists these cases.

@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { CordalMap, OTHER_COLOR, OverviewMap, type PeakFocus } from './CordalMap';
-import { ThemeToggle } from '../theme/ThemeToggle';
+import { CumbresNav } from './CumbresNav';
 import { ListSearch } from '../search/ListSearch';
 import { useFilter } from '../../context/FilterContext';
 import {
@@ -24,6 +24,7 @@ import { MESES, dayOf, monthOf } from '../../data/rutas2027';
 import { ProgressChart, Suggestions } from './CumbresStats';
 import { AppLink, navigate } from '../../hook/useAppPath';
 import './CordalesScreen.css';
+import { Icon } from '../icons/Icon';
 
 const formatDate = (iso: string | null) =>
     iso
@@ -71,17 +72,15 @@ const VISTAS: { id: VistaGeneral; label: string }[] = [
 ];
 
 // The same screen lists the summits by cordal (/cordales) or by park (/parques).
-const GROUPINGS: { id: GroupBy; label: string; path: string; title: string; noun: string }[] = [
+const GROUPINGS: { id: GroupBy; path: string; title: string; noun: string }[] = [
     {
         id: 'cordal',
-        label: 'Por cordal',
         path: '/cordales',
         title: 'Cordales de Asturias',
         noun: 'cordales',
     },
     {
         id: 'park',
-        label: 'Por parque',
         path: '/parques',
         title: 'Parques naturales de Asturias',
         noun: 'parques',
@@ -171,9 +170,6 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
     return (
         <div className="cordales-screen">
             <header className="cordales-header">
-                <AppLink className="cordales-back" to="/">
-                    Mapa de rutas
-                </AppLink>
                 <div className="cordales-heading">
                     <h1>{grouping.title}</h1>
                     <p>
@@ -181,7 +177,7 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
                         {mainCount} {grouping.noun} empezados
                     </p>
                 </div>
-                <ThemeToggle />
+                <CumbresNav current={groupBy === 'park' ? 'parques' : 'cordales'} />
             </header>
 
             <div className="cordales-body">
@@ -214,18 +210,6 @@ export const CordalesScreen = ({ groupBy, cordalId }: CordalesScreenProps) => {
                             hint: 'Prueba con una sola palabra del nombre, como «cerredo» o «ubiña».',
                         }}
                     />
-                    <nav className="cordales-challenges cordales-grouping">
-                        {GROUPINGS.map((g) => (
-                            <AppLink
-                                key={g.id}
-                                to={g.path}
-                                className={g.id === groupBy ? 'active' : ''}
-                                aria-current={g.id === groupBy ? 'page' : undefined}
-                            >
-                                {g.label}
-                            </AppLink>
-                        ))}
-                    </nav>
                     <div className="cordales-challenges" role="tablist">
                         {CHALLENGES.map((c) => (
                             <button
@@ -546,8 +530,8 @@ const PeakRow = ({ peak, selected, onSelect, onOpenRoute }: PeakRowProps) => {
                                 onClick={(e) => e.stopPropagation()}
                                 title={`Salida de 2027: ${s.ruta} · ${s.grupo}`}
                             >
-                                📅 {dayOf(s.fecha!)} {MESES[monthOf(s.fecha!)].slice(0, 3)} 2027 ·{' '}
-                                {s.grupo}
+                                <Icon name="calendar" /> {dayOf(s.fecha!)}{' '}
+                                {MESES[monthOf(s.fecha!)].slice(0, 3)} 2027 · {s.grupo}
                             </AppLink>
                         ))}
                     </span>

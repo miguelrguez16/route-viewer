@@ -2,6 +2,7 @@ import React, { useCallback } from 'react';
 import { useMap } from 'react-leaflet';
 import L from 'leaflet';
 import './LocationControl.css';
+import { iconHtml } from '../icons/Icon';
 
 export const LocationControl: React.FC = () => {
     const map = useMap();
@@ -27,7 +28,7 @@ export const LocationControl: React.FC = () => {
                     opacity: 1,
                     fillOpacity: 0.8,
                 })
-                    .bindPopup('📍 Tu ubicación')
+                    .bindPopup('Tu ubicación')
                     .addTo(map);
             },
             () => {
@@ -48,7 +49,7 @@ export const LocationControl: React.FC = () => {
                     'leaflet-bar leaflet-control location-control',
                 );
                 const button = L.DomUtil.create('button', 'location-btn', container);
-                button.innerHTML = '📍';
+                button.innerHTML = iconHtml('pin');
                 button.title = 'Mi ubicación';
                 button.setAttribute('aria-label', 'Mi ubicación');
 

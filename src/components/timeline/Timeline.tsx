@@ -4,6 +4,7 @@ import { ROUTES, ROUTE_YEARS, routeYear } from '../../data/routes';
 import { useVisibleRoutes } from '../../hook/useVisibleRoutes';
 import { getColorByYear } from '../routes/routeStyle';
 import './Timeline.css';
+import { Icon } from '../icons/Icon';
 
 const PLAY_STEP_MS = 1800;
 
@@ -61,7 +62,9 @@ export const Timeline: React.FC = () => {
     return (
         <div className="timeline" aria-label="Línea temporal">
             <div className="timeline-header">
-                <span className="timeline-title">📅 Línea temporal</span>
+                <span className="timeline-title">
+                    <Icon name="calendar" /> Línea temporal
+                </span>
                 <span className="timeline-summary">
                     {summary.count} {summary.count === 1 ? 'ruta' : 'rutas'} ·{' '}
                     {formatKm(summary.km)} km · +{summary.ascent.toLocaleString('es-ES')} m
@@ -74,7 +77,7 @@ export const Timeline: React.FC = () => {
                         title="Colorear las rutas por año"
                         aria-label="Colorear las rutas por año"
                     >
-                        🎨
+                        <Icon name="palette" />
                     </button>
                     <button
                         className={`timeline-action ${isPlaying ? 'active' : ''}`}
@@ -82,7 +85,7 @@ export const Timeline: React.FC = () => {
                         title={isPlaying ? 'Pausar' : 'Recorrer los años uno a uno'}
                         aria-label={isPlaying ? 'Pausar' : 'Recorrer los años uno a uno'}
                     >
-                        {isPlaying ? '⏸' : '▶'}
+                        <Icon name={isPlaying ? 'pause' : 'play'} />
                     </button>
                 </div>
             </div>
